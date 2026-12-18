@@ -46,7 +46,7 @@ async function fetchWeather() {
   const p = state.place;
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}` +
     "&hourly=pressure_msl,wind_speed_10m,temperature_2m,cloud_cover" +
-    "&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max" +
+    "&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,snowfall_sum" +
     "&past_days=1&forecast_days=16&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto";
   state.weather = await getJson(url);
   store.set("weather", state.weather);
@@ -259,6 +259,7 @@ function outlook(date) {
     if (i >= 0) {
       o.hi = dl.temperature_2m_max[i]; o.lo = dl.temperature_2m_min[i];
       o.rain = dl.precipitation_sum[i]; o.rainChance = dl.precipitation_probability_max[i];
+      o.gust = dl.wind_gusts_10m_max ? dl.wind_gusts_10m_max[i] : null; o.snow = dl.snowfall_sum ? dl.snowfall_sum[i] : null;
     }
     o.wind = d.maxWind;
   }
@@ -267,8 +268,15 @@ function outlook(date) {
   if (o.inHg != null) L.push(`Pressure around midday: ${fmt(o.inHg, 2)} inches, ${Fishing.pressureZone(o.inHg).toLowerCase()}, ${o.trend} through the day. ${o.verdict}: ${o.why}.`);
   if (o.hi != null) L.push(`High ${Math.round(o.hi)}, low ${Math.round(o.lo)} degrees.` +
     (o.rain != null ? ` Rain ${o.rain > 0 ? fmt(o.rain, 2) + " inches" : "none expected"}` + (o.rainChance != null ? ` (${o.rainChance} percent chance).` : ".") : ""));
+  if (o.gust != null) L.push(`Wind up to ${o.wind} miles an hour, gusts to ${Math.round(o.gust)}.` + (o.snow > 0 ? ` Snow ${fmt(o.snow, 1)} inches.` : ""));
+  const rv = (state.rivers || []).find(x => x.site === currentRiver());
+  if (rv && rv.flow != null) {
+    const n = River.forDate(store.get(`stats.${rv.site}.00060`, null), date);
+    L.push(`${shortName(rv)}: there's no official river forecast for this gauge. It is ${fmt(rv.flow, 0)} cubic feet per second now` +
+      (n ? `; normal for that date is ${fmt(n.p25, 0)} to ${fmt(n.p75, 0)}.` : "."));
+  }
   if (!fc) L.push("This day is past the 16-day weather forecast, so it is rated on the moon and solunar times only. Check back closer to the day for pressure and wind.");
-  else if (!sameDay(date, new Date())) L.push("Forecasts more than a few days out can change, so check again the day before.");
+  else if (midnight(date) - midnight(new Date()) > 7 * 86400000) L.push("This is more than a week out, so the weather can still change. Check again closer to the day.");
   L.push(`Moon: ${d.moonName.toLowerCase()}, ${d.illumination} percent lit. Sun up ${t(d.sunrise)}, down ${t(d.sunset)}.`);
   const maj = d.periods.filter(p => p.major).map(p => `${t(p.start)} to ${t(p.end)}`);
   const min = d.periods.filter(p => !p.major).map(p => `${t(p.start)} to ${t(p.end)}`);
@@ -282,7 +290,7 @@ function openOutlook(ds) {
   const date = new Date(y, m - 1, dd), o = outlook(date), d = o.d;
   explainers.outlook = () => o.lines;
   const g = o.inHg != null ? `<p><b>${fmt(o.inHg, 2)} inHg ${arrowOf(o.trend)} ${o.trend}</b> · <b class="v-${o.verdict.toLowerCase()}">Pressure: ${o.verdict}</b></p>` : "";
-  const wx = o.hi != null ? `<p class="dim">🌡️ ${Math.round(o.hi)}° / ${Math.round(o.lo)}° · 💨 up to ${o.wind ?? "?"} mph · 🌧️ ${o.rain > 0 ? fmt(o.rain, 2) + " in" : "dry"}${o.rainChance != null ? ` (${o.rainChance}%)` : ""}</p>` : "";
+  const wx = o.hi != null ? `<p class="dim">🌡️ ${Math.round(o.hi)}° / ${Math.round(o.lo)}° · 💨 up to ${o.wind ?? "?"} mph${o.gust != null ? `, gusts ${Math.round(o.gust)}` : ""}${o.snow > 0 ? ` · ❄️ ${fmt(o.snow, 1)} in` : ""} · 🌧️ ${o.rain > 0 ? fmt(o.rain, 2) + " in" : "dry"}${o.rainChance != null ? ` (${o.rainChance}%)` : ""}</p>` : "";
   $("#outlook .body").innerHTML = `
     <h2>${esc(o.label)}</h2>
     <div class="today"><div class="moon">${d.moonEmoji}</div><div>
