@@ -1,6 +1,6 @@
 // Keeps the app working offline. App files: network first so updates show at once, cache when offline.
 // Weather and river data are not cached here; the page keeps its own last readings.
-const CACHE = "fishing-v2";
+const CACHE = "fishing-v3";
 const FILES = ["./", "index.html", "app.js", "fishing.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {

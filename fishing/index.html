@@ -58,6 +58,10 @@ button.on,button.big.on{background:var(--accent);color:var(--bg);border-color:va
 .gauges{display:grid;grid-template-columns:1fr;gap:14px}
 .gcell h3{margin:0 0 2px;color:var(--dim);font-size:14px;text-transform:uppercase;letter-spacing:.5px}
 @media (min-width:900px){.gauges{grid-template-columns:repeat(3,1fr)}#app{max-width:1200px}}
+.wd,.md{cursor:pointer}.md.far .tiny{opacity:.55}
+dialog.wide{max-width:640px;width:94%;max-height:88vh;padding:14px 16px}
+.ohead{display:flex;justify-content:space-between;gap:8px;position:sticky;top:-14px;padding:6px 0;background:var(--card);z-index:1}
+.note{color:var(--fair);font-size:14px}
 .foot{text-align:center;margin-top:16px}
 dialog{background:var(--card);color:var(--text);border:0;border-radius:16px;max-width:420px;width:92%}
 dialog::backdrop{background:#0009}
@@ -78,6 +82,7 @@ dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
   <p class="msg dim"></p>
   <div class="row"><button type="button" data-cancel>Cancel</button><button type="submit">Save</button></div>
 </form></dialog>
+<dialog id="outlook" class="wide"><div class="ohead"><button data-speak="outlook" aria-label="Read aloud">🔊 Read aloud</button><button data-close>✕ Close</button></div><div class="body"></div></dialog>
 <script src="fishing.js"></script>
 <script src="app.js"></script>
 </body>
