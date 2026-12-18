@@ -17,6 +17,7 @@ const state = {
   rivers: store.get("rivers", null),
   month: midnight(new Date()),
   open: new Set(),
+  river: store.get("river", null),
   status: "",
 };
 state.month.setDate(1);
@@ -223,7 +224,7 @@ function summarySpeech() {
     parts.push(`It's ${c.airF} degrees with ${c.windMph} mile an hour wind.`);
   }
   parts.push(explainPeriods(d).slice(4).join(" "));
-  for (const r of state.rivers || []) {
+  for (const r of (state.rivers || []).filter(x => x.site === currentRiver())) {
     const nf = normals(r.site, "00060");
     if (r.flow != null) parts.push(`The ${titleCase(r.name).replace(/ (Near|At) .*/, "")} is at ${fmt(r.flow, 0)} cubic feet per second` + (nf ? `, ${River.classify(r.flow, nf).toLowerCase()}.` : "."));
   }
@@ -252,6 +253,9 @@ function markSpeaking() {
 function alertBox(msg) { state.status = msg; render(); }
 
 // ---------- rendering ----------
+const KNOWN = { "01197500": "Housatonic", "01198000": "Green" };
+const shortName = r => titleCase(r.name).replace(/ (Near|At|Above|Below) .*/i, "");
+const currentRiver = () => state.gauges.includes(state.river) ? state.river : state.gauges[0];
 const explainers = {};
 function card(id, title, inner, explain) {
   explainers[id] = explain;
@@ -302,7 +306,13 @@ function riverGauge(title, v, unit, digits, n) {
 function render() {
   const now = new Date();
   const { d, c } = todayParts();
+  const picks = state.gauges.map(g => {
+    const rv = (state.rivers || []).find(x => x.site === g);
+    const label = rv ? shortName(rv) : (KNOWN[g] || g);
+    return `<button class="${g === currentRiver() ? "on" : ""}" data-river="${g}">${esc(label.replace(/ River$/, ""))}</button>`;
+  }).join("");
   let html = `<header><h1>Fishing · ${esc(state.place.name)}</h1>
+    ${state.gauges.length > 1 ? `<div class="picker">${picks}</div>` : ""}
     <button class="big" data-speak="summary">🔊 Tell me today's conditions</button>
     <p class="status">${esc(state.status)}</p></header>`;
 
@@ -317,20 +327,23 @@ function render() {
       <div class="dim">☀️ ${t(d.sunrise)} – ${t(d.sunset)}<br>🌙 rise ${t(d.moonrise)} · set ${t(d.moonset)}</div></div></div>
     ${d.reasons.length ? `<p class="dim small">${esc(d.reasons.join("  ·  "))}</p>` : ""}`, () => explainRating(d));
 
+  // Gauges together: barometer, then flow and height for the river picked at the top.
+  const rivers = state.rivers || [];
+  const r = rivers.find(x => x.site === currentRiver()) || rivers[0];
+  const gauges = `<div class="gauges">
+      <div class="gcell"><h3>Barometer</h3>${c ? pressureGauge(c) : `<p class="dim">Waiting for weather…</p>`}</div>
+      ${r ? `<div class="gcell"><h3>${esc(shortName(r))} flow</h3>${riverGauge("Flow", r.flow, "cfs", 0, normals(r.site, "00060"))}</div>
+      <div class="gcell"><h3>${esc(shortName(r))} height</h3>${riverGauge("Height", r.height, "ft", 2, normals(r.site, "00065"))}
+        ${r.temp != null ? `<p class="dim small">Water ${Math.round(r.temp)}°</p>` : ""}</div>`
+        : `<div class="gcell"><p class="dim">No river readings yet (gauges ${esc(state.gauges.join(", "))}).</p></div>`}
+    </div>`;
+  html += card("gauges", "Gauges", gauges, () => explainPressure(c).concat(r ? explainRiver(r) : ["No river readings yet."]));
+
   html += card("times", "Best times", `<ul class="periods">${periods || "<li>No periods today</li>"}</ul>`, () => explainPeriods(d));
   html += card("moon", "Moon & sun", `<p>${d.moonEmoji} ${d.moonName}, ${d.illumination}% lit</p>
     <p class="dim">Sunrise ${t(d.sunrise)} · Sunset ${t(d.sunset)}<br>Moonrise ${t(d.moonrise)} · Moonset ${t(d.moonset)}</p>`, () => explainMoon(d));
-  html += card("pressure", "Barometer", c ? pressureGauge(c) : `<p class="dim">Waiting for weather…</p>`, () => explainPressure(c));
   html += card("conditions", "Conditions now", c ? `<p>Pressure ${fmt(inHgOf(c.pressureHpa), 2)} inHg (sea level) ${arrowOf(Fishing.trendWord(c.trend))} ${Fishing.trendWord(c.trend)}</p>
     <p class="dim">Air ${c.airF}° · Wind ${c.windMph} mph · Clouds ${c.cloud}%</p>` : `<p class="dim">Waiting for weather…</p>`, () => explainConditions(c));
-
-  const rivers = state.rivers || [];
-  html += card("rivers", "Rivers", rivers.length ? rivers.map(r => `
-    <h3>${esc(titleCase(r.name))}${r.temp != null ? ` · water ${Math.round(r.temp)}°` : ""}</h3>
-    ${riverGauge("Flow", r.flow, "cfs", 0, normals(r.site, "00060"))}
-    ${riverGauge("Height", r.height, "ft", 2, normals(r.site, "00065"))}`).join("")
-    : `<p class="dim">No river readings yet (gauges ${esc(state.gauges.join(", "))}).</p>`,
-    () => rivers.length ? rivers.flatMap(explainRiver) : ["No river readings yet."]);
 
   let week = "";
   for (let i = 1; i <= 7; i++) {
@@ -404,6 +417,7 @@ document.addEventListener("click", e => {
     const id = b.dataset.speak;
     speak(id, id === "summary" ? summarySpeech() : explainers[id]().join(" "));
   }
+  else if (b.dataset.river) { state.river = b.dataset.river; store.set("river", state.river); render(); }
   else if (b.dataset.month) {
     const k = +b.dataset.month;
     state.month = k === 0 ? new Date(new Date().getFullYear(), new Date().getMonth(), 1) : new Date(state.month.getFullYear(), state.month.getMonth() + k, 1);
