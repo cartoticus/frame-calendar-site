@@ -46,7 +46,8 @@ async function fetchWeather() {
   const p = state.place;
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}` +
     "&hourly=pressure_msl,wind_speed_10m,temperature_2m,cloud_cover" +
-    "&past_days=1&forecast_days=7&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto";
+    "&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max" +
+    "&past_days=1&forecast_days=16&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto";
   state.weather = await getJson(url);
   store.set("weather", state.weather);
 }
@@ -93,16 +94,16 @@ function todayParts() {
   return { d, c };
 }
 
-function explainRating(d) {
-  const lines = [`Today is rated ${ratingWord(d.rating)}, ${d.rating} out of 4 fish.`,
+function explainRating(d, label = "Today") {
+  const lines = [`${label} is rated ${ratingWord(d.rating)}, ${d.rating} out of 4 fish.`,
     "Every day starts at 1 fish. Points are added or taken away like this:"];
   const pts = [];
   if (d.daysFromNewOrFull <= 1.5) pts.push("Plus 2: within a day and a half of a new or full moon, when feeding is usually strongest.");
   else if (d.daysFromNewOrFull <= 3.5) pts.push("Plus 1: within a few days of a new or full moon.");
   else pts.push(`No moon bonus: we are about ${Math.round(d.daysFromNewOrFull)} days from the nearest new or full moon.`);
   if (d.reasons.includes("A major period lines up with sunrise or sunset")) pts.push("Plus 1: a major feeding period lines up with sunrise or sunset, the two best times of day anyway.");
-  else pts.push("No dawn or dusk bonus: the major periods don't line up with sunrise or sunset today.");
-  if (d.pressureChange == null) pts.push("Pressure: no reading yet.");
+  else pts.push("No dawn or dusk bonus: the major periods don't line up with sunrise or sunset that day.");
+  if (d.pressureChange == null) pts.push("Pressure: no forecast for that day yet.");
   else {
     const w = Fishing.trendWord(d.pressureChange);
     pts.push(w.startsWith("falling") ? `Plus 1: the barometer is ${w}, which often gets fish feeding.`
@@ -207,11 +208,11 @@ function explainRiver(r) {
 
 function explainWeek() {
   return ["Each day shows the moon, the rating out of 4 fish, and the middle of each major period.",
-    "Ratings for the next few days include the pressure and wind forecast. They can change as the forecast changes."];
+    "Ratings include the pressure and wind forecast, so they can change as the forecast changes. Tap a day to see its full outlook."];
 }
 function explainMonth() {
-  return ["This calendar rates each day by the moon alone, because weather forecasts don't reach that far.",
-    "Look for clusters of good days around new and full moons to plan trips."];
+  return ["Days within the 16-day weather forecast are rated with the moon plus the pressure and wind forecast. Days further out are rated on the moon and solunar times alone.",
+    "Look for clusters of good days around new and full moons to plan trips. Tap any day to see its full outlook."];
 }
 
 function summarySpeech() {
@@ -229,6 +230,72 @@ function summarySpeech() {
     if (r.flow != null) parts.push(`The ${titleCase(r.name).replace(/ (Near|At) .*/, "")} is at ${fmt(r.flow, 0)} cubic feet per second` + (nf ? `, ${River.classify(r.flow, nf).toLowerCase()}.` : "."));
   }
   return parts.join(" ");
+}
+
+// ---------- look-ahead: one day's outlook ----------
+const pad2 = n => String(n).padStart(2, "0");
+const ymd = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+function lastForecastDay() {
+  const h = state.weather && state.weather.hourly && state.weather.hourly.time;
+  return h && h.length ? midnight(new Date(h[h.length - 1])) : null;
+}
+const inForecast = date => { const l = lastForecastDay(); return !!l && midnight(date) <= l; };
+
+function outlook(date) {
+  const d = Fishing.day(date, state.place, state.weather);
+  const w = state.weather, fc = inForecast(date);
+  const label = sameDay(date, new Date()) ? "Today" : date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+  const o = { d, label, fc, lines: [] };
+  if (fc) {
+    const p = hourly(w, "pressure_msl").filter(([t]) => sameDay(t, date));
+    const mid = p.find(([t]) => t.getHours() === 12) || p[Math.floor(p.length / 2)];
+    if (mid) {
+      o.inHg = inHgOf(mid[1]);
+      const ch = d.pressureChange ?? 0;
+      o.trend = Fishing.trendWord(ch);
+      [o.verdict, o.why] = Fishing.pressureVerdict(o.inHg, ch);
+    }
+    const dl = w.daily, i = dl && dl.time ? dl.time.indexOf(ymd(date)) : -1;
+    if (i >= 0) {
+      o.hi = dl.temperature_2m_max[i]; o.lo = dl.temperature_2m_min[i];
+      o.rain = dl.precipitation_sum[i]; o.rainChance = dl.precipitation_probability_max[i];
+    }
+    o.wind = d.maxWind;
+  }
+  const L = o.lines;
+  L.push(...explainRating(d, label));
+  if (o.inHg != null) L.push(`Pressure around midday: ${fmt(o.inHg, 2)} inches, ${Fishing.pressureZone(o.inHg).toLowerCase()}, ${o.trend} through the day. ${o.verdict}: ${o.why}.`);
+  if (o.hi != null) L.push(`High ${Math.round(o.hi)}, low ${Math.round(o.lo)} degrees.` +
+    (o.rain != null ? ` Rain ${o.rain > 0 ? fmt(o.rain, 2) + " inches" : "none expected"}` + (o.rainChance != null ? ` (${o.rainChance} percent chance).` : ".") : ""));
+  if (!fc) L.push("This day is past the 16-day weather forecast, so it is rated on the moon and solunar times only. Check back closer to the day for pressure and wind.");
+  else if (!sameDay(date, new Date())) L.push("Forecasts more than a few days out can change, so check again the day before.");
+  L.push(`Moon: ${d.moonName.toLowerCase()}, ${d.illumination} percent lit. Sun up ${t(d.sunrise)}, down ${t(d.sunset)}.`);
+  const maj = d.periods.filter(p => p.major).map(p => `${t(p.start)} to ${t(p.end)}`);
+  const min = d.periods.filter(p => !p.major).map(p => `${t(p.start)} to ${t(p.end)}`);
+  if (maj.length) L.push(`Major periods: ${maj.join(" and ")}.`);
+  if (min.length) L.push(`Minor periods: ${min.join(" and ")}.`);
+  return o;
+}
+
+function openOutlook(ds) {
+  const [y, m, dd] = ds.split("-").map(Number);
+  const date = new Date(y, m - 1, dd), o = outlook(date), d = o.d;
+  explainers.outlook = () => o.lines;
+  const g = o.inHg != null ? `<p><b>${fmt(o.inHg, 2)} inHg ${arrowOf(o.trend)} ${o.trend}</b> · <b class="v-${o.verdict.toLowerCase()}">Pressure: ${o.verdict}</b></p>` : "";
+  const wx = o.hi != null ? `<p class="dim">🌡️ ${Math.round(o.hi)}° / ${Math.round(o.lo)}° · 💨 up to ${o.wind ?? "?"} mph · 🌧️ ${o.rain > 0 ? fmt(o.rain, 2) + " in" : "dry"}${o.rainChance != null ? ` (${o.rainChance}%)` : ""}</p>` : "";
+  $("#outlook .body").innerHTML = `
+    <h2>${esc(o.label)}</h2>
+    <div class="today"><div class="moon">${d.moonEmoji}</div><div>
+      <div class="rating">${ratingWord(d.rating)} <span>${fish(d.rating)}</span></div>
+      <div class="dim">${d.moonName} · ${d.illumination}% lit</div>
+      <div class="dim">☀️ ${t(d.sunrise)} – ${t(d.sunset)}<br>🌙 rise ${t(d.moonrise)} · set ${t(d.moonset)}</div></div></div>
+    ${g}${wx}
+    ${o.fc ? "" : `<p class="note">Beyond the 16-day forecast: rated on moon and solunar times only.</p>`}
+    <ul class="periods">${d.periods.map(p => `<li>${p.major ? "★ Major" : "☆ Minor"} <span>${t(p.start)} – ${t(p.end)}</span></li>`).join("")}</ul>
+    <div class="explain">${o.lines.map(l => `<p>${esc(l)}</p>`).join("")}</div>`;
+  const dlg = $("#outlook");
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
 }
 
 // ---------- speech ----------
@@ -348,7 +415,7 @@ function render() {
   let week = "";
   for (let i = 1; i <= 7; i++) {
     const day = Fishing.day(addDays(now, i), state.place, state.weather);
-    week += `<div class="wd"><b>${day.date.toLocaleDateString("en-US", { weekday: "short" })}</b><div class="em">${day.moonEmoji}</div>
+    week += `<div class="wd" data-day="${ymd(day.date)}"><b>${day.date.toLocaleDateString("en-US", { weekday: "short" })}</b><div class="em">${day.moonEmoji}</div>
       <div class="fish">${fish(day.rating)}</div>${day.periods.filter(p => p.major).map(p => `<div class="dim tiny2">★ ${t(new Date(+p.start + 60 * MIN))}</div>`).join("")}</div>`;
   }
   html += card("week", "This week", `<div class="week">${week}</div>`, explainWeek);
@@ -357,15 +424,15 @@ function render() {
   let grid = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"].map(s => `<div class="dow">${s}</div>`).join("");
   grid += "<div></div>".repeat(first.getDay());
   for (let dom = 1; dom <= days; dom++) {
-    const date = new Date(m.getFullYear(), m.getMonth(), dom), md = Fishing.day(date, state.place, null);
-    grid += `<div class="md ${sameDay(date, now) ? "today" : ""}"><b>${dom}</b><div class="em">${md.moonEmoji}</div><div class="tiny">${"🐟".repeat(md.rating)}</div></div>`;
+    const date = new Date(m.getFullYear(), m.getMonth(), dom), md = Fishing.day(date, state.place, state.weather);
+    grid += `<div class="md ${sameDay(date, now) ? "today" : ""} ${inForecast(date) ? "" : "far"}" data-day="${ymd(date)}"><b>${dom}</b><div class="em">${md.moonEmoji}</div><div class="tiny">${"🐟".repeat(md.rating)}</div></div>`;
   }
   html += card("month", `Moon & fishing calendar · ${m.toLocaleDateString("en-US", { month: "long", year: "numeric" })}`,
     `<div class="mnav"><button data-month="-1">‹ Prev</button><button data-month="0">Today</button><button data-month="1">Next ›</button></div>
      <div class="grid">${grid}</div>`, explainMonth);
 
   html += `<p class="dim small foot">★ Major = moon overhead or underfoot (2 hours) · ☆ Minor = moonrise or moonset (1 hour).
-    Ratings use the moon and, for the next week, the pressure and wind forecast.<br>
+    Ratings use the moon and, within the 16-day forecast, pressure and wind. Tap any day for its outlook.<br>
     Weather: Open-Meteo. Rivers: USGS. Your settings stay on this phone.</p>
     <p class="foot"><button data-settings>⚙︎ Location & river gauges</button> <button data-refresh>↻ Refresh</button></p>`;
   $("#app").innerHTML = html;
@@ -411,6 +478,8 @@ async function saveSettings(ev) {
 
 // ---------- events ----------
 document.addEventListener("click", e => {
+  const day = e.target.closest("[data-day]");
+  if (day) { openOutlook(day.dataset.day); return; }
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.explain) { const id = b.dataset.explain; state.open.has(id) ? state.open.delete(id) : state.open.add(id); render(); }
   else if (b.dataset.speak) {
@@ -426,6 +495,8 @@ document.addEventListener("click", e => {
   else if ("settings" in b.dataset) openSettings();
   else if ("refresh" in b.dataset) refresh();
   else if ("cancel" in b.dataset) $("#settings").close();
+  else if ("close" in b.dataset) { $("#outlook").close(); window.speechSynthesis && speechSynthesis.cancel(); speakingId = null; }
+
 });
 $("#settings form").addEventListener("submit", saveSettings);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
