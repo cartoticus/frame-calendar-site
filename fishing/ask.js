@@ -33,7 +33,7 @@ async function ask() {
   $("#send").disabled = true; status("Sending to the frame…");
   try {
     const id = await findList(LIST_NAME);
-    const t = await api(`/lists/${id}/tasks`, { method: "POST", body: JSON.stringify({ title: q, notes: "from: phone" }) });
+    const t = await api(`/lists/${id}/tasks`, { method: "POST", body: JSON.stringify({ title: q }) });
     $("#text").value = "";
     status("Sent ✓ The frame will answer out loud in a moment.");
     load(); watch(id, t.id);
@@ -44,9 +44,20 @@ async function ask() {
 /** Checks every few seconds (for up to 3 minutes) until the frame has answered this question. */
 function watch(listId, taskId) {
   clearInterval(watching);
-  const until = Date.now() + 3 * 60000;
+  const started = Date.now(), until = started + 3 * 60000;
+  let warned = false;
   watching = setInterval(async () => {
-    if (Date.now() > until) { clearInterval(watching); status("No answer yet. Is the frame on and connected?", true); return; }
+    if (Date.now() > until) {
+      clearInterval(watching);
+      // Close it so the frame doesn't answer it a second time later (e.g. after a restart).
+      try { await api(`/lists/${listId}/tasks/${taskId}`, { method: "PATCH", body: JSON.stringify({ status: "completed" }) }); } catch (e) { /* fine */ }
+      status("The answer didn't come back to the phone. If the frame spoke it, all is well; otherwise check that the frame is on.");
+      load(); return;
+    }
+    if (!warned && Date.now() - started > 30000) {
+      warned = true;
+      status("Sent. The frame answers out loud, but it can only send the answer back to the phone once it has been signed in again with write access.");
+    }
     try {
       const t = await api(`/lists/${listId}/tasks/${taskId}`);
       if (t.status === "completed") { clearInterval(watching); status("The frame answered ✓"); load(); }
@@ -55,8 +66,7 @@ function watch(listId, taskId) {
 }
 
 function answerOf(t) {
-  const n = (t.notes || "").replace(/^from: phone\s*/i, "").trim();
-  return n;
+  return (t.notes || "").trim();
 }
 
 async function load() {
