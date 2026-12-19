@@ -3,6 +3,7 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const TABS = [["month", "This month"], ["fish", "Fish"], ["rivers", "Rivers & lakes"], ["calendar", "Calendar"], ["knots", "Knots"], ["methods", "Methods"], ["rules", "Rules"]];
+const STATE_AB = { Massachusetts: "MA", Connecticut: "CT", "New York": "NY", Vermont: "VT", "New Hampshire": "NH", Maine: "ME", "New Jersey": "NJ" };
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const MONTH_FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 let G = null, player = null, riverMonth = new Date().getMonth() + 1, calendarFish = null, knotIndex = +(localStorage.getItem("learn.knot") || 0);
@@ -174,8 +175,12 @@ function methods() {
 function rules() {
   const checked = new Date(G.checked + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   let h = `<p class="dim small">Rules change every year. These are short summaries checked on ${checked}. Check the official rules before you go.</p>`;
-  for (const r of G.rules) h += card(r.state, `<p class="dim small">Checked ${checked}</p>${bullets(r.points)}
+  G.rules.forEach((r, i) => {
+    if (i === 0) h += `<h2 class="grp">Where we fish most: MA, CT and NY</h2>`;
+    if (i === 3) h += `<h2 class="grp">Neighboring states: ${G.rules.slice(3).map(x => STATE_AB[x.state] || x.state).join(", ").replace(/, ([^,]*)$/, " and $1")}</h2>`;
+    h += card(r.state, `<p class="dim small">Checked ${checked}</p>${bullets(r.points)}
     <p><a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">Official ${esc(r.state)} rules →</a></p>`, `${r.state}. ` + r.points.join(" "));
+  });
   h += card("Sources", G.sources.map(s => `<p class="small"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></p>`).join(""));
   return h;
 }
