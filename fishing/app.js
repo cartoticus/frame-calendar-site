@@ -17,7 +17,7 @@ const state = {
   rivers: store.get("rivers", null),
   month: midnight(new Date()),
   open: new Set(),
-  river: store.get("river", null),
+  river: new URLSearchParams(location.search).get("river") || store.get("river", null),
   status: "",
 };
 state.month.setDate(1);
@@ -389,6 +389,7 @@ function render() {
   let html = `<header><nav class="nav"><a class="on" href="./">🎣 Fishing</a><a href="notes.html">📝 Notes</a><a href="ask.html">🎤 Ask</a></nav><h1>Fishing · ${esc(state.place.name)}</h1>
     ${state.gauges.length > 1 ? `<div class="picker">${picks}</div>` : ""}
     <button class="big" data-speak="summary">🔊 Tell me today's conditions</button>
+    <a class="btn learn" href="learn.html">📚 Learn: fish, rivers, knots, rules</a>
     <p class="status">${esc(state.status)}</p></header>`;
 
   const periods = d.periods.map(p => {
