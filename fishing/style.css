@@ -65,3 +65,7 @@ textarea{width:100%;min-height:140px;font:inherit;font-size:20px;padding:12px;bo
 .notes li div{flex:1;white-space:pre-wrap}
 .err{color:var(--poor)}
 
+.mic{display:block;margin:6px auto 4px;width:120px;height:120px;border-radius:50%;font-size:52px;background:#1d3a52;border:2px solid #2e5878}
+.mic.on{background:var(--poor);border-color:var(--poor);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.nav a{padding:10px 4px}
