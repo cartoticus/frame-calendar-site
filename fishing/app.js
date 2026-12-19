@@ -386,7 +386,7 @@ function render() {
     const label = rv ? shortName(rv) : (KNOWN[g] || g);
     return `<button class="${g === currentRiver() ? "on" : ""}" data-river="${g}">${esc(label.replace(/ River$/, ""))}</button>`;
   }).join("");
-  let html = `<header><h1>Fishing · ${esc(state.place.name)}</h1>
+  let html = `<header><nav class="nav"><a class="on" href="./">🎣 Fishing</a><a href="notes.html">📝 Notes</a></nav><h1>Fishing · ${esc(state.place.name)}</h1>
     ${state.gauges.length > 1 ? `<div class="picker">${picks}</div>` : ""}
     <button class="big" data-speak="summary">🔊 Tell me today's conditions</button>
     <p class="status">${esc(state.status)}</p></header>`;

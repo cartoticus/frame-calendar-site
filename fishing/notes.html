@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notes</title>
+<meta name="theme-color" content="#0f1720">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <nav class="nav"><a href="./">🎣 Fishing</a><a class="on" href="notes.html">📝 Notes</a></nav>
+  <h1>Note for the frame</h1>
+  <section class="card">
+    <textarea id="text" placeholder="Type a note… it shows on the frame like a fridge note."></textarea>
+    <p class="foot" style="margin-top:10px"><button class="big" id="send">📨 Send to frame</button></p>
+    <p class="status" id="status"></p>
+  </section>
+  <section class="card">
+    <div class="head"><h2>Sent notes</h2><button class="icon" id="reload" aria-label="Refresh">↻</button></div>
+    <ul class="notes" id="list"><li class="dim">Sign in to see notes.</li></ul>
+  </section>
+  <p class="dim small foot">Notes go to the "Frame notes" list in your Google Tasks, which the frame checks. You can also add a note
+    from the Google Tasks app by adding a task to that list. <button id="signout">Sign out</button></p>
+</main>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="notes.js"></script>
+</body>
+</html>
