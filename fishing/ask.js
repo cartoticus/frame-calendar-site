@@ -36,7 +36,7 @@ async function ask() {
     const t = await api(`/lists/${id}/tasks`, { method: "POST", body: JSON.stringify({ title: q }) });
     $("#text").value = "";
     status("Sent ✓ The frame will answer out loud in a moment.");
-    load(); watch(id, t.id);
+    load(); showAccount(); watch(id, t.id);
   } catch (e) { status(e.message, true); }
   finally { $("#send").disabled = false; }
 }
@@ -86,7 +86,7 @@ async function load() {
 
 $("#mic").addEventListener("click", startMic);
 $("#send").addEventListener("click", ask);
-$("#reload").addEventListener("click", () => getToken(false).then(load, e => status(e.message, true)));
+$("#reload").addEventListener("click", () => getToken(false).then(() => { load(); showAccount(); }, e => status(e.message, true)));
 $("#list").addEventListener("click", async e => {
   const del = e.target.closest("[data-del]"), say = e.target.closest("[data-say]");
   if (del) { try { await api(`/lists/${await findList(LIST_NAME)}/tasks/${del.dataset.del}`, { method: "DELETE" }); load(); } catch (err) { status(err.message, true); } }
@@ -97,4 +97,4 @@ $("#list").addEventListener("click", async e => {
 });
 $("#signout").addEventListener("click", () => { signOut(); $("#list").innerHTML = `<li class="dim">Signed out.</li>`; status(""); });
 if (!CLIENT_ID) status("Almost ready: waiting for the Google sign-in key to be added.");
-else if (token) load();
+else if (token) { load(); showAccount(); }

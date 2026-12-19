@@ -5,14 +5,15 @@
 
 // OAuth "Web application" client in the Frame Calendar Google Cloud project (public, not a secret).
 const CLIENT_ID = "206664455622-7a7ukgiqhk23v0omrdk8g1320eu7hg2a.apps.googleusercontent.com";
-const SCOPE = "https://www.googleapis.com/auth/tasks";
+// Tasks, plus the account email so the page can show which Google account it is using.
+const SCOPE = "https://www.googleapis.com/auth/tasks email";
 const API = "https://tasks.googleapis.com/tasks/v1";
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let token = null, tokenExp = 0, tokenClient = null, pending = null;
 const listIds = {};
-try { const t = JSON.parse(sessionStorage.getItem("notes.token") || "null"); if (t && t.exp > Date.now()) { token = t.token; tokenExp = t.exp; } } catch (e) {}
+try { const t = JSON.parse(sessionStorage.getItem("notes.token2") || "null"); if (t && t.exp > Date.now()) { token = t.token; tokenExp = t.exp; } } catch (e) {}
 
 function status(msg, err) { const el = $("#status"); el.textContent = msg; el.className = "status" + (err ? " err" : ""); }
 
@@ -27,7 +28,7 @@ function getToken(interactive) {
       const p = pending; pending = null;
       if (r.error) { p && p.reject(new Error(r.error_description || r.error)); return; }
       token = r.access_token; tokenExp = Date.now() + (r.expires_in || 3600) * 1000;
-      sessionStorage.setItem("notes.token", JSON.stringify({ token, exp: tokenExp }));
+      sessionStorage.setItem("notes.token2", JSON.stringify({ token, exp: tokenExp }));
       localStorage.setItem("notes.signedIn", "1");
       p && p.resolve(token);
     },
@@ -42,7 +43,7 @@ function getToken(interactive) {
 async function api(path, opts = {}) {
   const t = await getToken(false);
   const r = await fetch(API + path, { ...opts, headers: { Authorization: "Bearer " + t, "Content-Type": "application/json", ...(opts.headers || {}) } });
-  if (r.status === 401) { token = null; sessionStorage.removeItem("notes.token"); throw new Error("Your sign-in expired. Tap Send again."); }
+  if (r.status === 401) { token = null; sessionStorage.removeItem("notes.token2"); throw new Error("Your sign-in expired. Tap Send again."); }
   if (!r.ok) throw new Error("Google Tasks said " + r.status);
   return r.status === 204 ? null : r.json();
 }
@@ -56,9 +57,20 @@ async function findList(name) {
   return listIds[name];
 }
 
+/** Shows "Signed in as …" in #account (to compare with the frame's account). */
+async function showAccount() {
+  const el = document.querySelector("#account"); if (!el) return;
+  try {
+    const t = await getToken(false);
+    const r = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { Authorization: "Bearer " + t } });
+    const u = r.ok ? await r.json() : null;
+    el.textContent = u && u.email ? `Signed in as ${u.email}. The frame must use this same Google account.` : "";
+  } catch (e) { el.textContent = ""; }
+}
+
 function signOut() {
   if (token && window.google) google.accounts.oauth2.revoke(token, () => {});
   token = null; for (const k in listIds) delete listIds[k];
-  sessionStorage.removeItem("notes.token"); localStorage.removeItem("notes.signedIn");
+  sessionStorage.removeItem("notes.token2"); localStorage.removeItem("notes.signedIn");
 }
 
