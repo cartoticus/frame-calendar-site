@@ -1340,6 +1340,46 @@
     "Tidal Hudson black bass: June 15 to Nov 30, 5 a day, 15 inches.",
     "Shad may not be kept or fished for in the Hudson."
    ]
+  },
+  {
+   "state": "Vermont",
+   "url": "https://vtfishandwildlife.com/node/459",
+   "points": [
+    "Trout season on streams and rivers: 2nd Saturday of April through Oct 31 (Apr 11 in 2026).",
+    "Outside that season most streams stay open, but artificial flies and lures only and every trout goes back.",
+    "Many rivers (including the Battenkill) have special rules; check the Index of Rivers & Streams.",
+    "No license needed under 15."
+   ]
+  },
+  {
+   "state": "New Hampshire",
+   "url": "https://wildlife.nh.gov/fishing-new-hampshire/fishing-seasons-nh",
+   "points": [
+    "Trout in rivers and streams: Jan 1 to Oct 15. Wild trout streams close after Labor Day.",
+    "Designated trout ponds: 4th Saturday of April to Oct 15.",
+    "Bass: catch-and-release only May 15 to June 15 on all waters.",
+    "Up to 2 lines in open water. No license needed under 16."
+   ]
+  },
+  {
+   "state": "Maine",
+   "url": "https://www.maine.gov/ifw/fishing-boating/fishing/laws-rules/statewide-laws.html",
+   "points": [
+    "Rivers and streams: Apr 1 to Aug 15 any legal method; Aug 16 to Sep 30 artificial lures or flies only; closed Oct 1 to Mar 31 unless a special law says otherwise.",
+    "South Zone lakes and ponds open all year (ice too); North Zone lakes Apr 1 to Sep 30.",
+    "Brook trout: 5 a day (2 from South Zone lakes), 6-inch minimum. Brown and rainbow trout: 2 a day.",
+    "Bass, South Zone: 2 a day, only 1 over 14 inches. Many waters have special laws."
+   ]
+  },
+  {
+   "state": "New Jersey",
+   "url": "https://dep.nj.gov/newsrel/26-0013",
+   "points": [
+    "Trout opening day 8 a.m. on April 11, 2026. Stocked streams close Mar 23 to opening day; stocked lakes now stay open all year.",
+    "Trout: 9-inch minimum and 6 a day through May 31, then 2 a day.",
+    "Bass: catch-and-release only Apr 15 to June 15; otherwise 12-inch minimum, 5 a day.",
+    "Northern pike: 24-inch minimum, 2 a day."
+   ]
   }
  ],
  "sources": [
@@ -1390,6 +1430,26 @@
   {
    "name": "NY DEC Salmon River",
    "url": "https://dec.ny.gov/places/salmon-river"
+  },
+  {
+   "name": "VT trout season",
+   "url": "https://vtfishandwildlife.com/node/459"
+  },
+  {
+   "name": "NH fishing seasons",
+   "url": "https://wildlife.nh.gov/fishing-new-hampshire/fishing-seasons-nh"
+  },
+  {
+   "name": "ME statewide fishing laws",
+   "url": "https://www.maine.gov/ifw/fishing-boating/fishing/laws-rules/statewide-laws.html"
+  },
+  {
+   "name": "NJ 2026 trout season changes",
+   "url": "https://dep.nj.gov/newsrel/26-0013"
+  },
+  {
+   "name": "NJ size, season and creel limits",
+   "url": "https://www.eregulations.com/newjersey/fishing/freshwater/size-season-creel-limits/"
   }
  ]
 }
