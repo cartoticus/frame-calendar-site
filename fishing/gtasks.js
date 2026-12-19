@@ -4,7 +4,7 @@
 // Nothing is stored on any server of ours: the access token stays in this browser tab.
 
 // OAuth "Web application" client in the Frame Calendar Google Cloud project (public, not a secret).
-const CLIENT_ID = "";
+const CLIENT_ID = "206664455622-7a7ukgiqhk23v0omrdk8g1320eu7hg2a.apps.googleusercontent.com";
 const SCOPE = "https://www.googleapis.com/auth/tasks";
 const API = "https://tasks.googleapis.com/tasks/v1";
 
