@@ -95,3 +95,9 @@ h2.lt{color:var(--text);font-size:20px}h2.grp{color:var(--dim);margin:16px 0 8px
 .kctl{display:flex;gap:8px}.kctl button{flex:1}
 .kspeed{display:flex;align-items:center;gap:10px;margin:12px 0 4px}.kspeed input{flex:1}
 .learn{width:100%;margin-top:8px}
+.mpick{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:8px 0}.mpick button{padding:6px 0;font-size:14px}
+.mbar span{cursor:pointer}
+.mout{background:var(--bg);border-radius:12px;padding:10px 12px;margin:8px 0}.mout p{margin:4px 0}
+.mw{font-weight:700;font-size:18px}.mw2{color:#3caa5a}.mw1{color:#dcaa32}.mw0{color:var(--dim)}
+.fbtn{background:none;border:0;padding:0;color:var(--text);text-align:left;font-size:12px;line-height:1.1;text-decoration:underline dotted;text-underline-offset:3px}
+.fcal tr.big td{height:44px}
