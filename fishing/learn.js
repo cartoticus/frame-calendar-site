@@ -5,7 +5,7 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "
 const TABS = [["month", "This month"], ["fish", "Fish"], ["rivers", "Rivers & lakes"], ["calendar", "Calendar"], ["knots", "Knots"], ["methods", "Methods"], ["rules", "Rules"]];
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const MONTH_FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-let G = null, player = null, knotIndex = +(localStorage.getItem("learn.knot") || 0);
+let G = null, player = null, riverMonth = new Date().getMonth() + 1, calendarFish = null, knotIndex = +(localStorage.getItem("learn.knot") || 0);
 const speeches = {};
 
 // ---- helpers ----
@@ -29,9 +29,27 @@ function card(title, inner, speech) {
   return `<section class="card"><div class="head"><h2 class="lt">${esc(title)}</h2>${speech ? `<button class="icon" data-speak="${id}" aria-label="Read aloud">🔊</button>` : ""}</div>${inner}</section>`;
 }
 const bullets = items => `<ul class="bl">${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>`;
-function monthBar(values) {
-  const now = nowMonth();
-  return `<div class="mbar">${values.map((v, i) => `<span class="mv${v} ${i + 1 === now ? "now" : ""}">${MON[i][0]}</span>`).join("")}</div>`;
+function monthBar(values, sel = nowMonth()) {
+  return `<div class="mbar">${values.map((v, i) => `<span class="mv${v} ${i + 1 === sel ? "now" : ""}" data-rm="${i + 1}">${MON[i][0]}</span>`).join("")}</div>`;
+}
+/** Typical best time of day for the month; tidal water goes by the tide instead (same rules as the frame). */
+function timeOfDay(r, m) {
+  if (r.name.includes("Canal")) return "around the tide change, best at dawn.";
+  if (r.name.includes("Hudson")) return "on a moving tide, early morning and evening.";
+  if (r.name.includes("lakes") && [1, 2, 12].includes(m)) return "first light and the last hour before dark through the ice.";
+  if ([12, 1, 2].includes(m)) return "midday, when the water is warmest.";
+  if (m === 3) return "afternoons as the water warms.";
+  if (m === 4 || m === 5) return "afternoon and evening hatches; cloudy days are great.";
+  if (m === 6) return "mornings and evenings.";
+  if (m === 7 || m === 8) return "first light and dusk; skip hot afternoons.";
+  if (m === 9) return "mornings and evenings, more of the day as it cools.";
+  return "all day; afternoons on cold days.";
+}
+const activeFish = (r, m) => r.fish.map(id => G.fish.find(f => f.id === id)).filter(f => f && doing(f, m));
+function riverMonthText(r, m) {
+  const v = r.months[m - 1] || 0, word = v === 2 ? "good." : v === 1 ? "fair." : "slow or closed.";
+  const fish = activeFish(r, m).map(f => `${f.name.split(" (")[0]}: ${doing(f, m)}`).join(". ");
+  return `${word} ${(r.monthNotes || {})[m] || ""} ${fish}. Best time of day: ${timeOfDay(r, m)}`;
 }
 function speak(text) {
   if (!("speechSynthesis" in window)) return;
@@ -67,16 +85,27 @@ function fish() {
 }
 
 function rivers() {
-  let h = `<p class="dim small">Green = good, amber = fair, grey = slow or closed. Drive times are from ${esc(G.home)}.</p>`;
+  const m = riverMonth, full = MONTH_FULL[m - 1], top = G.months[m - 1].top;
+  let h = `<section class="card"><p class="dim small">Showing ${full}. Tap any month to see what each place is usually like then.</p>
+    <div class="mpick">${MON.map((x, i) => `<button class="${i + 1 === m ? "on" : ""}" data-rm="${i + 1}">${x}</button>`).join("")}</div>
+    <p class="dim small">Green = good, amber = fair, grey = slow or closed. Drive times are from ${esc(G.home)}.</p></section>`;
   for (const area of ["Close by", "Day trip", "Trip"]) {
     h += `<h2 class="grp">${area}</h2>`;
-    for (const r of G.rivers.filter(x => x.area === area)) h += card(r.name, `
+    for (const r of G.rivers.filter(x => x.area === area)) {
+      const v = r.months[m - 1] || 0, word = v === 2 ? "Good" : v === 1 ? "Fair" : "Slow or closed";
+      const act = activeFish(r, m), note = (r.monthNotes || {})[m];
+      h += card(r.name, `
       <p class="dim small">${esc(r.drive)} · ${esc(r.fish.map(fishName).filter(Boolean).join(", "))}</p>
-      ${monthBar(r.months)}
+      ${monthBar(r.months, m)}
+      <div class="mout"><p class="mw mw${v}">In ${full}: ${word}${top.includes(r.name) ? "  ★ a top pick this month" : ""}</p>
+        ${note ? `<p>${esc(note)}</p>` : ""}
+        ${act.length ? act.map(f => `<p class="small">${esc(f.name.split(" (")[0])}: ${esc(doing(f, m))}</p>`).join("") : `<p class="dim small">No species at their best here this month.</p>`}
+        <p class="tip small">Best time of day: ${esc(timeOfDay(r, m))}</p></div>
       <p>${esc(r.about)}</p><p class="small"><b>Rules:</b> ${esc(r.rules)}</p>
       ${r.warning ? `<p class="warn">⚠ ${esc(r.warning)}</p>` : ""}
       ${r.gauge ? `<p><a class="btn" href="./?river=${esc(r.gauge)}">Live river gauge →</a></p>` : ""}`,
-      `${r.name}. ${r.drive} away. ${r.about} ${r.rules} ${r.warning || ""}`);
+      `${r.name}. ${r.drive} away. In ${full}: ${riverMonthText(r, m)} ${r.rules} ${r.warning || ""}`);
+    }
   }
   return h;
 }
@@ -84,14 +113,27 @@ function rivers() {
 function calendar() {
   const now = nowMonth();
   const head = `<tr><th></th>${MON.map((m, i) => `<th class="${i + 1 === now ? "now" : ""}">${m[0]}</th>`).join("")}</tr>`;
-  const rows = G.fish.map(f => `<tr><td class="fn">${esc(f.name.split(" (")[0])}</td>${MON.map((_, i) => {
+  const one = calendarFish ? G.fish.find(f => f.id === calendarFish) : null;
+  const rows = (one ? [one] : G.fish).map(f => `<tr class="${one ? "big" : ""}"><td class="fn"><button class="fbtn" data-fish="${esc(f.id)}">${esc(f.name.split(" (")[0])}</button></td>${MON.map((_, i) => {
     const m = i + 1;
     return `<td class="${m === now ? "now" : ""}">${f.best.includes(m) ? `<i class="cb"></i>` : ""}${f.run.includes(m) ? `<i class="cr"></i>` : ""}${f.spawn.includes(m) ? `<i class="cs"></i>` : ""}</td>`;
   }).join("")}</tr>`).join("");
   return card("Fish by month", `
     <div class="key"><span><i class="cb"></i>Best fishing</span><span><i class="cr"></i>Running / moving</span><span><i class="cs"></i>Spawning</span><span><i class="ct"></i>Today</span></div>
+    ${one ? `<p><button data-fish="">← Show all fish</button></p>` : `<p class="dim small">Tap a fish to see just that one.</p>`}
     <div class="calwrap"><table class="fcal">${head}${rows}</table></div>
-    <p class="dim small">Typical timing. Spawning and runs shift a few weeks with water temperature each year.</p>`);
+    <p class="dim small">Typical timing. Spawning and runs shift a few weeks with water temperature each year.</p>`) + (one ? oneFish(one) : "");
+}
+function oneFish(f) {
+  const now = nowMonth();
+  const months = MONTH_FULL.map((name, i) => { const w = doing(f, i + 1) || "quiet";
+    return `<p class="small ${i + 1 === now ? "tip" : w === "quiet" ? "dim" : ""}">${i + 1 === now ? "<b>" : ""}${name}: ${w}${i + 1 === now ? "</b>" : ""}</p>`; }).join("");
+  const spots = G.rivers.filter(r => r.fish.includes(f.id)).map(r => {
+    const best = [...Array(12).keys()].map(i => i + 1).filter(m => r.months[m - 1] === 2 && f.best.includes(m));
+    return `<p class="small">${esc(r.name)} (${esc(r.drive)})${best.length ? `: best ${monthList(best)}` : ""}</p>`;
+  }).join("");
+  return card(f.name, `${f.runNote ? `<p class="dim">${esc(f.runNote)}</p>` : ""}${months}<h3>Where</h3>${spots}<h3>How</h3><p class="small">${esc(f.methods)}</p><p class="tip">Tip: ${esc(f.tip)}</p>`,
+    `${f.name}. ` + MONTH_FULL.map((n, i) => `${n}: ${doing(f, i + 1) || "quiet"}`).join(". "));
 }
 
 function knots() {
@@ -151,6 +193,10 @@ function show(tab) {
 }
 
 document.addEventListener("click", e => {
+  const rm = e.target.closest("[data-rm]");
+  if (rm) { riverMonth = +rm.dataset.rm; const y = scrollY; show("rivers"); scrollTo(0, y); return; }
+  const fb = e.target.closest("[data-fish]");
+  if (fb) { calendarFish = fb.dataset.fish || null; show("calendar"); scrollTo(0, 0); return; }
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.speak) speak(speeches[b.dataset.speak]);
   else if (b.dataset.knot) { knotIndex = +b.dataset.knot; localStorage.setItem("learn.knot", knotIndex); show("knots"); }
