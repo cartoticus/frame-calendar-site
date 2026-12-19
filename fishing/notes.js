@@ -61,9 +61,11 @@ async function send() {
   $("#send").disabled = true; status("Sending…");
   try {
     const id = await findList();
-    const first = text.split("\n")[0];
-    const title = first.length > 100 ? first.slice(0, 97) + "…" : first;
-    await api(`/lists/${id}/tasks`, { method: "POST", body: JSON.stringify({ title, notes: text }) });
+    // Same shape the frame reads: first line as the title, any further lines as notes.
+    const [title, ...rest] = text.split("\n");
+    const body = { title: title.trim() };
+    if (rest.join("\n").trim()) body.notes = rest.join("\n").trim();
+    await api(`/lists/${id}/tasks`, { method: "POST", body: JSON.stringify(body) });
     $("#text").value = ""; localStorage.removeItem("notes.draft");
     status("Sent ✓ It shows on the frame within about a minute.");
     load();
@@ -79,7 +81,7 @@ async function load() {
     $("#list").innerHTML = items.length ? items.map(t => {
       const when = new Date(t.updated).toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit" });
       const seen = t.status === "completed";
-      return `<li><div>${esc(t.notes || t.title)}<br><span class="dim small">${when} · ${seen ? "✓ seen on the frame" : "on the frame now"}</span></div>
+      return `<li><div>${esc([t.title, t.notes && t.notes !== t.title ? t.notes : ""].filter(Boolean).join("\n"))}<br><span class="dim small">${when} · ${seen ? "✓ read on the frame" : "on the frame now"}</span></div>
         <button data-del="${esc(t.id)}" aria-label="Remove">✕</button></li>`;
     }).join("") : `<li class="dim">No notes yet.</li>`;
   } catch (e) { $("#list").innerHTML = `<li class="dim">${esc(e.message)}</li>`; }
