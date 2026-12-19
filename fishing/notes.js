@@ -14,8 +14,8 @@ async function send() {
     if (rest.join("\n").trim()) body.notes = rest.join("\n").trim();
     await api(`/lists/${id}/tasks`, { method: "POST", body: JSON.stringify(body) });
     $("#text").value = ""; localStorage.removeItem("notes.draft");
-    status("Sent ✓ It shows on the frame within about a minute.");
-    load();
+    status("Sent ✓ The frame checks for new notes about once a minute.");
+    load(); showAccount();
   } catch (e) { status(e.message, true); }
   finally { $("#send").disabled = false; }
 }
@@ -28,7 +28,7 @@ async function load() {
     $("#list").innerHTML = items.length ? items.map(t => {
       const when = new Date(t.updated).toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit" });
       const seen = t.status === "completed";
-      return `<li><div>${esc([t.title, t.notes && t.notes !== t.title ? t.notes : ""].filter(Boolean).join("\n"))}<br><span class="dim small">${when} · ${seen ? "✓ read on the frame" : "on the frame now"}</span></div>
+      return `<li><div>${esc([t.title, t.notes && t.notes !== t.title ? t.notes : ""].filter(Boolean).join("\n"))}<br><span class="dim small">${when} · ${seen ? "✓ read on the frame" : "Sent, waiting for the frame"}</span></div>
         <button data-del="${esc(t.id)}" aria-label="Remove">✕</button></li>`;
     }).join("") : `<li class="dim">No notes yet.</li>`;
   } catch (e) { $("#list").innerHTML = `<li class="dim">${esc(e.message)}</li>`; }
@@ -40,7 +40,7 @@ async function remove(taskId) {
 }
 
 $("#send").addEventListener("click", send);
-$("#reload").addEventListener("click", () => getToken(false).then(load, e => status(e.message, true)));
+$("#reload").addEventListener("click", () => getToken(false).then(() => { load(); showAccount(); }, e => status(e.message, true)));
 $("#list").addEventListener("click", e => { const b = e.target.closest("[data-del]"); if (b) remove(b.dataset.del); });
 $("#signout").addEventListener("click", () => {
   signOut();
@@ -49,4 +49,4 @@ $("#signout").addEventListener("click", () => {
 $("#text").value = localStorage.getItem("notes.draft") || "";
 $("#text").addEventListener("input", e => localStorage.setItem("notes.draft", e.target.value));
 if (!CLIENT_ID) status("Almost ready: waiting for the Google sign-in key to be added.");
-else if (token) load();
+else if (token) { load(); showAccount(); }
