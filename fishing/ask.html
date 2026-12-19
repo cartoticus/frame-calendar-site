@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ask the frame</title>
+<meta name="theme-color" content="#0f1720">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <nav class="nav"><a href="./">🎣 Fishing</a><a href="notes.html">📝 Notes</a><a class="on" href="ask.html">🎤 Ask</a></nav>
+  <h1>Ask the frame</h1>
+  <section class="card">
+    <button class="mic" id="mic" aria-label="Hold to talk">🎤</button>
+    <p class="dim small" style="text-align:center" id="hint">Tap the mic and ask your question. The frame answers out loud.</p>
+    <textarea id="text" style="min-height:80px" placeholder="…or type a question"></textarea>
+    <p class="foot" style="margin-top:10px"><button class="big" id="send">Ask the frame</button></p>
+    <p class="status" id="status"></p>
+  </section>
+  <section class="card">
+    <div class="head"><h2>Answers</h2><button class="icon" id="reload" aria-label="Refresh">↻</button></div>
+    <ul class="notes" id="list"><li class="dim">Sign in to see answers.</li></ul>
+  </section>
+  <p class="dim small foot">Questions go to the "Frame ask" list in your Google Tasks. The frame picks them up, answers out loud,
+    and writes the answer back here. <button id="signout">Sign out</button></p>
+</main>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="gtasks.js"></script>
+<script src="ask.js"></script>
+</body>
+</html>
