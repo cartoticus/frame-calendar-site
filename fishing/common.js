@@ -28,13 +28,60 @@ function navHtml(current) {
   });
   const last = pages.filter(p => p.id === "SETTINGS"), rest = pages.filter(p => p.id !== "SETTINGS");
   return `<nav class="menu">${[PAGES[0], ...rest, ...last].map(p =>
-    `<a href="${p.href}"${p.id === current ? ' class="on" aria-current="page"' : ""}>${p.label}</a>`).join("")}</nav>`;
+    `<a href="${p.href}" data-id="${p.id}"${p.id === current ? ' class="on" aria-current="page"' : ""}>${p.label}</a>`).join("")}</nav>`;
 }
 /** Puts the menu into #nav and scrolls the current tab into view. */
 function mountNav(current) {
   const el = document.getElementById("nav"); if (!el) return;
   el.outerHTML = navHtml(current);
-  const on = document.querySelector(".menu a.on"); if (on) on.scrollIntoView({ inline: "center", block: "nearest" });
+  const nav = document.querySelector(".menu");
+  const on = nav.querySelector("a.on"); if (on) nav.scrollLeft = on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;
+  dragMenu(nav);
+}
+/** Long-press a tab, then slide it left or right to move it. The order is saved on this phone. */
+function dragMenu(nav) {
+  let timer = 0, tab = null, startX = 0, startY = 0, dragging = false, moved = false, scroller = 0;
+  const save = () => cfg.set("menuOrder", [...nav.querySelectorAll("a")].map(a => a.dataset.id));
+  const down = (target, x, y) => {
+    const a = target.closest && target.closest("a"); if (!a) return;
+    tab = a; startX = x; startY = y; moved = false;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (!tab || a.dataset.id === "HOME") { tab = null; return; } // Home stays first
+      dragging = true; a.classList.add("lift"); nav.classList.add("dragging");
+      if (navigator.vibrate) navigator.vibrate(30);
+    }, 450);
+  };
+  const move = (x, y) => {
+    if (!tab) return false;
+    if (!dragging) { if (Math.abs(x - startX) > 8 || Math.abs(y - startY) > 8) { clearTimeout(timer); tab = null; } return false; }
+    moved = true;
+    const r = nav.getBoundingClientRect();
+    clearInterval(scroller);
+    if (x < r.left + 30) scroller = setInterval(() => { nav.scrollLeft -= 8; }, 16);
+    else if (x > r.right - 30) scroller = setInterval(() => { nav.scrollLeft += 8; }, 16);
+    for (const o of nav.querySelectorAll("a")) {
+      if (o === tab || o.dataset.id === "HOME") continue;
+      const b = o.getBoundingClientRect();
+      if (x > b.left && x < b.right) { nav.insertBefore(tab, x < b.left + b.width / 2 ? o : o.nextSibling); break; }
+    }
+    return true;
+  };
+  const up = () => {
+    clearTimeout(timer); clearInterval(scroller);
+    if (dragging) { tab.classList.remove("lift"); nav.classList.remove("dragging"); save(); }
+    dragging = false; tab = null;
+  };
+  nav.addEventListener("touchstart", e => down(e.target, e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+  nav.addEventListener("touchmove", e => { if (move(e.touches[0].clientX, e.touches[0].clientY)) e.preventDefault(); }, { passive: false });
+  nav.addEventListener("touchend", e => { if (dragging) e.preventDefault(); up(); });
+  nav.addEventListener("touchcancel", up);
+  nav.addEventListener("mousedown", e => down(e.target, e.clientX, e.clientY));
+  window.addEventListener("mousemove", e => move(e.clientX, e.clientY));
+  window.addEventListener("mouseup", up);
+  nav.addEventListener("contextmenu", e => e.preventDefault());
+  nav.addEventListener("dragstart", e => e.preventDefault());
+  nav.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
 }
 
 const escH = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -104,9 +151,7 @@ async function copyFromFrame() {
   const b = JSON.parse(text), fp = b.frame_prefs || {}, wx = b.weather || {};
   const val = (o, k) => { const v = o[k]; return v == null ? undefined : ("s" in v ? v.s : "b" in v ? v.b : "i" in v ? v.i : "l" in v ? v.l : "f" in v ? v.f : v.ss); };
   if (val(fp, "followed_teams")) cfg.set("teams", val(fp, "followed_teams"));
-  if (val(fp, "hidden_calendars")) cfg.set("hiddenCalendars", val(fp, "hidden_calendars"));
-  if (val(fp, "hidden_task_lists")) cfg.set("hiddenTaskLists", val(fp, "hidden_task_lists"));
-  if (val(fp, "menu_order")) cfg.set("menuOrder", val(fp, "menu_order").split(",").filter(Boolean));
+  if (val(fp, "menu_order")) { const o = val(fp, "menu_order").split(",").filter(Boolean); cfg.set("menuOrder", o); cfg.set("frameMenuOrder", o); }
   if (val(fp, "main_account_name")) cfg.set("mainName", val(fp, "main_account_name"));
   if (val(fp, "week_start")) cfg.set("weekStart", val(fp, "week_start"));
   const zips = (val(wx, "zips") || "").split(",").filter(Boolean), got = [];
