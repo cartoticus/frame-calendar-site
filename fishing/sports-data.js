@@ -114,12 +114,17 @@ const Sports = (() => {
   /** Everything for one team's page: info, schedule, roster (with injuries), depth chart, season stats, news. */
   async function team(path, id) {
     const base = `${BASE}${path}/teams/${id}`, opt = p => p.catch(() => null);
-    const [info, sched, roster, depth, stats, news] = await Promise.all([get(base), opt(get(base + "/schedule")), opt(get(base + "/roster")),
+    // Every part is optional: ESPN doesn't send the browser permission (CORS) for /teams/{id} or /depthcharts,
+    // so the team's name, record and logo come from /schedule, which does.
+    const [info, sched, roster, depth, stats, news] = await Promise.all([opt(get(base)), opt(get(base + "/schedule")), opt(get(base + "/roster")),
       opt(get(base + "/depthcharts")), opt(get(base + "/statistics")), opt(get(`${BASE}${path}/news?team=${id}&limit=8`))]);
-    const t = info.team || {};
-    const out = { id, path, name: t.displayName, short: t.name || t.shortDisplayName, abbr: t.abbreviation, logo: ((t.logos || [])[0] || {}).href || "",
-      color: t.color ? "#" + t.color : "", record: (((t.record || {}).items || [])[0] || {}).summary || "", standing: t.standingSummary || "",
-      web: ((t.links || []).find(l => (l.rel || []).includes("clubhouse")) || {}).href || "" };
+    if (!info && !sched && !roster) throw new Error("ESPN didn't answer");
+    const t = (info && info.team) || {}, st = (sched && sched.team) || {}, rt = (roster && roster.team) || {};
+    const out = { id, path, name: t.displayName || st.displayName || rt.displayName || "", short: t.name || st.name || rt.name || t.shortDisplayName || "",
+      abbr: t.abbreviation || st.abbreviation || rt.abbreviation || "", logo: ((t.logos || [])[0] || {}).href || st.logo || rt.logo || "",
+      color: (t.color || st.color || rt.color) ? "#" + (t.color || st.color || rt.color) : "",
+      record: (((t.record || {}).items || [])[0] || {}).summary || st.recordSummary || rt.recordSummary || "", standing: t.standingSummary || st.standingSummary || rt.standingSummary || "",
+      web: ((t.links || []).find(l => (l.rel || []).includes("clubhouse")) || {}).href || st.clubhouse || rt.clubhouse || "" };
     // schedule
     out.games = ((sched && sched.events) || []).map(e => {
       const c = (e.competitions || [])[0] || {}, cs = c.competitors || [];
@@ -140,6 +145,11 @@ const Sports = (() => {
         out.injuries.push({ name: a.displayName, pos: (a.position || {}).abbreviation || "", status: inj ? inj.status : (a.status || {}).name || "Out" });
     }
     out.coach = (((roster && roster.coach) || [])[0] || {});
+    out.roster = {};
+    for (const g of (roster && roster.athletes) || []) for (const a of g.items || []) {
+      if (g.position === "practiceSquad") continue;
+      const pos = (a.position || {}).abbreviation || ""; (out.roster[pos] = out.roster[pos] || []).push(a.displayName);
+    }
     // depth chart: starter and backups at each spot
     out.depth = ((depth && depth.depthchart) || []).map(dc => ({ name: dc.name,
       spots: Object.values(dc.positions || {}).map(v => ({ pos: (v.position || {}).abbreviation || "", players: (v.athletes || []).map(a => a.displayName) })) }));
@@ -151,6 +161,18 @@ const Sports = (() => {
       const picked = WANT.map(n => (c.stats || []).find(x => x.name === n)).filter(x => x && !shown.has(x.name) && shown.add(x.name));
       return { name: c.displayName || c.name, stats: picked.map(x => ({ label: x.displayName || x.name, value: x.displayValue, rank: x.rankDisplayValue || "" })) };
     }).filter(c => c.stats.length);
+    // No depth chart: for football, show who played QB in the last game (from that game's box score).
+    out.lastQB = null;
+    const last = out.games.filter(g => g.state === "post").pop();
+    if (!out.depth.length && path.includes("nfl") && last) {
+      const box = await opt(get(`${BASE}${path}/summary?event=${last.id}`));
+      const mine = (((box || {}).boxscore || {}).players || []).find(x => x.team && x.team.id == id);
+      const pass = ((mine || {}).statistics || []).find(x => x.name === "passing");
+      if (pass && pass.athletes && pass.athletes.length) {
+        const lab = pass.labels || [], v = (a, k) => a.stats[lab.indexOf(k)] || "";
+        out.lastQB = { opp: last.opp, home: last.home, players: pass.athletes.map(a => ({ name: a.athlete.displayName, line: `${v(a, "C/ATT")}, ${v(a, "YDS")} yds` })) };
+      }
+    }
     out.news = ((news && news.articles) || []).map(a => ({ title: a.headline, url: ((a.links || {}).web || {}).href || "", at: a.published ? new Date(a.published) : null }));
     return out;
   }
