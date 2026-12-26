@@ -1,10 +1,10 @@
 "use strict";
-// Home: the frame's Overview page for the phone. Weather, games and holidays need no sign-in.
-// Calendar and Tasks show only counts (the phone has its own calendar and tasks apps).
+// Home: the frame's Overview page for the phone: weather, games and holidays. No sign-in needed.
+// (No calendar or tasks here: the phone has its own apps for those.)
 
 mountNav("HOME");
 const boxes = {};
-const ORDER = ["weather", "calendar", "tasks", "games", "coming"];
+const ORDER = ["weather", "games", "coming"];
 
 function box(id, emoji, title, lines, href, alert) {
   boxes[id] = `<a class="box${alert ? " alert" : ""}" ${href ? `href="${href}"` : ""} id="box-${id}">
@@ -58,92 +58,8 @@ function comingBox() {
   box("coming", "🎉", "Coming up", [first, ...lines, ...now.slice(1, 3).map(h => `${h.emoji} ${escH(h.name)}`)], "holidays.html");
 }
 
-// ---------- counts from Google (only numbers are shown) ----------
-const signInBtn = what => `<button class="mini" data-signin>Sign in with Google</button><span class="dim small"> to see ${what}</span>`;
-function needSignIn() {
-  box("calendar", "📅", "Calendar", ["—", signInBtn("how many events you have")]);
-  box("tasks", "✅", "Tasks", ["—", signInBtn("how many tasks are due")]);
-}
-const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
-
-async function calendarBox() {
-  if (!hasCalendar()) { box("calendar", "📅", "Calendar", ["—", `<button class="mini" data-signin="1">Allow calendar counts</button><span class="dim small"> (one more Google OK)</span>`]); return; }
-  const hidden = cfg.get("hiddenCalendars", []);
-  const start = new Date(); start.setHours(0, 0, 0, 0);
-  const end = new Date(start); end.setDate(end.getDate() + 7);
-  const tomorrow = new Date(start); tomorrow.setDate(tomorrow.getDate() + 1);
-  const cals = ((await gfetch("https://www.googleapis.com/calendar/v3/users/me/calendarList?maxResults=250", {}, "Google Calendar")).items || []).filter(c => !hidden.includes(c.id));
-  let today = 0, week = 0, next = null, left = 0;
-  const now = Date.now();
-  await Promise.all(cals.map(async c => {
-    const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(c.id)}/events?singleEvents=true&orderBy=startTime&maxResults=2500` +
-      `&timeMin=${encodeURIComponent(start.toISOString())}&timeMax=${encodeURIComponent(end.toISOString())}&fields=items(status,start,end)`;
-    let items = [];
-    try { items = (await gfetch(url, {}, "Google Calendar")).items || []; } catch (e) { return; }
-    for (const ev of items) {
-      if (ev.status === "cancelled" || !ev.start) continue;
-      const allDay = !!ev.start.date;
-      const s = allDay ? new Date(ev.start.date + "T00:00") : new Date(ev.start.dateTime);
-      const e = allDay ? new Date((ev.end || ev.start).date + "T00:00") : new Date((ev.end || ev.start).dateTime);
-      const endEx = +e > +s ? e : new Date(+s + 1);
-      week++;
-      if (s < tomorrow && endEx > start) {
-        today++;
-        if (!allDay && +s > now) { left++; if (!next || s < next) next = s; }
-      }
-    }
-  }));
-  const lines = [today ? plural(today, "event") + " today" : "Nothing scheduled today"];
-  if (next) lines.push(`${left} still to come · next at ${timeOf(next)}`);
-  lines.push(`${plural(week, "event")} in the next 7 days`);
-  box("calendar", "📅", "Calendar", lines, null);
-}
-
-async function tasksBox() {
-  const hidden = cfg.get("hiddenTaskLists", []), skip = ["frame notes", "frame ask", "frame backup"];
-  const lists = ((await api("/users/@me/lists?maxResults=100")).items || []).filter(l => !skip.includes(l.title.trim().toLowerCase()) && !hidden.includes(l.title));
-  const today = dayKey(new Date());
-  let overdue = 0, due = 0, upcoming = 0, nodate = 0;
-  await Promise.all(lists.map(async l => {
-    let pageToken = "";
-    for (let page = 0; page < 5; page++) {
-      const r = await api(`/lists/${l.id}/tasks?showCompleted=false&maxResults=100${pageToken ? "&pageToken=" + pageToken : ""}`);
-      for (const t of r.items || []) {
-        if (t.status === "completed" || !t.title) continue;
-        const d = t.due ? t.due.slice(0, 10) : null;
-        if (!d) nodate++; else if (d < today) overdue++; else if (d === today) due++; else upcoming++;
-      }
-      if (!(pageToken = r.nextPageToken)) break;
-    }
-  }));
-  const open = overdue + due + upcoming + nodate;
-  const lines = [overdue ? `${overdue} overdue` : `${open} open, none overdue`];
-  lines.push(`${due} due today · ${upcoming} upcoming`);
-  if (nodate) lines.push(`${nodate} with no date`);
-  box("tasks", "✅", "Tasks", lines, null, overdue > 0);
-}
-
-async function counts(interactive) {
-  if (!interactive && !wasSignedIn()) { needSignIn(); return; }
-  try {
-    await getToken(interactive);
-    await Promise.all([calendarBox().catch(e => box("calendar", "📅", "Calendar", ["—", escH(e.message)])), tasksBox()]);
-  } catch (e) {
-    needSignIn();
-    if (interactive) status(e.message, true);
-  }
-}
-
-document.addEventListener("click", e => {
-  const b = e.target.closest("[data-signin]"); if (!b) return;
-  e.preventDefault();
-  if (b.dataset.signin) { token = null; tokenExp = 0; }
-  counts(true);
-});
-
 hello();
 comingBox();
 weatherBox();
 gamesBox();
-counts(false);
 setInterval(() => { hello(); weatherBox(); gamesBox(); }, 10 * 60000);

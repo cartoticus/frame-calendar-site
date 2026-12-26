@@ -18,14 +18,19 @@
     <div class="head"><h2>Google account</h2></div>
     <p class="dim small" id="account">Not signed in.</p>
     <p><button class="mini" id="signin">Sign in with Google</button> <button id="signout">Sign out</button></p>
-    <p class="dim small">Used for notes and questions to the frame, and for the event and task counts on Home. Use the same Google account as the frame.</p>
+    <p class="dim small">Used for notes and questions to the frame, and for copying the frame's settings. Use the same Google account as the frame.</p>
   </section>
   <section class="card">
     <div class="head"><h2>Copy from the frame</h2></div>
-    <p class="dim small">Copies the frame's weather places, your teams, which calendars and task lists it shows, and its menu order, from the
+    <p class="dim small">Copies the frame's weather places, your teams and its menu order, from the
       settings backup the frame saves in your Google Tasks ("Frame backup"). You can change them here afterwards; the frame isn't changed.</p>
     <p><button class="mini" id="copy">⇩ Copy settings from the frame</button></p>
     <p class="dim small" id="copied"></p>
+  </section>
+  <section class="card">
+    <div class="head"><h2>Menu</h2></div>
+    <p class="dim small">Long-press a tab along the top, then slide it left or right to move it. The order is saved on this phone.</p>
+    <p><button id="resetmenu">Reset to the frame's order</button></p>
   </section>
   <section class="card">
     <div class="head"><h2>Weather places</h2></div>
@@ -36,11 +41,6 @@
     <div class="head"><h2>My teams</h2></div>
     <p class="dim small">Shown first on Sports and Home.</p>
     <div id="teams"></div>
-  </section>
-  <section class="card">
-    <div class="head"><h2>What Home counts</h2></div>
-    <p class="dim small">Calendars and task lists included in the counts on Home.</p>
-    <div id="cals"><p class="dim small">Sign in to choose.</p></div>
   </section>
   <section class="card">
     <div class="head"><h2>Fishing</h2></div>

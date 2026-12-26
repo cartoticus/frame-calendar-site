@@ -1,12 +1,12 @@
 "use strict";
-// Google sign-in shared by the companion pages. One sign-in covers Tasks (notes and questions for the
-// frame, and the task counts on Home), Calendar read-only (event counts on Home) and the account email.
+// Google sign-in shared by the Note, Ask and Settings pages. It covers Tasks (notes and questions for the
+// frame, and copying the frame's settings backup) and the account email.
 // Nothing is stored on any server of ours: the access token stays in this browser tab.
 
 // OAuth "Web application" client in the Frame Calendar Google Cloud project (public, not a secret).
 const CLIENT_ID = "206664455622-7a7ukgiqhk23v0omrdk8g1320eu7hg2a.apps.googleusercontent.com";
-// Tasks, Calendar (read-only), plus the account email so the page can show which Google account it is using.
-const SCOPE = "https://www.googleapis.com/auth/tasks https://www.googleapis.com/auth/calendar.readonly email";
+// Tasks, plus the account email so the page can show which Google account it is using.
+const SCOPE = "https://www.googleapis.com/auth/tasks email";
 const API = "https://tasks.googleapis.com/tasks/v1";
 
 const $ = s => document.querySelector(s);
@@ -18,8 +18,6 @@ try { const t = JSON.parse(sessionStorage.getItem("notes.token3") || "null"); if
 function status(msg, err) { const el = $("#status"); if (!el) return; el.textContent = msg; el.className = "status" + (err ? " err" : ""); }
 /** True once this phone has signed in before (so a quiet sign-in can be tried). */
 const wasSignedIn = () => !!localStorage.getItem("notes.signedIn");
-/** True if the current sign-in allows calendar reading (sign-ins from before the companion app only had Tasks). */
-const hasCalendar = () => /calendar/.test(tokenScope);
 
 /** Resolves with a valid access token, asking Google (silently after the first time) when needed. */
 function getToken(interactive) {
