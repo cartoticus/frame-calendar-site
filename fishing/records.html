@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Record fish</title>
+<meta name="theme-color" content="#0f1720">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <div id="list">
+    <div class="lhead"><a class="back" href="fishing.html">← Fishing</a><h1>🏆 Record fish</h1></div>
+    <section class="card lfilt">
+      <label>State <select id="st"><option value="US">Largest in the U.S.</option></select></label>
+      <input id="q" type="search" placeholder="Search for a fish" aria-label="Search for a fish">
+    </section>
+    <section class="card" id="rows"><p class="dim">Loading…</p></section>
+  </div>
+  <div id="detail" hidden></div>
+</main>
+<script src="common.js"></script>
+<script src="records.js"></script>
+</body>
+</html>

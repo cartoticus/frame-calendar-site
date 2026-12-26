@@ -93,7 +93,7 @@ function showLake(l) {
       ${fact("Size", acres)}${fact("Depth", depth)}
       ${fact("Location", `<a href="${mapsAt(l.lat, l.lon)}" target="_blank" rel="noopener">See it on the map ↗</a>`)}</dl></section>
     <section class="card"><div class="head"><h2>🐟 Fish</h2></div>
-      ${(l.fish || []).length ? `<div class="chips">${l.fish.map(f => `<span>${escH(f)}</span>`).join("")}</div>` : `<p class="dim">Not listed</p>`}
+      ${(l.fish || []).length ? `<div class="chips">${l.fish.map(f => `<a href="records.html#${encodeURIComponent(f)}">${escH(f)}</a>`).join("")}</div><p class="dim small">Tap a fish for state and U.S. records.</p>` : `<p class="dim">Not listed</p>`}
       ${(l.alsoFish || []).length ? `<p class="small"><b>Also there:</b> ${escH(l.alsoFish.join(", "))}</p>` : ""}
       ${l.stocked ? `<p class="small"><b>Stocking:</b> ${escH(l.stocked)}</p>` : ""}
       <p class="small"><a href="learn.html">Learn: rules, seasons and how to catch them</a></p></section>

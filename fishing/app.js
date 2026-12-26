@@ -423,6 +423,7 @@ function render() {
     <a class="btn learn" href="learn.html">📚 Learn: fish, rivers, knots, rules</a>
     <a class="btn learn ice" href="ice.html">🧊 Ice reports</a>
     <a class="btn learn lakesb" href="lakes.html">🏞️ Lakes &amp; ponds</a>
+    <a class="btn learn recordsb" href="records.html">🏆 Record fish</a>
     <p class="status">${esc(state.status)}</p></header>`;
 
   const periods = d.periods.map(p => {
