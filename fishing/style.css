@@ -185,3 +185,13 @@ table.icet td { border-top: 1px solid #ffffff14; padding: 6px 4px; vertical-alig
 .warnc { color: #ffd98a; }
 ul.ilinks { padding-left: 18px; }
 
+/* lakes and ponds */
+.lfilt label{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.lfilt select,.lfilt input[type=search]{flex:1;min-width:0;width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid #2b3a4a;background:var(--bg);color:var(--text)}
+.lakes{list-style:none;margin:0;padding:0}
+.lakes a{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #243444;color:inherit;text-decoration:none}
+.lakes .ln{flex:1;display:flex;flex-direction:column}.lakes .ld{text-align:right;white-space:nowrap}
+#detail a{color:var(--accent)}#detail a.back{color:var(--text);white-space:nowrap}
+.launch+.launch{border-top:1px solid #243444;margin-top:12px;padding-top:4px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0}.facts dt{color:var(--dim)}.facts dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:#1d3a52;border-radius:999px;padding:4px 12px;font-size:15px}
