@@ -422,6 +422,7 @@ function render() {
     <button class="big" data-speak="summary">🔊 Tell me today's conditions</button>
     <a class="btn learn" href="learn.html">📚 Learn: fish, rivers, knots, rules</a>
     <a class="btn learn ice" href="ice.html">🧊 Ice reports</a>
+    <a class="btn learn lakesb" href="lakes.html">🏞️ Lakes &amp; ponds</a>
     <p class="status">${esc(state.status)}</p></header>`;
 
   const periods = d.periods.map(p => {
