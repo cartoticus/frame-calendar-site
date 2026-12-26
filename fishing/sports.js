@@ -7,7 +7,7 @@ const followed = cfg.get("teams", []);
 
 function gameCard(g) {
   const mine = Sports.isFollowed(g, followed);
-  const row = (s, other) => `<div class="team${g.state === "post" && s.winner ? " win" : ""}"><span class="abbr">${escH(s.abbr)}</span><span class="tn">${escH(s.name)} <span class="dim small">${escH(s.record)}</span></span><span class="sc">${g.state === "pre" ? "" : escH(s.score)}</span></div>`;
+  const row = (s, other) => `<div class="team${g.state === "post" && s.winner ? " win" : ""}"><span class="abbr">${escH(s.abbr)}</span><span class="tn"><a class="tlink" data-team="${g.league}|${escH(s.id)}" href="team.html?league=${g.league}&id=${escH(s.id)}">${escH(s.name)}</a> <span class="dim small">${escH(s.record)}</span></span><span class="sc">${g.state === "pre" ? "" : escH(s.score)}</span></div>`;
   const when = g.state === "pre" ? new Date(g.startMs).toLocaleString("en-US", { weekday: "short", month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" }) : g.status;
   return `<button class="game${g.live ? " live" : ""}${mine ? " mine" : ""}" data-game="${g.id}">
     <div class="gs">${g.emoji} ${g.live ? '<b class="livedot">● LIVE</b> ' : ""}${escH(when)}${g.tv ? ` · ${escH(g.tv)}` : ""}${mine ? " · ⭐" : ""}</div>
@@ -55,7 +55,7 @@ async function standings(path) {
   $("#body").innerHTML = '<p class="dim">Loading standings…</p>';
   const divs = await Sports.standings(path), league = path.endsWith("nfl") ? "NFL" : "MLB";
   $("#body").innerHTML = divs.map(d => `<section class="card"><div class="head"><h2>${escH(d.name)}</h2></div><table class="stand"><tbody>${d.teams.map(t =>
-    `<tr class="${followed.includes(league + ":" + t.name) ? "mine" : ""}"><td>${t.clinch ? `<span class="dim small">${escH(t.clinch)}-</span>` : ""}${escH(t.name)}</td><td>${escH(t.record)}</td><td class="dim">${escH(t.gb)}</td><td class="dim">${escH(t.streak)}</td></tr>`).join("")}</tbody></table></section>`).join("") +
+    `<tr class="${followed.includes(league + ":" + t.name) ? "mine" : ""}"><td>${t.clinch ? `<span class="dim small">${escH(t.clinch)}-</span>` : ""}<a class="tlink" href="team.html?league=${league}&id=${escH(t.id)}">${escH(t.name)}</a></td><td>${escH(t.record)}</td><td class="dim">${escH(t.gb)}</td><td class="dim">${escH(t.streak)}</td></tr>`).join("")}</tbody></table></section>`).join("") +
     `<section class="card"><div class="head"><h2>Key</h2></div><p class="small">Columns: team, record, games behind, streak.</p>${Object.entries(divs.key || {}).sort().map(([k, v]) =>
       `<p class="small"><b>${escH(k)}</b> = ${escH(v.toLowerCase())}</p>`).join("")}<p class="dim small">The letters come from ESPN and differ between the NFL and MLB.</p></section>`;
 }
@@ -71,6 +71,7 @@ async function show() {
 
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-tab]"); if (t) { tab = t.dataset.tab; sessionStorage.setItem("sports.tab", tab); show(); return; }
+  const tl = e.target.closest("a.tlink"); if (tl) return; // a team name opens its own page
   const g = e.target.closest("[data-game]"); if (g) { openGame(g.dataset.game); return; }
   if (e.target.closest("[data-close]")) $("#game").close();
   if (e.target.closest("[data-refresh]")) show();
