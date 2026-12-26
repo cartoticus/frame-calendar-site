@@ -56,7 +56,8 @@ async function standings(path) {
   const divs = await Sports.standings(path), league = path.endsWith("nfl") ? "NFL" : "MLB";
   $("#body").innerHTML = divs.map(d => `<section class="card"><div class="head"><h2>${escH(d.name)}</h2></div><table class="stand"><tbody>${d.teams.map(t =>
     `<tr class="${followed.includes(league + ":" + t.name) ? "mine" : ""}"><td>${t.clinch ? `<span class="dim small">${escH(t.clinch)}-</span>` : ""}${escH(t.name)}</td><td>${escH(t.record)}</td><td class="dim">${escH(t.gb)}</td><td class="dim">${escH(t.streak)}</td></tr>`).join("")}</tbody></table></section>`).join("") +
-    '<p class="dim small">Columns: record, games behind, streak. x/y/z/* = clinched a playoff spot, division or top seed.</p>';
+    `<section class="card"><div class="head"><h2>Key</h2></div><p class="small">Columns: team, record, games behind, streak.</p>${Object.entries(divs.key || {}).sort().map(([k, v]) =>
+      `<p class="small"><b>${escH(k)}</b> = ${escH(v.toLowerCase())}</p>`).join("")}<p class="dim small">The letters come from ESPN and differ between the NFL and MLB.</p></section>`;
 }
 
 async function show() {
