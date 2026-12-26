@@ -54,6 +54,9 @@ const Holidays = (() => {
   const LNY = { 2025: "01-29", 2026: "02-17", 2027: "02-06", 2028: "01-26", 2029: "02-13", 2030: "02-03", 2031: "01-23", 2032: "02-11",
     2033: "01-31", 2034: "02-19", 2035: "02-08", 2036: "01-28", 2037: "02-15", 2038: "02-04", 2039: "01-24", 2040: "02-12" };
 
+  const KWANZAA = ["Umoja (Unity)", "Kujichagulia (Self-Determination)", "Ujima (Collective Work and Responsibility)",
+    "Ujamaa (Cooperative Economics)", "Nia (Purpose)", "Kuumba (Creativity)", "Imani (Faith)"];
+
   function compute(y) {
     const out = [];
     const put = (date, name, kind, emoji, note = "") => { if (date && date.getFullYear() === y) out.push({ date, name, kind, emoji, note }); };
@@ -136,7 +139,8 @@ const Holidays = (() => {
     put(D(y, 9, 11), "Patriot Day", CU, "🇺🇸");
     put(D(y, 10, 31), "Halloween", CU, "🎃");
     put(D(y, 12, 7), "Pearl Harbor Remembrance Day", CU, "⚓");
-    put(D(y, 12, 26), "Kwanzaa begins", CU, "🕯️");
+    // Kwanzaa: Dec 26 - Jan 1, one principle (Nguzo Saba) a day. Jan 1 is day 7 of the previous year's Kwanzaa.
+    KWANZAA.forEach((pr, i) => put(i < 6 ? D(y, 12, 26 + i) : D(y, 1, 1), "Kwanzaa: " + pr, CU, "🕯️", `Day ${i + 1} of 7` + (i === 5 ? " · Karamu feast" : "")));
     put(D(y, 12, 31), "New Year's Eve", CU, "🥂");
     put(nth(y, 3, 2, SUN), "Daylight saving time begins", CU, "⏰", "Clocks spring forward 1 hour");
     put(nth(y, 11, 1, SUN), "Daylight saving time ends", CU, "⏰", "Clocks fall back 1 hour");
