@@ -168,3 +168,20 @@ label.tog{display:flex;align-items:center;gap:8px;padding:6px 0}label.tog input{
 a.tlink{color:inherit;text-decoration:underline;text-decoration-color:#5cc8ff66;text-underline-offset:3px}
 .trow{display:flex;gap:14px;align-items:center}.trow img{width:64px;height:64px;object-fit:contain}
 details summary{cursor:pointer;color:var(--accent);margin:8px 0}
+/* ice reports */
+.icewarn { background: #3a2a0a; border: 1px solid #c98a12; color: #ffd98a; border-radius: 10px; padding: 10px 12px; margin: 8px 0; }
+.irep { border-top: 1px solid #ffffff1a; padding: 8px 0; }
+.irep.stale { opacity: .65; }
+.irep .ihead b { font-size: 1.05em; }
+.itag { font-size: .8em; border-radius: 6px; padding: 1px 6px; margin-left: 4px; }
+.itag.new { background: #1d4a7a; color: #cfe6ff; }
+.itag.older { background: #5a3e0a; color: #ffd98a; }
+.itag.old { background: #4a1a1a; color: #ffb3b3; }
+table.icet { width: 100%; border-collapse: collapse; }
+table.icet td { border-top: 1px solid #ffffff14; padding: 6px 4px; vertical-align: top; }
+.ice-open { color: #9fb3c8; }
+.ice-thin { color: #ffb3b3; }
+.ice-est { color: #cfe6ff; }
+.warnc { color: #ffd98a; }
+ul.ilinks { padding-left: 18px; }
+

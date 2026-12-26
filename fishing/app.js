@@ -421,6 +421,7 @@ function render() {
     ${state.gauges.length > 1 ? `<div class="picker">${picks}</div>` : ""}
     <button class="big" data-speak="summary">🔊 Tell me today's conditions</button>
     <a class="btn learn" href="learn.html">📚 Learn: fish, rivers, knots, rules</a>
+    <a class="btn learn ice" href="ice.html">🧊 Ice reports</a>
     <p class="status">${esc(state.status)}</p></header>`;
 
   const periods = d.periods.map(p => {
