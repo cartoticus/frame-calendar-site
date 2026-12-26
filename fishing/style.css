@@ -157,3 +157,9 @@ body.insession{overflow:hidden}
 #zip{font:inherit;width:120px;padding:8px;border-radius:10px;border:1px solid #2b3a4a;background:var(--bg);color:var(--text)}
 label.tog{display:flex;align-items:center;gap:8px;padding:6px 0}label.tog input{width:20px;height:20px}label.tog i{width:12px;height:12px;border-radius:50%;display:inline-block}
 .hols li{cursor:pointer}
+.v-good{color:var(--ideal)}
+.verdict{font-size:24px;font-weight:700;margin:2px 0 6px}
+.whys{list-style:none;padding:0;margin:0 0 6px}.whys li{padding:2px 0;font-size:15px}.whys .plus{color:#8fd8a0}.whys .minus{color:#ff9e8f}
+.trend{display:flex;gap:3px;margin:4px 0 6px}.trend span{flex:1;text-align:center;font-size:11px;padding:5px 1px;border-radius:6px;opacity:.45;background:#1f2d3b;line-height:1.2}
+.trend span.on{opacity:1;font-weight:700;outline:2px solid var(--text)}
+.trend .t-good{background:#1f5b33}.trend .t-neutral{background:#2b3a4a}.trend .t-slow{background:#6b5216}.trend .t-poor{background:#6b2620}

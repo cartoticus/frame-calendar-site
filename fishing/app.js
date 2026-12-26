@@ -114,6 +114,31 @@ function explainRating(d, label = "Today") {
   return lines.concat(pts);
 }
 
+/** The next feeding period (today or tomorrow) that rates Fair or better, or "". */
+function nextWindow(d, river, now) {
+  const tm = Fishing.day(addDays(now, 1), state.place, state.weather);
+  for (const [day, label] of [[d, ""], [tm, "tomorrow "]]) for (const p of day.periods) {
+    if (p.end <= now) continue;
+    const mid = new Date((+p.start + +p.end) / 2), v = Fishing.nowVerdict(day, null, river, mid);
+    if (v.word !== "Poor" && !v.dark && mid > now) return { p, label, v };
+  }
+  return null;
+}
+function nextBetter(d, river, now) {
+  const n = nextWindow(d, river, now);
+  return n ? `<p class="dim">Next better window: ${n.label}${t(n.p.start)} – ${t(n.p.end)} (${n.p.major ? "major" : "minor"} period, ${n.v.word.toLowerCase()})</p>` : "";
+}
+function explainNow(v, d) {
+  const out = [`Right now is a ${v.word.toLowerCase()} time to fish. Today is rated ${ratingWord(d.rating).toLowerCase()}, ${d.rating} out of 4 fish.`];
+  for (const x of v.plus) out.push("Helping: " + x + ".");
+  for (const x of v.minus) out.push("Hurting: " + x + ".");
+  out.push("How it's worked out: it starts from today's rating of 1 to 4 fish. Being inside a major feeding period adds 1, a minor one adds a half, and being within an hour of sunrise or sunset adds a half.",
+    "Darkness takes 1 away. Pressure that is falling adds 1, and pressure rising fast or very high takes 1 away. Wind of 20 miles an hour or more takes 1 away.",
+    "A river much above normal takes 1 away, because high muddy water is hard to fish. Much below normal takes a half away.",
+    "4 or more is good, 2 and a half or more is fair, and anything lower is poor.");
+  return out;
+}
+
 function explainPeriods(d) {
   const now = new Date();
   const out = ["Solunar theory says fish feed more at set times each day, driven by the moon.",
@@ -150,9 +175,9 @@ function explainPressure(c) {
   const out = [`The barometer reads ${fmt(inHg, 2)} inches at sea level, which is ${zone.toLowerCase()}.`,
     `Over the last 6 hours it has ${w === "steady" ? "stayed steady" : (c.trend < 0 ? "dropped " : "climbed ") + fmt(hg, 2) + " inches, so it is " + w}.`,
     `Verdict: ${verdict}. ${why}.`,
-    "The ideal range is about 29.80 to 30.20 inches. The direction it is moving matters more than the number."];
+    "The normal range is about 29.80 to 30.20 inches. The direction it is moving matters more than the number: falling is good for fishing, steady is normal, rising slowly slows fishing, and rising fast is poor."];
   const tip = { Best: "Good time to be out. Fish are likely active, so cover water with moving lures.",
-    Ideal: "Normal day. Fish your usual spots and patterns.",
+    Good: "Normal day. Fish your usual spots and patterns.",
     Fair: "Fish may be picky. Slow down a little.",
     Poor: "Fish are likely deep and sluggish. Go slow, fish deeper, and use smaller baits." }[verdict];
   out.push(tip);
@@ -217,7 +242,9 @@ function explainMonth() {
 
 function summarySpeech() {
   const { d, c } = todayParts();
-  const parts = [`Fishing for ${state.place.name}.`, explainRating(d)[0]];
+  const rv = (state.rivers || []).find(x => x.site === currentRiver()), rn = rv && rv.flow != null ? normals(rv.site, "00060") : null;
+  const nv = Fishing.nowVerdict(d, c, rn ? River.classify(rv.flow, rn) : null);
+  const parts = [`Fishing for ${state.place.name}.`, `Right now is a ${nv.word.toLowerCase()} time to fish.`, explainRating(d)[0]];
   parts.push(`The moon is a ${d.moonName.toLowerCase()}, ${d.illumination} percent lit.`);
   if (c) {
     const inHg = inHgOf(c.pressureHpa), [verdict, why] = Fishing.pressureVerdict(inHg, c.trend);
@@ -350,14 +377,18 @@ function pressureGauge(c) {
   const inHg = inHgOf(c.pressureHpa), w = Fishing.trendWord(c.trend);
   const [verdict, why] = Fishing.pressureVerdict(inHg, c.trend);
   const zones = [[29.2, 29.6, "poor"], [29.6, 29.8, "fair"], [29.8, 30.2, "ideal"], [30.2, 30.5, "fair"], [30.5, 30.8, "poor"]];
+  const steps = [["falling fast", "↓↓", "good"], ["falling", "↓", "good"], ["steady", "→", "neutral"], ["rising", "↑", "slow"], ["rising fast", "↑↑", "poor"]];
+  const trend = `<div class="trend">${steps.map(([k, a, e]) => `<span class="t-${e}${k === w ? " on" : ""}">${a} ${k}</span>`).join("")}</div>`;
   return `<div class="gauge">
     <div class="grow"><b>${fmt(inHg, 2)} inHg ${arrowOf(w)} ${w}</b><b class="v-${verdict.toLowerCase()}">Pressure: ${verdict}</b></div>
     <div class="ticks">${[29.6, 29.8, 30.2, 30.5].map(v => `<span style="left:${x(v)}">${v.toFixed(1)}</span>`).join("")}</div>
     <div class="bar">${zones.map(([a, b, k]) => `<i class="z-${k}" style="left:${x(a)};width:calc(${x(b)} - ${x(a)})"></i>`).join("")}
       <em style="left:${x(inHg)}"></em></div>
-    <div class="labels"><span style="left:${x(29.4)}">Low</span><span style="left:${x(30)}">Ideal</span><span style="left:${x(30.65)}">High</span></div>
+    <div class="labels"><span style="left:${x(29.4)}">Low</span><span style="left:${x(30)}">Normal</span><span style="left:${x(30.65)}">High</span></div>
+    <p class="dim small" style="margin-top:10px">Change in the last 6 hours</p>${trend}
     <p class="dim">${esc(why)}</p>
-    <p class="dim small">Best = normal pressure that is steady or slowly falling</p>
+    <p class="dim small">The bar is the reading itself. The row under it is how fast it's changing, which matters more:
+      falling is good for fishing, rising fast is poor.</p>
   </div>`;
 }
 
@@ -396,6 +427,13 @@ function render() {
     const active = now >= p.start && now < p.end;
     return `<li class="${active ? "now" : ""}">${p.major ? "★ Major" : "☆ Minor"} <span>${t(p.start)} – ${t(p.end)}</span>${active ? " ← happening now" : ""}</li>`;
   }).join("");
+  const rv = (state.rivers || []).find(x => x.site === currentRiver()) || (state.rivers || [])[0];
+  const rn = rv && rv.flow != null ? normals(rv.site, "00060") : null;
+  const nv = Fishing.nowVerdict(d, c, rn ? River.classify(rv.flow, rn) : null, now);
+  html += card("now", "Right now", `<div class="verdict v-${nv.word.toLowerCase()}">${{ Good: "✅ Good time to fish", Fair: "🟡 Fair time to fish", Poor: "⛔ Poor time to fish" }[nv.word]}</div>
+    <p class="dim small">Starts from today's rating: ${ratingWord(d.rating)}, ${d.rating} of 4 fish</p>
+    <ul class="whys">${nv.plus.map(x => `<li class="plus">✓ ${esc(x)}</li>`).join("")}${nv.minus.map(x => `<li class="minus">✗ ${esc(x)}</li>`).join("")}</ul>
+    ${nextBetter(d, rn ? River.classify(rv.flow, rn) : null, now)}`, () => explainNow(nv, d));
   html += card("today", "Today", `
     <div class="today"><div class="moon">${d.moonEmoji}</div><div>
       <div class="rating">${ratingWord(d.rating)} <span>${fish(d.rating)}</span></div>
