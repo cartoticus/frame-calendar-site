@@ -50,6 +50,10 @@ const Holidays = (() => {
     ["11-3","National Sandwich Day 🥪"],["11-6","National Nachos Day 🧀"],["11-13","World Kindness Day 💛"],["11-26","National Cake Day 🎂"],
     ["12-4","National Cookie Day 🍪"],["12-13","National Cocoa Day ☕"],["12-18","National Bake Cookies Day 🍪"],["12-21","Winter solstice (shortest day) ❄️"],["12-27","National Fruitcake Day 🍰"]];
 
+  // Published Lunar New Year dates (the browser's Chinese calendar can be a day off, as with Feb 6, 2027).
+  const LNY = { 2025: "01-29", 2026: "02-17", 2027: "02-06", 2028: "01-26", 2029: "02-13", 2030: "02-03", 2031: "01-23", 2032: "02-11",
+    2033: "01-31", 2034: "02-19", 2035: "02-08", 2036: "01-28", 2037: "02-15", 2038: "02-04", 2039: "01-24", 2040: "02-12" };
+
   function compute(y) {
     const out = [];
     const put = (date, name, kind, emoji, note = "") => { if (date && date.getFullYear() === y) out.push({ date, name, kind, emoji, note }); };
@@ -113,9 +117,10 @@ const Holidays = (() => {
         if (m === 1 && d === 1) put(date, "Islamic New Year", M, "🌙", approx);
         if (m === 3 && d === 12) put(date, "Mawlid (Prophet's Birthday)", M, "🌙", approx);
       }
-      if (c && c.month === "1" && +c.day === 1) put(date, "Lunar New Year", CU, "🧧");
+      if (!LNY[y] && c && c.month === "1" && +c.day === 1) put(date, "Lunar New Year", CU, "🧧");
     }
 
+    if (LNY[y]) put(D(y, +LNY[y].slice(0, 2), +LNY[y].slice(3)), "Lunar New Year", CU, "🧧");
     put(D(y, 2, 2), "Groundhog Day", CU, "🦫");
     put(D(y, 2, 14), "Valentine's Day", CU, "❤️");
     put(add(e, -47), "Mardi Gras", CU, "🎭");
