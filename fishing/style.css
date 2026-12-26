@@ -194,4 +194,4 @@ ul.ilinks { padding-left: 18px; }
 #detail a{color:var(--accent)}#detail a.back{color:var(--text);white-space:nowrap}
 .launch+.launch{border-top:1px solid #243444;margin-top:12px;padding-top:4px}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0}.facts dt{color:var(--dim)}.facts dd{margin:0}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:#1d3a52;border-radius:999px;padding:4px 12px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span,#detail .chips a{color:var(--text);text-decoration:none;background:#1d3a52;border-radius:999px;padding:8px 12px;font-size:15px}
