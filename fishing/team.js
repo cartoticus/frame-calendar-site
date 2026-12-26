@@ -9,7 +9,11 @@ const card = (title, inner) => inner ? `<section class="card"><div class="head">
 
 function whoPlays(t, next) {
   const find = (pos, sheet) => { for (const d of t.depth) if (!sheet || sheet.test(d.name)) { const s = d.spots.find(x => x.pos === pos); if (s) return s.players; } return []; };
-  const hurt = n => { const i = t.injuries.find(x => x.name === n); return i ? ` <span class="note">(${escH(i.status)})</span>` : ""; };
+  const hurt = n => {
+    const i = t.injuries.find(x => x.name === n);
+    let st = i ? i.status : ""; if (!st) for (const d of t.depth) for (const sp of d.spots) if (sp.hurt && sp.hurt[n]) st = sp.hurt[n];
+    return st ? ` <span class="note">(${escH(st)})</span>` : "";
+  };
   let html = "";
   if (league === "NFL") {
     const qb = find("QB");
@@ -35,7 +39,7 @@ function whoPlays(t, next) {
     html += `<details><summary>${escH(d.name)} · starters and backups</summary><table class="stand small"><tbody>${d.spots.map(s =>
       `<tr><td><b>${escH(s.pos)}</b></td><td>${s.players[0] ? escH(s.players[0]) + hurt(s.players[0]) : "—"}</td><td class="dim">${s.players.slice(1, 3).map(escH).join(", ")}</td></tr>`).join("")}</tbody></table></details>`;
   }
-  if (t.depth.length) html += `<p class="dim small">The first name at each spot is the starter. The others are backups.</p>`;
+  if (t.depth.length) html += `<p class="dim small">The first name at each spot is the starter. The others are backups.${t.depthSource && t.depthSource !== "ESPN" ? ` Depth chart from ${t.depthSource === "MLB" ? "MLB.com" : "Sleeper"}.` : ""}</p>`;
   else if (html) html += `<p class="dim small">ESPN's depth chart (starters and backups) didn't load, so this is from the last game and the roster.</p>`;
   return html;
 }
