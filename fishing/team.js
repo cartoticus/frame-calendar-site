@@ -14,24 +14,36 @@ function whoPlays(t, next) {
   if (league === "NFL") {
     const qb = find("QB");
     if (qb.length) html += `<p class="big2">🏈 QB: ${escH(qb[0])}${hurt(qb[0])}</p>` + (qb.length > 1 ? `<p class="dim">Backups: ${qb.slice(1).map(n => escH(n) + hurt(n)).join(", ")}</p>` : "");
+    else if (t.lastQB) {
+      const [first, ...rest] = t.lastQB.players, others = (t.roster.QB || []).filter(n => !t.lastQB.players.some(p => p.name === n));
+      html += `<p class="big2">🏈 QB last game: ${escH(first.name)}${hurt(first.name)}</p><p class="dim small">${t.lastQB.home ? "vs" : "@"} ${escH(t.lastQB.opp)}: ${escH(first.line)}` +
+        (rest.length ? `. Also threw: ${rest.map(p => escH(p.name) + " (" + escH(p.line) + ")").join(", ")}` : "") + `</p>` +
+        (others.length ? `<p class="dim">Other QBs: ${others.map(n => escH(n) + hurt(n)).join(", ")}</p>` : "");
+    } else if ((t.roster.QB || []).length) html += `<p>QBs on the roster: ${t.roster.QB.map(n => escH(n) + hurt(n)).join(", ")}</p>`;
   } else {
     const pr = next && next.probables.length ? next.probables : [];
     if (pr.length) html += `<p class="big2">⚾ Probable pitchers next game: ${pr.map(escH).join(" vs ")}</p>`;
     const sp = find("SP").length ? find("SP") : find("P");
     if (sp.length) html += `<p><b>Starting pitchers:</b> ${sp.slice(0, 5).map(n => escH(n) + hurt(n)).join(", ")}</p>`;
     const cl = find("CL"); if (cl.length) html += `<p class="dim">Closer: ${escH(cl[0])}${hurt(cl[0])}</p>`;
+    if (!t.depth.length && (t.roster.SP || t.roster.P || t.roster.RP)) {
+      const ps = [...(t.roster.SP || []), ...(t.roster.P || []), ...(t.roster.RP || [])];
+      html += `<p class="dim">Pitchers on the roster: ${ps.map(n => escH(n) + hurt(n)).join(", ")}</p>`;
+    }
   }
   for (const d of t.depth) {
     html += `<details><summary>${escH(d.name)} · starters and backups</summary><table class="stand small"><tbody>${d.spots.map(s =>
       `<tr><td><b>${escH(s.pos)}</b></td><td>${s.players[0] ? escH(s.players[0]) + hurt(s.players[0]) : "—"}</td><td class="dim">${s.players.slice(1, 3).map(escH).join(", ")}</td></tr>`).join("")}</tbody></table></details>`;
   }
-  return html ? html + `<p class="dim small">The first name at each spot is the starter. The others are backups.</p>` : "";
+  if (t.depth.length) html += `<p class="dim small">The first name at each spot is the starter. The others are backups.</p>`;
+  else if (html) html += `<p class="dim small">ESPN's depth chart (starters and backups) didn't load, so this is from the last game and the roster.</p>`;
+  return html;
 }
 
 async function load() {
   if (!id) { $("#body").innerHTML = '<p class="dim">No team picked.</p>'; return; }
   let t;
-  try { t = await Sports.team(path, id); } catch (e) { $("#body").innerHTML = '<p class="status err">Couldn\'t reach ESPN. Check your connection.</p>'; return; }
+  try { t = await Sports.team(path, id); } catch (e) { $("#body").innerHTML = '<p class="status err">Couldn\'t reach ESPN. Check your connection.</p><p><button onclick="location.reload()">Try again</button></p>'; return; }
   document.title = t.name;
   const key = `${league}:${t.short}`, mine = cfg.get("teams", []).includes(key);
   const now = Date.now(), past = t.games.filter(g => g.state === "post"), next = t.games.find(g => g.state !== "post");
