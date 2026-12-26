@@ -3,7 +3,7 @@
 // The data is in fish-records.json. A record the sources don't give is shown as "Not listed", never guessed.
 
 const $ = s => document.querySelector(s);
-const STATES = { MA: "Massachusetts", CT: "Connecticut", NY: "New York", VT: "Vermont" };
+const STATES = { MA: "Massachusetts", CT: "Connecticut", NY: "New York", VT: "Vermont", NH: "New Hampshire" };
 // Names used on lake pages that share a record with another name here.
 const SAME = { "Atlantic salmon": "Landlocked salmon" };
 // So a search for "sunfish" also finds the kinds that don't have it in their name.
