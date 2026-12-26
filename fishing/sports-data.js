@@ -111,6 +111,45 @@ const Sports = (() => {
     return out;
   }
 
+  // Depth charts from sources that allow browser requests (CORS). Same shape as ESPN's: [{ name, spots: [{ pos, players }] }].
+  const NFL_ORDER = [["Offense", ["QB", "RB", "LWR", "RWR", "SWR", "TE", "LT", "LG", "C", "RG", "RT"]],
+    ["Defense", ["LDE", "LDT", "NT", "RDT", "RDE", "LOLB", "LILB", "MLB", "RILB", "ROLB", "WLB", "SLB", "LCB", "RCB", "NB", "FS", "SS", "WS"]],
+    ["Special teams", ["K", "P", "LS", "KR", "PR"]]];
+  const NFL_FIX = { WSH: "WAS" }, MLB_FIX = { CHW: "CWS", ARI: "AZ" };
+  async function sleeperDepth() {
+    const old = cfgGet("sleeperDepth");
+    if (old && Date.now() - old.at < 12 * 3600000) return old.teams;
+    // About 2.5 MB once every 12 hours; only the depth chart is kept.
+    const all = await get("https://api.sleeper.app/v1/players/nfl"), teams = {};
+    for (const p of Object.values(all)) {
+      if (!p.team || p.depth_chart_order == null || !p.depth_chart_position) continue;
+      ((teams[p.team] = teams[p.team] || {})[p.depth_chart_position] = teams[p.team][p.depth_chart_position] || [])
+        .push([p.depth_chart_order, p.full_name || `${p.first_name} ${p.last_name}`, p.injury_status || ""]);
+    }
+    cfgSet("sleeperDepth", { at: Date.now(), teams });
+    return teams;
+  }
+  async function altDepth(path, abbr) {
+    if (!abbr) return null;
+    if (path.includes("nfl")) {
+      const t = (await sleeperDepth())[NFL_FIX[abbr] || abbr]; if (!t) return null;
+      return NFL_ORDER.map(([name, poss]) => ({ name, spots: poss.filter(p => t[p]).map(p => ({ pos: p.replace(/^[LRS](WR)$/, "WR"),
+        players: t[p].sort((a, b) => a[0] - b[0]).map(x => x[1]), hurt: Object.fromEntries(t[p].filter(x => x[2]).map(x => [x[1], x[2]])) })) })).filter(d => d.spots.length);
+    }
+    if (path.includes("mlb")) {
+      const teams = cfgGet("mlbTeams") || (await get("https://statsapi.mlb.com/api/v1/teams?sportId=1")).teams.map(t => [t.abbreviation, t.id]);
+      cfgSet("mlbTeams", teams);
+      const hit = teams.find(t => t[0] === (MLB_FIX[abbr] || abbr)); if (!hit) return null;
+      const j = await get(`https://statsapi.mlb.com/api/v1/teams/${hit[1]}/roster/depthChart`), by = {};
+      for (const r of j.roster || []) { let pos = (r.position || {}).abbreviation || "?"; if (pos === "CP") pos = "CL"; if (pos === "P") pos = "RP"; (by[pos] = by[pos] || []).push(r.person.fullName); }
+      const ORDER = ["SP", "RP", "CL", "C", "1B", "2B", "3B", "SS", "LF", "CF", "RF", "DH"];
+      return [{ name: "Depth chart", spots: ORDER.filter(p => by[p]).map(p => ({ pos: p, players: by[p] })) }];
+    }
+    return null;
+  }
+  function cfgGet(k) { try { return JSON.parse(localStorage.getItem("frame." + k) || "null"); } catch (e) { return null; } }
+  function cfgSet(k, v) { try { localStorage.setItem("frame." + k, JSON.stringify(v)); } catch (e) { /* full */ } }
+
   /** Everything for one team's page: info, schedule, roster (with injuries), depth chart, season stats, news. */
   async function team(path, id) {
     const base = `${BASE}${path}/teams/${id}`, opt = p => p.catch(() => null);
@@ -161,7 +200,13 @@ const Sports = (() => {
       const picked = WANT.map(n => (c.stats || []).find(x => x.name === n)).filter(x => x && !shown.has(x.name) && shown.add(x.name));
       return { name: c.displayName || c.name, stats: picked.map(x => ({ label: x.displayName || x.name, value: x.displayValue, rank: x.rankDisplayValue || "" })) };
     }).filter(c => c.stats.length);
-    // No depth chart: for football, show who played QB in the last game (from that game's box score).
+    // ESPN's depth chart is blocked in browsers: use Sleeper (NFL) or MLB's own stats service instead.
+    out.depthSource = out.depth.length ? "ESPN" : "";
+    if (!out.depth.length) {
+      const alt = await altDepth(path, out.abbr).catch(() => null);
+      if (alt && alt.length) { out.depth = alt; out.depthSource = path.includes("nfl") ? "Sleeper" : "MLB"; }
+    }
+    // Still none: for football, show who played QB in the last game (from that game's box score).
     out.lastQB = null;
     const last = out.games.filter(g => g.state === "post").pop();
     if (!out.depth.length && path.includes("nfl") && last) {
