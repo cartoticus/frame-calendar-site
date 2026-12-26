@@ -1,6 +1,6 @@
 // Keeps the app working offline. App files: network first so updates show at once, cache when offline.
 // Weather, scores and Google data are not cached here; pages keep their own last readings where useful.
-const CACHE = "frame-v24";
+const CACHE = "frame-v25";
 const FILES = ["./", "index.html", "home.js", "common.js", "holidays-data.js", "holidays.html", "holidays.js", "holiday_info.json", "sports-data.js", "sports.html", "sports.js", "team.html", "team.js", "ice.html", "ice.js", "lakes.html", "lakes.js", "lakes.json", "records.html", "records.js", "fish-records.json", "weather.html", "weather.js", "workout.html", "workout.js", "workouts.json", "settings.html", "settings.js", "fishing.html", "app.js", "fishing.js", "style.css", "notes.html", "notes.js", "gtasks.js", "ask.html", "ask.js", "learn.html", "learn.js", "knots.js", "fishing-guide.json", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 // Only this app's own old caches are removed: other sites on cartoticus.github.io share this origin.
