@@ -99,14 +99,15 @@ const Sports = (() => {
   /** Division standings: [{ name, teams: [{ name, abbr, record, gb, streak, seed, clinch }] }]. */
   async function standings(path) {
     const j = await get(`https://site.api.espn.com/apis/v2/sports/${path}/standings?level=3`);
-    const out = [];
+    const out = [], key = {};
     for (const conf of j.children || []) for (const div of conf.children || []) {
       const teams = ((div.standings || {}).entries || []).map(e => {
-        const s = {}; for (const x of e.stats || []) s[x.name] = x.displayValue;
+        const s = {}; for (const x of e.stats || []) { s[x.name] = x.displayValue; if (x.name === "clincher" && x.displayValue) key[x.displayValue] = x.description || ""; }
         return { name: e.team.name || e.team.displayName, abbr: e.team.abbreviation, record: s.overall || `${s.wins}-${s.losses}`, gb: s.gamesBehind || "", streak: s.streak || "", seed: s.playoffSeed || "", clinch: s.clincher || "", pct: +(s.winPercent || 0) };
       }).sort((a, b) => b.pct - a.pct);
       out.push({ name: div.name, teams });
     }
+    out.key = key; // the letters ESPN puts before team names, e.g. { z: "Clinched Division" }
     return out;
   }
 
