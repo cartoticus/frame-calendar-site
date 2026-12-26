@@ -103,7 +103,7 @@ const Sports = (() => {
     for (const conf of j.children || []) for (const div of conf.children || []) {
       const teams = ((div.standings || {}).entries || []).map(e => {
         const s = {}; for (const x of e.stats || []) { s[x.name] = x.displayValue; if (x.name === "clincher" && x.displayValue) key[x.displayValue] = x.description || ""; }
-        return { name: e.team.name || e.team.displayName, abbr: e.team.abbreviation, record: s.overall || `${s.wins}-${s.losses}`, gb: s.gamesBehind || "", streak: s.streak || "", seed: s.playoffSeed || "", clinch: s.clincher || "", pct: +(s.winPercent || 0) };
+        return { id: e.team.id, name: e.team.name || e.team.displayName, abbr: e.team.abbreviation, record: s.overall || `${s.wins}-${s.losses}`, gb: s.gamesBehind || "", streak: s.streak || "", seed: s.playoffSeed || "", clinch: s.clincher || "", pct: +(s.winPercent || 0) };
       }).sort((a, b) => b.pct - a.pct);
       out.push({ name: div.name, teams });
     }
@@ -111,5 +111,49 @@ const Sports = (() => {
     return out;
   }
 
-  return { LEAGUES, TEAMS, games, sorted, isFollowed, summary, standings };
+  /** Everything for one team's page: info, schedule, roster (with injuries), depth chart, season stats, news. */
+  async function team(path, id) {
+    const base = `${BASE}${path}/teams/${id}`, opt = p => p.catch(() => null);
+    const [info, sched, roster, depth, stats, news] = await Promise.all([get(base), opt(get(base + "/schedule")), opt(get(base + "/roster")),
+      opt(get(base + "/depthcharts")), opt(get(base + "/statistics")), opt(get(`${BASE}${path}/news?team=${id}&limit=8`))]);
+    const t = info.team || {};
+    const out = { id, path, name: t.displayName, short: t.name || t.shortDisplayName, abbr: t.abbreviation, logo: ((t.logos || [])[0] || {}).href || "",
+      color: t.color ? "#" + t.color : "", record: (((t.record || {}).items || [])[0] || {}).summary || "", standing: t.standingSummary || "",
+      web: ((t.links || []).find(l => (l.rel || []).includes("clubhouse")) || {}).href || "" };
+    // schedule
+    out.games = ((sched && sched.events) || []).map(e => {
+      const c = (e.competitions || [])[0] || {}, cs = c.competitors || [];
+      const me = cs.find(x => x.team && x.team.id == id) || {}, them = cs.find(x => x !== me) || {};
+      const sc = x => (x.score && typeof x.score === "object" ? x.score.displayValue : x.score) || "";
+      const st = ((c.status || {}).type) || {};
+      return { id: e.id, date: startOf(e.date || ""), week: path.includes("nfl") ? (e.week || {}).text || "" : "", state: st.state || "pre", detail: st.shortDetail || "",
+        home: me.homeAway === "home", opp: (them.team || {}).abbreviation || "", oppName: (them.team || {}).displayName || "",
+        my: sc(me), their: sc(them), win: me.winner, tv: (((c.broadcasts || [])[0] || {}).media || {}).shortName || "",
+        probables: cs.map(x => ((x.probables || [])[0] || {}).athlete).filter(Boolean).map(a => a.displayName) };
+    }).sort((a, b) => a.date - b.date);
+    // roster and injuries
+    out.injuries = [];
+    for (const g of (roster && roster.athletes) || []) for (const a of g.items || []) {
+      const inj = (a.injuries || [])[0], st = (a.status || {}).type;
+      if (g.position === "practiceSquad" || /practice/i.test((a.status || {}).name || "")) continue;
+      if (inj || g.position === "injuredReserveOrOut" || (st && st !== "active"))
+        out.injuries.push({ name: a.displayName, pos: (a.position || {}).abbreviation || "", status: inj ? inj.status : (a.status || {}).name || "Out" });
+    }
+    out.coach = (((roster && roster.coach) || [])[0] || {});
+    // depth chart: starter and backups at each spot
+    out.depth = ((depth && depth.depthchart) || []).map(dc => ({ name: dc.name,
+      spots: Object.values(dc.positions || {}).map(v => ({ pos: (v.position || {}).abbreviation || "", players: (v.athletes || []).map(a => a.displayName) })) }));
+    // season stats, a few that matter per category
+    const WANT = ["totalPointsPerGame", "totalPoints", "netPassingYards", "passingTouchdowns", "interceptions", "rushingYards", "rushingTouchdowns", "sacks",
+      "totalTakeaways", "fumblesLost", "avg", "homeRuns", "runs", "RBIs", "OPS", "stolenBases", "ERA", "wins", "saves", "strikeouts", "WHIP", "errors", "fieldingPct"];
+    const shown = new Set();
+    out.stats = (((stats && stats.results && stats.results.stats) || {}).categories || []).map(c => {
+      const picked = WANT.map(n => (c.stats || []).find(x => x.name === n)).filter(x => x && !shown.has(x.name) && shown.add(x.name));
+      return { name: c.displayName || c.name, stats: picked.map(x => ({ label: x.displayName || x.name, value: x.displayValue, rank: x.rankDisplayValue || "" })) };
+    }).filter(c => c.stats.length);
+    out.news = ((news && news.articles) || []).map(a => ({ title: a.headline, url: ((a.links || {}).web || {}).href || "", at: a.published ? new Date(a.published) : null }));
+    return out;
+  }
+
+  return { LEAGUES, TEAMS, games, sorted, isFollowed, summary, standings, team };
 })();
