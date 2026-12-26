@@ -1,6 +1,6 @@
 // Keeps the app working offline. App files: network first so updates show at once, cache when offline.
 // Weather, scores and Google data are not cached here; pages keep their own last readings where useful.
-const CACHE = "frame-v16";
+const CACHE = "frame-v17";
 const FILES = ["./", "index.html", "home.js", "common.js", "holidays-data.js", "holidays.html", "holidays.js", "holiday_info.json", "sports-data.js", "sports.html", "sports.js", "weather.html", "weather.js", "workout.html", "workout.js", "workouts.json", "settings.html", "settings.js", "fishing.html", "app.js", "fishing.js", "style.css", "notes.html", "notes.js", "gtasks.js", "ask.html", "ask.js", "learn.html", "learn.js", "knots.js", "fishing-guide.json", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
