@@ -3,28 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fishing</title>
+<title>Frame</title>
 <meta name="theme-color" content="#0f1720">
-<meta name="description" content="Solunar times, moon, barometer and river gauges for fishing.">
+<meta name="description" content="Phone companion for the calendar frame: weather, games, holidays, fishing, workouts, and notes for the frame.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main id="app"><p>Loading…</p></main>
-<dialog id="settings"><form>
-  <h2>Location &amp; river gauges</h2>
-  <label>Home zip code (for moon, sun and weather)</label>
-  <input name="zip" inputmode="numeric" maxlength="5">
-  <label>USGS river gauges, separated by commas</label>
-  <input name="gauges" inputmode="numeric">
-  <p class="dim small">01197500 = Housatonic near Great Barrington, 01198000 = Green River near Great Barrington. Find others at waterdata.usgs.gov.</p>
-  <p class="msg dim"></p>
-  <div class="row"><button type="button" data-cancel>Cancel</button><button type="submit">Save</button></div>
-</form></dialog>
-<dialog id="outlook" class="wide"><div class="ohead"><button data-speak="outlook" aria-label="Read aloud">🔊 Read aloud</button><button data-close>✕ Close</button></div><div class="body"></div></dialog>
-<script src="fishing.js"></script>
-<script src="app.js"></script>
+<main id="app">
+  <div id="nav"></div>
+  <h1 id="hello">Hello</h1>
+  <p class="status" id="status"></p>
+  <div class="boxes" id="boxes"></div>
+  <p class="dim small foot">Weather: Open-Meteo and the National Weather Service. Scores: ESPN. Counts come from your own Google account,
+    read on this phone only. <a href="../privacy.html">Privacy</a></p>
+</main>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="gtasks.js"></script>
+<script src="common.js"></script>
+<script src="holidays-data.js"></script>
+<script src="sports-data.js"></script>
+<script src="home.js"></script>
 </body>
 </html>

@@ -1,0 +1,114 @@
+"use strict";
+// Scores and standings from ESPN's public scoreboard feed (free, no key, unofficial), the same feed the
+// frame's Sports page uses (a port of Scores.kt). Followed teams look like "NFL:Patriots", as on the frame.
+
+const Sports = (() => {
+  const LEAGUES = [["NFL", "🏈", "football/nfl"], ["MLB", "⚾", "baseball/mlb"]];
+  const TEAMS = {
+    NFL: ["Cardinals", "Falcons", "Ravens", "Bills", "Panthers", "Bears", "Bengals", "Browns", "Cowboys", "Broncos", "Lions", "Packers", "Texans", "Colts", "Jaguars", "Chiefs", "Raiders", "Chargers", "Rams", "Dolphins", "Vikings", "Patriots", "Saints", "Giants", "Jets", "Eagles", "Steelers", "49ers", "Seahawks", "Buccaneers", "Titans", "Commanders"],
+    MLB: ["Diamondbacks", "Athletics", "Braves", "Orioles", "Red Sox", "Cubs", "White Sox", "Reds", "Guardians", "Rockies", "Tigers", "Astros", "Royals", "Angels", "Dodgers", "Marlins", "Brewers", "Twins", "Mets", "Yankees", "Phillies", "Pirates", "Padres", "Giants", "Mariners", "Cardinals", "Rays", "Rangers", "Blue Jays", "Nationals"],
+  };
+  const BASE = "https://site.api.espn.com/apis/site/v2/sports/";
+  const get = async url => { const r = await fetch(url); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); };
+  const startOf = iso => { const t = Date.parse(/T\d\d:\d\dZ$/.test(iso) ? iso.slice(0, -1) + ":00Z" : iso); return isNaN(t) ? null : t; };
+  const dayOf = ms => { const d = new Date(ms); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+
+  function parse(league, emoji, path, ev) {
+    const comp = (ev.competitions || [])[0]; if (!comp) return null;
+    const cs = comp.competitors || []; if (cs.length < 2) return null;
+    const status = ((comp.status || ev.status) || {}).type || {};
+    const startMs = startOf(ev.date || ""); if (startMs == null) return null;
+    const side = c => { const t = c.team || {}; return { id: t.id, abbr: t.abbreviation || "", name: t.name || "", fullName: t.displayName || "", score: c.score || "",
+      record: ((c.records || [])[0] || {}).summary || "", winner: !!c.winner, logo: t.logo || "" }; };
+    const away = side(cs.find(c => c.homeAway === "away") || cs[0]), home = side(cs.find(c => c.homeAway === "home") || cs[1]);
+    const sit = comp.situation;
+    let situation = "";
+    if (sit && sit.downDistanceText) situation = sit.downDistanceText;
+    else if (sit && "balls" in sit) {
+      const on = [["onFirst", "1st"], ["onSecond", "2nd"], ["onThird", "3rd"]].filter(x => sit[x[0]]).map(x => x[1]);
+      situation = `${sit.balls}-${sit.strikes}, ${sit.outs} out` + (on.length ? ", on " + on.join(" & ") : "");
+    }
+    const leaders = [];
+    const addLeaders = arr => (arr || []).forEach(cat => {
+      const top = (cat.leaders || [])[0]; const a = top && top.athlete; if (!a) return;
+      leaders.push(`${cat.shortDisplayName || cat.displayName}: ${a.shortName || a.displayName} ${top.displayValue}`);
+    });
+    addLeaders(comp.leaders); if (!leaders.length) cs.forEach(c => addLeaders(c.leaders));
+    const tv = (((comp.broadcasts || [])[0] || {}).names || [])[0] || "";
+    const g = { league, emoji, path, id: ev.id, state: status.state || "pre", startMs, detail: (status.shortDetail || "").replace(" - ", " "),
+      away, home, situation, lastPlay: (sit && sit.lastPlay && sit.lastPlay.text) || "", leaders: leaders.slice(0, 4), tv,
+      venue: (comp.venue || {}).fullName || "", note: ((comp.notes || [])[0] || {}).headline || "" };
+    g.live = g.state === "in";
+    g.day = dayOf(startMs);
+    g.status = g.state === "post" ? g.detail + " · " + g.day.toLocaleDateString("en-US", { weekday: "short", month: "numeric", day: "numeric" }) : g.detail;
+    g.line = g.state === "pre" ? `${emoji} ${away.abbr} @ ${home.abbr} · ${g.detail}` : `${emoji} ${away.abbr} ${away.score}  ${home.abbr} ${home.score} · ${g.status}`;
+    return g;
+  }
+
+  /** Upcoming games always; live always; finals for about 36 hours (as on the frame). */
+  const keep = g => g.state !== "post" || Date.now() - g.startMs <= 40 * 3600e3;
+  const isFollowed = (g, followed) => followed.includes(`${g.league}:${g.away.name}`) || followed.includes(`${g.league}:${g.home.name}`);
+
+  /** This week's board plus yesterday's, for both leagues. */
+  async function games() {
+    const y = new Date(Date.now() - 864e5), ymd = `${y.getFullYear()}${String(y.getMonth() + 1).padStart(2, "0")}${String(y.getDate()).padStart(2, "0")}`;
+    const out = [], now = Date.now();
+    await Promise.all(LEAGUES.map(async ([league, emoji, path]) => {
+      const seen = new Set();
+      for (const q of ["", "?dates=" + ymd]) {
+        try {
+          const j = await get(BASE + path + "/scoreboard" + q);
+          for (const ev of j.events || []) {
+            if (seen.has(ev.id)) continue; seen.add(ev.id);
+            const g = parse(league, emoji, path, ev); if (!g) continue;
+            if (g.state === "pre" && g.startMs - now > 7 * 864e5) continue;
+            if (keep(g)) out.push(g);
+          }
+        } catch (e) { /* that league is unavailable right now */ }
+      }
+    }));
+    return out;
+  }
+  /** Live first, then recent finals, then upcoming (followed teams first in each). */
+  function sorted(list, followed) {
+    const rank = g => g.live ? 0 : g.state === "post" ? 1 : 2;
+    return list.slice().sort((a, b) => rank(a) - rank(b) || (isFollowed(b, followed) - isFollowed(a, followed)) ||
+      (rank(a) === 1 ? b.startMs - a.startMs : a.startMs - b.startMs));
+  }
+
+  /** Game details: win chances, betting line, last plays and box score. */
+  async function summary(g) {
+    const j = await get(`${BASE}${g.path}/summary?event=${g.id}`);
+    const out = { predictor: null, line: "", plays: [], teams: [] };
+    const p = j.predictor;
+    if (p && p.homeTeam && p.awayTeam) out.predictor = { home: +p.homeTeam.gameProjection || 0, away: +p.awayTeam.gameProjection || 0 };
+    const wp = (j.winprobability || []).slice(-1)[0];
+    if (wp && wp.homeWinPercentage != null) out.predictor = { home: wp.homeWinPercentage * 100, away: (1 - wp.homeWinPercentage - (wp.tiePercentage || 0)) * 100 };
+    const pc = (j.pickcenter || [])[0];
+    if (pc) out.line = [pc.details, pc.overUnder ? "O/U " + pc.overUnder : ""].filter(Boolean).join(" · ");
+    if (j.drives && j.drives.previous) out.plays = j.drives.previous.slice(-4).reverse().map(d => [(d.team || {}).abbreviation, d.displayResult || d.result, d.description].filter(Boolean).join(" · "));
+    else if (j.plays) out.plays = j.plays.filter(x => x.scoringPlay || x.type && /end|home run/i.test(x.type.text || "")).slice(-5).reverse().map(x => x.text);
+    const WANT = ["totalYards", "netPassingYards", "rushingYards", "turnovers", "possessionTime", "thirdDownEff", "hits", "errors", "homeRuns", "strikeouts"];
+    for (const t of ((j.boxscore || {}).teams || [])) {
+      const st = t.statistics || [], pick = WANT.map(n => st.find(x => x.name === n)).filter(Boolean);
+      out.teams.push({ abbr: (t.team || {}).abbreviation, stats: (pick.length ? pick : st.slice(0, 6)).map(x => `${x.label || x.name}: ${x.displayValue}`) });
+    }
+    return out;
+  }
+
+  /** Division standings: [{ name, teams: [{ name, abbr, record, gb, streak, seed, clinch }] }]. */
+  async function standings(path) {
+    const j = await get(`https://site.api.espn.com/apis/v2/sports/${path}/standings?level=3`);
+    const out = [];
+    for (const conf of j.children || []) for (const div of conf.children || []) {
+      const teams = ((div.standings || {}).entries || []).map(e => {
+        const s = {}; for (const x of e.stats || []) s[x.name] = x.displayValue;
+        return { name: e.team.name || e.team.displayName, abbr: e.team.abbreviation, record: s.overall || `${s.wins}-${s.losses}`, gb: s.gamesBehind || "", streak: s.streak || "", seed: s.playoffSeed || "", clinch: s.clincher || "", pct: +(s.winPercent || 0) };
+      }).sort((a, b) => b.pct - a.pct);
+      out.push({ name: div.name, teams });
+    }
+    return out;
+  }
+
+  return { LEAGUES, TEAMS, games, sorted, isFollowed, summary, standings };
+})();

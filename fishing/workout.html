@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Workout</title>
+<meta name="theme-color" content="#0f1720">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <div id="nav"></div>
+  <p class="dim" id="week"></p>
+  <div class="chips" id="focus"></div>
+  <div class="picker" id="tabs"></div>
+  <div id="body"><p class="dim">Loading…</p></div>
+</main>
+<div id="session" hidden></div>
+<dialog id="ex" class="wide"><div class="ohead"><span></span><button data-close>✕ Close</button></div><div class="body"></div></dialog>
+<script src="common.js"></script>
+<script src="workout.js"></script>
+</body>
+</html>

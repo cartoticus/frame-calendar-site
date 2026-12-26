@@ -104,7 +104,7 @@ function rivers() {
         <p class="tip small">Best time of day: ${esc(timeOfDay(r, m))}</p></div>
       <p>${esc(r.about)}</p><p class="small"><b>Rules:</b> ${esc(r.rules)}</p>
       ${r.warning ? `<p class="warn">⚠ ${esc(r.warning)}</p>` : ""}
-      ${r.gauge ? `<p><a class="btn" href="./?river=${esc(r.gauge)}">Live river gauge →</a></p>` : ""}`,
+      ${r.gauge ? `<p><a class="btn" href="fishing.html?river=${esc(r.gauge)}">Live river gauge →</a></p>` : ""}`,
       `${r.name}. ${r.drive} away. In ${full}: ${riverMonthText(r, m)} ${r.rules} ${r.warning || ""}`);
     }
   }

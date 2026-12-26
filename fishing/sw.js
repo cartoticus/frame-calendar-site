@@ -1,7 +1,7 @@
 // Keeps the app working offline. App files: network first so updates show at once, cache when offline.
-// Weather and river data are not cached here; the page keeps its own last readings.
-const CACHE = "fishing-v11";
-const FILES = ["./", "index.html", "app.js", "fishing.js", "style.css", "notes.html", "notes.js", "gtasks.js", "ask.html", "ask.js", "learn.html", "learn.js", "knots.js", "fishing-guide.json", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+// Weather, scores and Google data are not cached here; pages keep their own last readings where useful.
+const CACHE = "frame-v12";
+const FILES = ["./", "index.html", "home.js", "common.js", "holidays-data.js", "holidays.html", "holidays.js", "sports-data.js", "sports.html", "sports.js", "weather.html", "weather.js", "workout.html", "workout.js", "workouts.json", "settings.html", "settings.js", "fishing.html", "app.js", "fishing.js", "style.css", "notes.html", "notes.js", "gtasks.js", "ask.html", "ask.js", "learn.html", "learn.js", "knots.js", "fishing-guide.json", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));

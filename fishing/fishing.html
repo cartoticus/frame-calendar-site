@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fishing</title>
+<meta name="theme-color" content="#0f1720">
+<meta name="description" content="Solunar times, moon, barometer and river gauges for fishing.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app"><p>Loading…</p></main>
+<dialog id="settings"><form>
+  <h2>Location &amp; river gauges</h2>
+  <label>Home zip code (for moon, sun and weather)</label>
+  <input name="zip" inputmode="numeric" maxlength="5">
+  <label>USGS river gauges, separated by commas</label>
+  <input name="gauges" inputmode="numeric">
+  <p class="dim small">01197500 = Housatonic near Great Barrington, 01198000 = Green River near Great Barrington. Find others at waterdata.usgs.gov.</p>
+  <p class="msg dim"></p>
+  <div class="row"><button type="button" data-cancel>Cancel</button><button type="submit">Save</button></div>
+</form></dialog>
+<dialog id="outlook" class="wide"><div class="ohead"><button data-speak="outlook" aria-label="Read aloud">🔊 Read aloud</button><button data-close>✕ Close</button></div><div class="body"></div></dialog>
+<script src="common.js"></script>
+<script src="fishing.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

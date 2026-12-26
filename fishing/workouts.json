@@ -1,0 +1,6030 @@
+{
+ "version": 1,
+ "exercises": [
+  {
+   "id": "jumping_jacks",
+   "name": "Jumping jacks",
+   "kind": "time",
+   "muscles": "Whole body, heart",
+   "cues": [
+    "Land softly on the balls of your feet",
+    "Arms all the way overhead",
+    "Low-impact option: step one foot out at a time"
+   ],
+   "frames": [
+    {
+     "front": true,
+     "head": [
+      50.0,
+      14.1
+     ],
+     "neck": [
+      50.0,
+      24.1
+     ],
+     "hip": [
+      50.0,
+      52.1
+     ],
+     "fsh": [
+      43.0,
+      26.1
+     ],
+     "nsh": [
+      57.0,
+      26.1
+     ],
+     "fhip": [
+      46.0,
+      52.1
+     ],
+     "nhip": [
+      54.0,
+      52.1
+     ],
+     "felb": [
+      39.9,
+      40.8
+     ],
+     "fhand": [
+      37.5,
+      54.6
+     ],
+     "nelb": [
+      60.1,
+      40.8
+     ],
+     "nhand": [
+      62.5,
+      54.6
+     ],
+     "fknee": [
+      44.5,
+      73.1
+     ],
+     "ffoot": [
+      43.1,
+      94.0
+     ],
+     "nknee": [
+      55.5,
+      73.1
+     ],
+     "nfoot": [
+      56.9,
+      94.0
+     ]
+    },
+    {
+     "front": true,
+     "head": [
+      50.0,
+      13.1
+     ],
+     "neck": [
+      50.0,
+      23.1
+     ],
+     "hip": [
+      50.0,
+      51.1
+     ],
+     "fsh": [
+      43.0,
+      25.1
+     ],
+     "nsh": [
+      57.0,
+      25.1
+     ],
+     "fhip": [
+      46.0,
+      51.1
+     ],
+     "nhip": [
+      54.0,
+      51.1
+     ],
+     "felb": [
+      35.5,
+      12.1
+     ],
+     "fhand": [
+      33.1,
+      -1.7
+     ],
+     "nelb": [
+      64.5,
+      12.1
+     ],
+     "nhand": [
+      66.9,
+      -1.7
+     ],
+     "fknee": [
+      39.5,
+      71.0
+     ],
+     "ffoot": [
+      33.0,
+      91.0
+     ],
+     "nknee": [
+      60.5,
+      71.0
+     ],
+     "nfoot": [
+      67.0,
+      91.0
+     ]
+    }
+   ],
+   "props": [],
+   "easier": null,
+   "harder": null,
+   "perSide": false,
+   "tags": []
+  },
+  {
+   "id": "high_knees",
+   "name": "High knees (run in place)",
+   "kind": "time",
+   "muscles": "Heart, hip flexors, calves",
+   "cues": [
+    "Drive knees to hip height",
+    "Pump your arms",
+    "Stay tall; march if you need lower impact"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      50.0,
+      14.2
+     ],
+     "neck": [
+      50.0,
+      24.2
+     ],
+     "hip": [
+      50.0,
+      52.2
+     ],
+     "fsh": [
+      50.0,
+      26.2
+     ],
+     "nsh": [
+      50.0,
+      26.2
+     ],
+     "fhip": [
+      50.0,
+      52.2
+     ],
+     "nhip": [
+      50.0,
+      52.2
+     ],
+     "felb": [
+      59.6,
+      37.7
+     ],
+     "fhand": [
+      71.8,
+      30.7
+     ],
+     "nelb": [
+      40.4,
+      37.7
+     ],
+     "nhand": [
+      50.3,
+      47.5
+     ],
+     "fknee": [
+      48.2,
+      73.1
+     ],
+     "ffoot": [
+      50.0,
+      94.0
+     ],
+     "nknee": [
+      70.9,
+      54.0
+     ],
+     "nfoot": [
+      70.9,
+      75.0
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      50.0,
+      14.2
+     ],
+     "neck": [
+      50.0,
+      24.2
+     ],
+     "hip": [
+      50.0,
+      52.2
+     ],
+     "fsh": [
+      50.0,
+      26.2
+     ],
+     "nsh": [
+      50.0,
+      26.2
+     ],
+     "fhip": [
+      50.0,
+      52.2
+     ],
+     "nhip": [
+      50.0,
+      52.2
+     ],
+     "felb": [
+      40.4,
+      37.7
+     ],
+     "fhand": [
+      50.3,
+      47.5
+     ],
+     "nelb": [
+      59.6,
+      37.7
+     ],
+     "nhand": [
+      71.8,
+      30.7
+     ],
+     "fknee": [
+      70.9,
+      54.0
+     ],
+     "ffoot": [
+      70.9,
+      75.0
+     ],
+     "nknee": [
+      48.2,
+      73.1
+     ],
+     "nfoot": [
+      50.0,
+      94.0
+     ]
+    }
+   ],
+   "props": [],
+   "easier": null,
+   "harder": null,
+   "perSide": false,
+   "tags": [
+    "softball"
+   ]
+  },
+  {
+   "id": "wall_sit",
+   "name": "Wall sit",
+   "kind": "hold",
+   "muscles": "Thighs (quads), glutes",
+   "cues": [
+    "Back flat on the wall, thighs about level",
+    "Knees over ankles, not past toes",
+    "Breathe steadily; never hold your breath"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      34.0,
+      17.0
+     ],
+     "neck": [
+      34.0,
+      27.0
+     ],
+     "hip": [
+      34.0,
+      55.0
+     ],
+     "fsh": [
+      34.0,
+      29.0
+     ],
+     "nsh": [
+      34.0,
+      29.0
+     ],
+     "fhip": [
+      34.0,
+      55.0
+     ],
+     "nhip": [
+      34.0,
+      55.0
+     ],
+     "felb": [
+      36.6,
+      43.8
+     ],
+     "fhand": [
+      48.7,
+      50.8
+     ],
+     "nelb": [
+      36.6,
+      43.8
+     ],
+     "nhand": [
+      48.7,
+      50.8
+     ],
+     "fknee": [
+      55.0,
+      55.0
+     ],
+     "ffoot": [
+      55.0,
+      76.0
+     ],
+     "nknee": [
+      55.0,
+      55.0
+     ],
+     "nfoot": [
+      55.0,
+      76.0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "wall",
+     "x": 28
+    }
+   ],
+   "easier": "Slide up higher on the wall",
+   "harder": "Slide lower, or lift one heel",
+   "perSide": false,
+   "tags": [
+    "bowling"
+   ]
+  },
+  {
+   "id": "push_up",
+   "name": "Push-up",
+   "kind": "reps",
+   "muscles": "Chest, shoulders, triceps, core",
+   "cues": [
+    "Hands under shoulders, body in one straight line",
+    "Lower until chest is a fist off the floor",
+    "Elbows about 45 degrees from your sides"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      91.1,
+      61.5
+     ],
+     "neck": [
+      81.9,
+      65.5
+     ],
+     "hip": [
+      56.4,
+      76.9
+     ],
+     "fsh": [
+      80.1,
+      66.3
+     ],
+     "nsh": [
+      80.1,
+      66.3
+     ],
+     "fhip": [
+      56.4,
+      76.9
+     ],
+     "nhip": [
+      56.4,
+      76.9
+     ],
+     "felb": [
+      80.6,
+      81.3
+     ],
+     "fhand": [
+      81.1,
+      95.3
+     ],
+     "nelb": [
+      80.6,
+      81.3
+     ],
+     "nhand": [
+      81.1,
+      95.3
+     ],
+     "fknee": [
+      37.2,
+      85.5
+     ],
+     "ffoot": [
+      18.0,
+      94.0
+     ],
+     "nknee": [
+      37.2,
+      85.5
+     ],
+     "nfoot": [
+      18.0,
+      94.0
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      96.8,
+      80.1
+     ],
+     "neck": [
+      86.9,
+      81.8
+     ],
+     "hip": [
+      59.4,
+      86.7
+     ],
+     "fsh": [
+      85.0,
+      82.2
+     ],
+     "nsh": [
+      85.0,
+      82.2
+     ],
+     "fhip": [
+      59.4,
+      86.7
+     ],
+     "nhip": [
+      59.4,
+      86.7
+     ],
+     "felb": [
+      75.3,
+      70.7
+     ],
+     "fhand": [
+      78.9,
+      84.2
+     ],
+     "nelb": [
+      75.3,
+      70.7
+     ],
+     "nhand": [
+      78.9,
+      84.2
+     ],
+     "fknee": [
+      38.7,
+      90.4
+     ],
+     "ffoot": [
+      18.0,
+      94.0
+     ],
+     "nknee": [
+      38.7,
+      90.4
+     ],
+     "nfoot": [
+      18.0,
+      94.0
+     ]
+    }
+   ],
+   "props": [],
+   "easier": "Knee push-up",
+   "harder": "Decline push-up",
+   "perSide": false,
+   "tags": [
+    "golf",
+    "bowling",
+    "softball"
+   ]
+  },
+  {
+   "id": "crunch",
+   "name": "Abdominal crunch",
+   "kind": "reps",
+   "muscles": "Abs",
+   "cues": [
+    "Knees bent, feet flat",
+    "Lift shoulder blades, not your neck",
+    "Breathe out as you curl up"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      69.1,
+      87.9
+     ],
+     "neck": [
+      59.1,
+      87.9
+     ],
+     "hip": [
+      31.1,
+      87.9
+     ],
+     "fsh": [
+      57.1,
+      87.9
+     ],
+     "nsh": [
+      57.1,
+      87.9
+     ],
+     "fhip": [
+      31.1,
+      87.9
+     ],
+     "nhip": [
+      31.1,
+      87.9
+     ],
+     "felb": [
+      71.8,
+      85.3
+     ],
+     "fhand": [
+      85.6,
+      82.9
+     ],
+     "nelb": [
+      71.8,
+      85.3
+     ],
+     "nhand": [
+      85.6,
+      82.9
+     ],
+     "fknee": [
+      16.2,
+      73.1
+     ],
+     "ffoot": [
+      14.4,
+      94.0
+     ],
+     "nknee": [
+      16.2,
+      73.1
+     ],
+     "nfoot": [
+      14.4,
+      94.0
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      67.4,
+      71.9
+     ],
+     "neck": [
+      58.3,
+      76.1
+     ],
+     "hip": [
+      32.9,
+      87.9
+     ],
+     "fsh": [
+      56.5,
+      76.9
+     ],
+     "nsh": [
+      56.5,
+      76.9
+     ],
+     "fhip": [
+      32.9,
+      87.9
+     ],
+     "nhip": [
+      32.9,
+      87.9
+     ],
+     "felb": [
+      70.6,
+      71.8
+     ],
+     "fhand": [
+      83.7,
+      67.0
+     ],
+     "nelb": [
+      70.6,
+      71.8
+     ],
+     "nhand": [
+      83.7,
+      67.0
+     ],
+     "fknee": [
+      18.1,
+      73.1
+     ],
+     "ffoot": [
+      16.3,
+      94.0
+     ],
+     "nknee": [
+      18.1,
+      73.1
+     ],
+     "nfoot": [
+      16.3,
+      94.0
+     ]
+    }
+   ],
+   "props": [],
+   "easier": null,
+   "harder": null,
+   "perSide": false,
+   "tags": []
+  },
+  {
+   "id": "step_up",
+   "name": "Step-up onto a chair",
+   "kind": "reps",
+   "muscles": "Quads, glutes, balance",
+   "cues": [
+    "Use a sturdy chair against a wall",
+    "Push through the heel of the top foot",
+    "Step down slowly; switch lead leg halfway"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      43.8,
+      14.1
+     ],
+     "neck": [
+      43.8,
+      24.1
+     ],
+     "hip": [
+      43.8,
+      52.1
+     ],
+     "fsh": [
+      43.8,
+      26.1
+     ],
+     "nsh": [
+      43.8,
+      26.1
+     ],
+     "fhip": [
+      43.8,
+      52.1
+     ],
+     "nhip": [
+      43.8,
+      52.1
+     ],
+     "felb": [
+      49.0,
+      40.2
+     ],
+     "fhand": [
+      61.1,
+      47.2
+     ],
+     "nelb": [
+      38.7,
+      40.2
+     ],
+     "nhand": [
+      45.7,
+      52.3
+     ],
+     "fknee": [
+      42.0,
+      73.0
+     ],
+     "ffoot": [
+      42.0,
+      94.0
+     ],
+     "nknee": [
+      64.1,
+      57.5
+     ],
+     "nfoot": [
+      62.3,
+      78.4
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      58.0,
+      -10.0
+     ],
+     "neck": [
+      58.0,
+      0.0
+     ],
+     "hip": [
+      58.0,
+      28.0
+     ],
+     "fsh": [
+      58.0,
+      2.0
+     ],
+     "nsh": [
+      58.0,
+      2.0
+     ],
+     "fhip": [
+      58.0,
+      28.0
+     ],
+     "nhip": [
+      58.0,
+      28.0
+     ],
+     "felb": [
+      52.9,
+      16.1
+     ],
+     "fhand": [
+      59.9,
+      28.2
+     ],
+     "nelb": [
+      63.1,
+      16.1
+     ],
+     "nhand": [
+      75.3,
+      23.1
+     ],
+     "fknee": [
+      78.7,
+      31.6
+     ],
+     "ffoot": [
+      78.7,
+      52.6
+     ],
+     "nknee": [
+      58.0,
+      49.0
+     ],
+     "nfoot": [
+      58.0,
+      70.0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "chair",
+     "x": 50,
+     "w": 20,
+     "seat": 70
+    }
+   ],
+   "easier": null,
+   "harder": null,
+   "perSide": true,
+   "tags": [
+    "bowling"
+   ]
+  },
+  {
+   "id": "squat",
+   "name": "Squat",
+   "kind": "reps",
+   "muscles": "Quads, glutes, hamstrings",
+   "cues": [
+    "Feet shoulder-width, toes slightly out",
+    "Sit back and down, chest up",
+    "Knees track over toes; stand tall at the top"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      50.0,
+      14.0
+     ],
+     "neck": [
+      50.0,
+      24.0
+     ],
+     "hip": [
+      50.0,
+      52.0
+     ],
+     "fsh": [
+      50.0,
+      26.0
+     ],
+     "nsh": [
+      50.0,
+      26.0
+     ],
+     "fhip": [
+      50.0,
+      52.0
+     ],
+     "nhip": [
+      50.0,
+      52.0
+     ],
+     "felb": [
+      51.3,
+      40.9
+     ],
+     "fhand": [
+      52.5,
+      54.9
+     ],
+     "nelb": [
+      51.3,
+      40.9
+     ],
+     "nhand": [
+      52.5,
+      54.9
+     ],
+     "fknee": [
+      50.0,
+      73.0
+     ],
+     "ffoot": [
+      50.0,
+      94.0
+     ],
+     "nknee": [
+      50.0,
+      73.0
+     ],
+     "nfoot": [
+      50.0,
+      94.0
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      61.6,
+      41.4
+     ],
+     "neck": [
+      55.4,
+      49.3
+     ],
+     "hip": [
+      38.2,
+      71.3
+     ],
+     "fsh": [
+      54.2,
+      50.8
+     ],
+     "nsh": [
+      54.2,
+      50.8
+     ],
+     "fhip": [
+      38.2,
+      71.3
+     ],
+     "nhip": [
+      38.2,
+      71.3
+     ],
+     "felb": [
+      69.1,
+      52.1
+     ],
+     "fhand": [
+      83.1,
+      53.4
+     ],
+     "nelb": [
+      69.1,
+      52.1
+     ],
+     "nhand": [
+      83.1,
+      53.4
+     ],
+     "fknee": [
+      58.9,
+      75.0
+     ],
+     "ffoot": [
+      50.0,
+      94.0
+     ],
+     "nknee": [
+      58.9,
+      75.0
+     ],
+     "nfoot": [
+      50.0,
+      94.0
+     ]
+    }
+   ],
+   "props": [],
+   "easier": "Sit-to-stand from a chair",
+   "harder": "Split squat",
+   "perSide": false,
+   "tags": [
+    "golf",
+    "softball"
+   ]
+  },
+  {
+   "id": "tricep_dip",
+   "name": "Triceps dip on a chair",
+   "kind": "reps",
+   "muscles": "Triceps, chest, shoulders",
+   "cues": [
+    "Hands on the front edge of a sturdy chair",
+    "Lower until elbows are near 90 degrees",
+    "Keep shoulders down, away from your ears"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      40.0,
+      23.3
+     ],
+     "neck": [
+      40.0,
+      33.3
+     ],
+     "hip": [
+      40.0,
+      61.3
+     ],
+     "fsh": [
+      40.0,
+      35.3
+     ],
+     "nsh": [
+      40.0,
+      35.3
+     ],
+     "fhip": [
+      40.0,
+      61.3
+     ],
+     "nhip": [
+      40.0,
+      61.3
+     ],
+     "felb": [
+      37.9,
+      50.1
+     ],
+     "fhand": [
+      36.0,
+      64.0
+     ],
+     "nelb": [
+      37.9,
+      50.1
+     ],
+     "nhand": [
+      36.0,
+      64.0
+     ],
+     "fknee": [
+      57.2,
+      73.3
+     ],
+     "ffoot": [
+      64.4,
+      93.1
+     ],
+     "nknee": [
+      57.2,
+      73.3
+     ],
+     "nfoot": [
+      64.4,
+      93.1
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      51.8,
+      40.7
+     ],
+     "neck": [
+      50.9,
+      50.6
+     ],
+     "hip": [
+      48.5,
+      78.5
+     ],
+     "fsh": [
+      50.8,
+      52.6
+     ],
+     "nsh": [
+      50.8,
+      52.6
+     ],
+     "fhip": [
+      48.5,
+      78.5
+     ],
+     "nhip": [
+      48.5,
+      78.5
+     ],
+     "felb": [
+      36.0,
+      50.0
+     ],
+     "fhand": [
+      36.0,
+      64.0
+     ],
+     "nelb": [
+      36.0,
+      50.0
+     ],
+     "nhand": [
+      36.0,
+      64.0
+     ],
+     "fknee": [
+      69.4,
+      76.7
+     ],
+     "ffoot": [
+      82.9,
+      92.8
+     ],
+     "nknee": [
+      69.4,
+      76.7
+     ],
+     "nfoot": [
+      82.9,
+      92.8
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "chair",
+     "x": 18,
+     "w": 18,
+     "seat": 64
+    }
+   ],
+   "easier": null,
+   "harder": null,
+   "perSide": false,
+   "tags": []
+  },
+  {
+   "id": "plank",
+   "name": "Forearm plank",
+   "kind": "hold",
+   "muscles": "Abs, deep core, shoulders",
+   "cues": [
+    "Elbows under shoulders",
+    "Squeeze glutes; body in one line",
+    "Don't let hips sag or pike up"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      96.3,
+      77.4
+     ],
+     "neck": [
+      86.5,
+      79.4
+     ],
+     "hip": [
+      59.1,
+      85.3
+     ],
+     "fsh": [
+      84.5,
+      79.9
+     ],
+     "nsh": [
+      84.5,
+      79.9
+     ],
+     "fhip": [
+      59.1,
+      85.3
+     ],
+     "nhip": [
+      59.1,
+      85.3
+     ],
+     "felb": [
+      84.5,
+      94.9
+     ],
+     "fhand": [
+      98.5,
+      94.9
+     ],
+     "nelb": [
+      84.5,
+      94.9
+     ],
+     "nhand": [
+      98.5,
+      94.9
+     ],
+     "fknee": [
+      38.5,
+      89.6
+     ],
+     "ffoot": [
+      18.0,
+      94.0
+     ],
+     "nknee": [
+      38.5,
+      89.6
+     ],
+     "nfoot": [
+      18.0,
+      94.0
+     ]
+    }
+   ],
+   "props": [],
+   "easier": "Plank from your knees",
+   "harder": "Lift one foot, or reach one arm forward",
+   "perSide": false,
+   "tags": [
+    "bowling"
+   ]
+  },
+  {
+   "id": "lunge",
+   "name": "Reverse lunge",
+   "kind": "reps",
+   "muscles": "Quads, glutes, balance",
+   "cues": [
+    "Step back and lower straight down",
+    "Front shin stays about vertical",
+    "Back knee hovers just above the floor"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      56.0,
+      14.0
+     ],
+     "neck": [
+      56.0,
+      24.0
+     ],
+     "hip": [
+      56.0,
+      52.0
+     ],
+     "fsh": [
+      56.0,
+      26.0
+     ],
+     "nsh": [
+      56.0,
+      26.0
+     ],
+     "fhip": [
+      56.0,
+      52.0
+     ],
+     "nhip": [
+      56.0,
+      52.0
+     ],
+     "felb": [
+      57.3,
+      40.9
+     ],
+     "fhand": [
+      58.5,
+      54.9
+     ],
+     "nelb": [
+      57.3,
+      40.9
+     ],
+     "nhand": [
+      58.5,
+      54.9
+     ],
+     "fknee": [
+      56.0,
+      73.0
+     ],
+     "ffoot": [
+      56.0,
+      94.0
+     ],
+     "nknee": [
+      56.0,
+      73.0
+     ],
+     "nfoot": [
+      56.0,
+      94.0
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      39.3,
+      31.4
+     ],
+     "neck": [
+      39.3,
+      41.4
+     ],
+     "hip": [
+      39.3,
+      69.4
+     ],
+     "fsh": [
+      39.3,
+      43.4
+     ],
+     "nsh": [
+      39.3,
+      43.4
+     ],
+     "fhip": [
+      39.3,
+      69.4
+     ],
+     "nhip": [
+      39.3,
+      69.4
+     ],
+     "felb": [
+      40.6,
+      58.3
+     ],
+     "fhand": [
+      41.8,
+      72.2
+     ],
+     "nelb": [
+      40.6,
+      58.3
+     ],
+     "nhand": [
+      41.8,
+      72.2
+     ],
+     "fknee": [
+      32.1,
+      89.1
+     ],
+     "ffoot": [
+      11.1,
+      89.1
+     ],
+     "nknee": [
+      60.0,
+      73.0
+     ],
+     "nfoot": [
+      60.0,
+      94.0
+     ]
+    }
+   ],
+   "props": [],
+   "easier": "Hold a counter for balance",
+   "harder": "Bulgarian split squat",
+   "perSide": true,
+   "tags": [
+    "bowling"
+   ]
+  },
+  {
+   "id": "pushup_rotation",
+   "name": "Push-up with rotation",
+   "kind": "reps",
+   "muscles": "Chest, shoulders, obliques",
+   "cues": [
+    "One push-up, then rotate and reach one arm to the ceiling",
+    "Stack feet or stagger them",
+    "Alternate sides"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      91.1,
+      61.5
+     ],
+     "neck": [
+      81.9,
+      65.5
+     ],
+     "hip": [
+      56.4,
+      76.9
+     ],
+     "fsh": [
+      80.1,
+      66.3
+     ],
+     "nsh": [
+      80.1,
+      66.3
+     ],
+     "fhip": [
+      56.4,
+      76.9
+     ],
+     "nhip": [
+      56.4,
+      76.9
+     ],
+     "felb": [
+      80.6,
+      81.3
+     ],
+     "fhand": [
+      81.1,
+      95.3
+     ],
+     "nelb": [
+      80.6,
+      81.3
+     ],
+     "nhand": [
+      81.1,
+      95.3
+     ],
+     "fknee": [
+      37.2,
+      85.5
+     ],
+     "ffoot": [
+      18.0,
+      94.0
+     ],
+     "nknee": [
+      37.2,
+      85.5
+     ],
+     "nfoot": [
+      18.0,
+      94.0
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      88.6,
+      56.4
+     ],
+     "neck": [
+      79.8,
+      61.1
+     ],
+     "hip": [
+      55.1,
+      74.3
+     ],
+     "fsh": [
+      78.0,
+      62.1
+     ],
+     "nsh": [
+      78.0,
+      62.1
+     ],
+     "fhip": [
+      55.1,
+      74.3
+     ],
+     "nhip": [
+      55.1,
+      74.3
+     ],
+     "felb": [
+      78.6,
+      77.1
+     ],
+     "fhand": [
+      79.1,
+      91.1
+     ],
+     "nelb": [
+      79.3,
+      47.1
+     ],
+     "nhand": [
+      80.6,
+      33.2
+     ],
+     "fknee": [
+      36.5,
+      84.1
+     ],
+     "ffoot": [
+      18.0,
+      94.0
+     ],
+     "nknee": [
+      36.5,
+      84.1
+     ],
+     "nfoot": [
+      18.0,
+      94.0
+     ]
+    }
+   ],
+   "props": [],
+   "easier": null,
+   "harder": null,
+   "perSide": false,
+   "tags": []
+  },
+  {
+   "id": "side_plank",
+   "name": "Side plank",
+   "kind": "hold",
+   "muscles": "Obliques, hip abductors, shoulder",
+   "cues": [
+    "Elbow under shoulder, hips lifted",
+    "Straight line from head to feet",
+    "Do both sides"
+   ],
+   "frames": [
+    {
+     "front": true,
+     "head": [
+      89.8,
+      62.9
+     ],
+     "neck": [
+      80.4,
+      66.3
+     ],
+     "hip": [
+      54.1,
+      75.9
+     ],
+     "fsh": [
+      76.1,
+      60.4
+     ],
+     "nsh": [
+      80.9,
+      73.6
+     ],
+     "fhip": [
+      52.7,
+      72.1
+     ],
+     "nhip": [
+      55.5,
+      79.6
+     ],
+     "felb": [
+      76.1,
+      75.4
+     ],
+     "fhand": [
+      90.1,
+      75.4
+     ],
+     "nelb": [
+      82.2,
+      58.6
+     ],
+     "nhand": [
+      83.5,
+      44.7
+     ],
+     "fknee": [
+      33.0,
+      79.3
+     ],
+     "ffoot": [
+      13.3,
+      86.5
+     ],
+     "nknee": [
+      35.7,
+      86.8
+     ],
+     "nfoot": [
+      16.0,
+      94.0
+     ]
+    }
+   ],
+   "props": [],
+   "easier": "Bottom knee on the floor",
+   "harder": "Lift the top leg",
+   "perSide": true,
+   "tags": [
+    "golf",
+    "bowling",
+    "softball"
+   ]
+  },
+  {
+   "id": "wall_pushup",
+   "name": "Wall push-up",
+   "kind": "reps",
+   "muscles": "Chest, shoulders, triceps",
+   "cues": [
+    "Hands on the wall at chest height",
+    "Step feet back; body straight",
+    "Bend elbows, bring chest to the wall"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      62.7,
+      17.9
+     ],
+     "neck": [
+      59.6,
+      27.4
+     ],
+     "hip": [
+      51.0,
+      54.1
+     ],
+     "fsh": [
+      59.0,
+      29.3
+     ],
+     "nsh": [
+      59.0,
+      29.3
+     ],
+     "fhip": [
+      51.0,
+      54.1
+     ],
+     "nhip": [
+      51.0,
+      54.1
+     ],
+     "felb": [
+      74.0,
+      30.6
+     ],
+     "fhand": [
+      87.9,
+      31.9
+     ],
+     "nelb": [
+      74.0,
+      30.6
+     ],
+     "nhand": [
+      87.9,
+      31.9
+     ],
+     "fknee": [
+      44.5,
+      74.0
+     ],
+     "ffoot": [
+      38.0,
+      94.0
+     ],
+     "nknee": [
+      44.5,
+      74.0
+     ],
+     "nfoot": [
+      38.0,
+      94.0
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      73.1,
+      22.1
+     ],
+     "neck": [
+      68.7,
+      31.1
+     ],
+     "hip": [
+      56.4,
+      56.3
+     ],
+     "fsh": [
+      67.8,
+      32.9
+     ],
+     "nsh": [
+      67.8,
+      32.9
+     ],
+     "fhip": [
+      56.4,
+      56.3
+     ],
+     "nhip": [
+      56.4,
+      56.3
+     ],
+     "felb": [
+      77.5,
+      44.4
+     ],
+     "fhand": [
+      88.2,
+      35.4
+     ],
+     "nelb": [
+      77.5,
+      44.4
+     ],
+     "nhand": [
+      88.2,
+      35.4
+     ],
+     "fknee": [
+      47.2,
+      75.1
+     ],
+     "ffoot": [
+      38.0,
+      94.0
+     ],
+     "nknee": [
+      47.2,
+      75.1
+     ],
+     "nfoot": [
+      38.0,
+      94.0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "wall",
+     "x": 74
+    }
+   ],
+   "easier": null,
+   "harder": "Incline push-up",
+   "perSide": false,
+   "tags": []
+  },
+  {
+   "id": "incline_pushup",
+   "name": "Incline push-up (hands on chair or counter)",
+   "kind": "reps",
+   "muscles": "Chest, shoulders, triceps",
+   "cues": [
+    "Hands on a sturdy counter, table or chair seat",
+    "Body straight from head to heels",
+    "Lower chest to the edge"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      79.0,
+      44.7
+     ],
+     "neck": [
+      71.2,
+      50.9
+     ],
+     "hip": [
+      49.1,
+      68.1
+     ],
+     "fsh": [
+      69.6,
+      52.1
+     ],
+     "nsh": [
+      69.6,
+      52.1
+     ],
+     "fhip": [
+      49.1,
+      68.1
+     ],
+     "nhip": [
+      49.1,
+      68.1
+     ],
+     "felb": [
+      70.9,
+      67.1
+     ],
+     "fhand": [
+      72.1,
+      81.0
+     ],
+     "nelb": [
+      70.9,
+      67.1
+     ],
+     "nhand": [
+      72.1,
+      81.0
+     ],
+     "fknee": [
+      32.5,
+      81.1
+     ],
+     "ffoot": [
+      16.0,
+      94.0
+     ],
+     "nknee": [
+      32.5,
+      81.1
+     ],
+     "nfoot": [
+      16.0,
+      94.0
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      86.6,
+      56.4
+     ],
+     "neck": [
+      77.8,
+      61.1
+     ],
+     "hip": [
+      53.1,
+      74.3
+     ],
+     "fsh": [
+      76.0,
+      62.1
+     ],
+     "nsh": [
+      76.0,
+      62.1
+     ],
+     "fhip": [
+      53.1,
+      74.3
+     ],
+     "nhip": [
+      53.1,
+      74.3
+     ],
+     "felb": [
+      66.4,
+      50.6
+     ],
+     "fhand": [
+      70.0,
+      64.1
+     ],
+     "nelb": [
+      66.4,
+      50.6
+     ],
+     "nhand": [
+      70.0,
+      64.1
+     ],
+     "fknee": [
+      34.5,
+      84.1
+     ],
+     "ffoot": [
+      16.0,
+      94.0
+     ],
+     "nknee": [
+      34.5,
+      84.1
+     ],
+     "nfoot": [
+      16.0,
+      94.0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "chair",
+     "x": 58,
+     "w": 24,
+     "seat": 62,
+     "back": false
+    }
+   ],
+   "easier": "Wall push-up",
+   "harder": "Knee push-up",
+   "perSide": false,
+   "tags": []
+  },
+  {
+   "id": "knee_pushup",
+   "name": "Knee push-up",
+   "kind": "reps",
+   "muscles": "Chest, shoulders, triceps",
+   "cues": [
+    "Knees on a cushion, body straight from knees to head",
+    "Hands under shoulders",
+    "Lower chest toward the floor"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      82.1,
+      65.3
+     ],
+     "neck": [
+      73.3,
+      70.0
+     ],
+     "hip": [
+      48.5,
+      83.1
+     ],
+     "fsh": [
+      71.5,
+      70.9
+     ],
+     "nsh": [
+      71.5,
+      70.9
+     ],
+     "fhip": [
+      48.5,
+      83.1
+     ],
+     "nhip": [
+      48.5,
+      83.1
+     ],
+     "felb": [
+      72.0,
+      85.9
+     ],
+     "fhand": [
+      72.5,
+      99.9
+     ],
+     "nelb": [
+      72.0,
+      85.9
+     ],
+     "nhand": [
+      72.5,
+      99.9
+     ],
+     "fknee": [
+      30.0,
+      93.0
+     ],
+     "ffoot": [
+      9.1,
+      91.2
+     ],
+     "nknee": [
+      30.0,
+      93.0
+     ],
+     "nfoot": [
+      9.1,
+      91.2
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      87.7,
+      80.7
+     ],
+     "neck": [
+      77.9,
+      82.8
+     ],
+     "hip": [
+      50.5,
+      88.6
+     ],
+     "fsh": [
+      76.0,
+      83.2
+     ],
+     "nsh": [
+      76.0,
+      83.2
+     ],
+     "fhip": [
+      50.5,
+      88.6
+     ],
+     "nhip": [
+      50.5,
+      88.6
+     ],
+     "felb": [
+      66.3,
+      71.7
+     ],
+     "fhand": [
+      70.0,
+      85.3
+     ],
+     "nelb": [
+      66.3,
+      71.7
+     ],
+     "nhand": [
+      70.0,
+      85.3
+     ],
+     "fknee": [
+      30.0,
+      93.0
+     ],
+     "ffoot": [
+      11.8,
+      82.5
+     ],
+     "nknee": [
+      30.0,
+      93.0
+     ],
+     "nfoot": [
+      11.8,
+      82.5
+     ]
+    }
+   ],
+   "props": [],
+   "easier": "Incline push-up",
+   "harder": "Push-up",
+   "perSide": false,
+   "tags": []
+  },
+  {
+   "id": "decline_pushup",
+   "name": "Decline push-up (feet on chair)",
+   "kind": "reps",
+   "muscles": "Upper chest, shoulders, triceps",
+   "cues": [
+    "Feet on a sturdy chair, hands on the floor",
+    "Body straight; don't let hips sag",
+    "Lower head and chest toward the floor"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      93.8,
+      64.4
+     ],
+     "neck": [
+      83.8,
+      65.1
+     ],
+     "hip": [
+      55.9,
+      67.1
+     ],
+     "fsh": [
+      81.8,
+      65.3
+     ],
+     "nsh": [
+      81.8,
+      65.3
+     ],
+     "fhip": [
+      55.9,
+      67.1
+     ],
+     "nhip": [
+      55.9,
+      67.1
+     ],
+     "felb": [
+      81.8,
+      80.3
+     ],
+     "fhand": [
+      81.8,
+      94.3
+     ],
+     "nelb": [
+      81.8,
+      80.3
+     ],
+     "nhand": [
+      81.8,
+      94.3
+     ],
+     "fknee": [
+      34.9,
+      68.5
+     ],
+     "ffoot": [
+      14.0,
+      70.0
+     ],
+     "nknee": [
+      34.9,
+      68.5
+     ],
+     "nfoot": [
+      14.0,
+      70.0
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      94.0,
+      72.8
+     ],
+     "neck": [
+      84.0,
+      72.4
+     ],
+     "hip": [
+      56.0,
+      71.5
+     ],
+     "fsh": [
+      82.0,
+      72.4
+     ],
+     "nsh": [
+      82.0,
+      72.4
+     ],
+     "fhip": [
+      56.0,
+      71.5
+     ],
+     "nhip": [
+      56.0,
+      71.5
+     ],
+     "felb": [
+      72.3,
+      60.9
+     ],
+     "fhand": [
+      75.9,
+      74.4
+     ],
+     "nelb": [
+      72.3,
+      60.9
+     ],
+     "nhand": [
+      75.9,
+      74.4
+     ],
+     "fknee": [
+      35.0,
+      70.7
+     ],
+     "ffoot": [
+      14.0,
+      70.0
+     ],
+     "nknee": [
+      35.0,
+      70.7
+     ],
+     "nfoot": [
+      14.0,
+      70.0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "chair",
+     "x": 6,
+     "w": 18,
+     "seat": 70,
+     "back": false
+    }
+   ],
+   "easier": "Push-up",
+   "harder": "Pike push-up",
+   "perSide": false,
+   "tags": []
+  },
+  {
+   "id": "pike_pushup",
+   "name": "Pike push-up",
+   "kind": "reps",
+   "muscles": "Shoulders, triceps",
+   "cues": [
+    "Hips high, body like an upside-down V",
+    "Lower the top of your head toward the floor",
+    "Press back up through your hands"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      85.3,
+      73.8
+     ],
+     "neck": [
+      76.1,
+      70.1
+     ],
+     "hip": [
+      50.1,
+      59.6
+     ],
+     "fsh": [
+      74.2,
+      69.3
+     ],
+     "nsh": [
+      74.2,
+      69.3
+     ],
+     "fhip": [
+      50.1,
+      59.6
+     ],
+     "nhip": [
+      50.1,
+      59.6
+     ],
+     "felb": [
+      80.5,
+      82.9
+     ],
+     "fhand": [
+      86.5,
+      95.6
+     ],
+     "nelb": [
+      80.5,
+      82.9
+     ],
+     "nhand": [
+      86.5,
+      95.6
+     ],
+     "fknee": [
+      38.0,
+      76.8
+     ],
+     "ffoot": [
+      26.0,
+      94.0
+     ],
+     "nknee": [
+      38.0,
+      76.8
+     ],
+     "nfoot": [
+      26.0,
+      94.0
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      80.0,
+      83.0
+     ],
+     "neck": [
+      72.2,
+      76.8
+     ],
+     "hip": [
+      50.1,
+      59.6
+     ],
+     "fsh": [
+      70.6,
+      75.6
+     ],
+     "nsh": [
+      70.6,
+      75.6
+     ],
+     "fhip": [
+      50.1,
+      59.6
+     ],
+     "nhip": [
+      50.1,
+      59.6
+     ],
+     "felb": [
+      57.6,
+      83.1
+     ],
+     "fhand": [
+      66.6,
+      93.8
+     ],
+     "nelb": [
+      57.6,
+      83.1
+     ],
+     "nhand": [
+      66.6,
+      93.8
+     ],
+     "fknee": [
+      38.0,
+      76.8
+     ],
+     "ffoot": [
+      26.0,
+      94.0
+     ],
+     "nknee": [
+      38.0,
+      76.8
+     ],
+     "nfoot": [
+      26.0,
+      94.0
+     ]
+    }
+   ],
+   "props": [],
+   "easier": "Decline push-up",
+   "harder": null,
+   "perSide": false,
+   "tags": []
+  },
+  {
+   "id": "sit_to_stand",
+   "name": "Sit-to-stand (chair squat)",
+   "kind": "reps",
+   "muscles": "Quads, glutes",
+   "cues": [
+    "Sit tall at the front of a chair",
+    "Lean forward a little and stand without using hands",
+    "Sit back down slowly"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      39.8,
+      25.3
+     ],
+     "neck": [
+      37.2,
+      35.0
+     ],
+     "hip": [
+      30.0,
+      62.0
+     ],
+     "fsh": [
+      36.7,
+      36.9
+     ],
+     "nsh": [
+      36.7,
+      36.9
+     ],
+     "fhip": [
+      30.0,
+      62.0
+     ],
+     "nhip": [
+      30.0,
+      62.0
+     ],
+     "felb": [
+      49.7,
+      44.4
+     ],
+     "fhand": [
+      61.8,
+      51.4
+     ],
+     "nelb": [
+      49.7,
+      44.4
+     ],
+     "nhand": [
+      61.8,
+      51.4
+     ],
+     "fknee": [
+      51.0,
+      62.0
+     ],
+     "ffoot": [
+      51.0,
+      83.0
+     ],
+     "nknee": [
+      51.0,
+      62.0
+     ],
+     "nfoot": [
+      51.0,
+      83.0
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      51.0,
+      14.0
+     ],
+     "neck": [
+      51.0,
+      24.0
+     ],
+     "hip": [
+      51.0,
+      52.0
+     ],
+     "fsh": [
+      51.0,
+      26.0
+     ],
+     "nsh": [
+      51.0,
+      26.0
+     ],
+     "fhip": [
+      51.0,
+      52.0
+     ],
+     "nhip": [
+      51.0,
+      52.0
+     ],
+     "felb": [
+      64.0,
+      33.5
+     ],
+     "fhand": [
+      76.1,
+      40.5
+     ],
+     "nelb": [
+      64.0,
+      33.5
+     ],
+     "nhand": [
+      76.1,
+      40.5
+     ],
+     "fknee": [
+      51.0,
+      73.0
+     ],
+     "ffoot": [
+      51.0,
+      94.0
+     ],
+     "nknee": [
+      51.0,
+      73.0
+     ],
+     "nfoot": [
+      51.0,
+      94.0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "chair",
+     "x": 14,
+     "w": 20,
+     "seat": 64
+    }
+   ],
+   "easier": null,
+   "harder": "Squat",
+   "perSide": false,
+   "tags": []
+  },
+  {
+   "id": "split_squat",
+   "name": "Split squat",
+   "kind": "reps",
+   "muscles": "Quads, glutes, balance",
+   "cues": [
+    "Long staggered stance, feet hip-width apart",
+    "Drop the back knee straight down",
+    "Front heel stays down"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      54.1,
+      15.5
+     ],
+     "neck": [
+      54.1,
+      25.5
+     ],
+     "hip": [
+      54.1,
+      53.5
+     ],
+     "fsh": [
+      54.1,
+      27.5
+     ],
+     "nsh": [
+      54.1,
+      27.5
+     ],
+     "fhip": [
+      54.1,
+      53.5
+     ],
+     "nhip": [
+      54.1,
+      53.5
+     ],
+     "felb": [
+      55.4,
+      42.5
+     ],
+     "fhand": [
+      56.7,
+      56.4
+     ],
+     "nelb": [
+      55.4,
+      42.5
+     ],
+     "nhand": [
+      56.7,
+      56.4
+     ],
+     "fknee": [
+      46.3,
+      73.0
+     ],
+     "ffoot": [
+      42.6,
+      93.7
+     ],
+     "nknee": [
+      62.0,
+      73.0
+     ],
+     "nfoot": [
+      62.0,
+      94.0
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      41.3,
+      31.4
+     ],
+     "neck": [
+      41.3,
+      41.4
+     ],
+     "hip": [
+      41.3,
+      69.4
+     ],
+     "fsh": [
+      41.3,
+      43.4
+     ],
+     "nsh": [
+      41.3,
+      43.4
+     ],
+     "fhip": [
+      41.3,
+      69.4
+     ],
+     "nhip": [
+      41.3,
+      69.4
+     ],
+     "felb": [
+      42.6,
+      58.3
+     ],
+     "fhand": [
+      43.8,
+      72.2
+     ],
+     "nelb": [
+      42.6,
+      58.3
+     ],
+     "nhand": [
+      43.8,
+      72.2
+     ],
+     "fknee": [
+      35.9,
+      89.6
+     ],
+     "ffoot": [
+      14.9,
+      89.6
+     ],
+     "nknee": [
+      62.0,
+      73.0
+     ],
+     "nfoot": [
+      62.0,
+      94.0
+     ]
+    }
+   ],
+   "props": [],
+   "easier": "Squat",
+   "harder": "Bulgarian split squat",
+   "perSide": true,
+   "tags": [
+    "golf",
+    "bowling",
+    "softball"
+   ]
+  },
+  {
+   "id": "bulgarian_split_squat",
+   "name": "Bulgarian split squat (back foot on chair)",
+   "kind": "reps",
+   "muscles": "Quads, glutes, balance",
+   "cues": [
+    "Top of back foot on a chair seat",
+    "Lower until front thigh is about level",
+    "Keep your chest up"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      54.0,
+      16.5
+     ],
+     "neck": [
+      54.0,
+      26.5
+     ],
+     "hip": [
+      54.0,
+      54.5
+     ],
+     "fsh": [
+      54.0,
+      28.5
+     ],
+     "nsh": [
+      54.0,
+      28.5
+     ],
+     "fhip": [
+      54.0,
+      54.5
+     ],
+     "nhip": [
+      54.0,
+      54.5
+     ],
+     "felb": [
+      55.3,
+      43.5
+     ],
+     "fhand": [
+      56.5,
+      57.4
+     ],
+     "nelb": [
+      55.3,
+      43.5
+     ],
+     "nhand": [
+      56.5,
+      57.4
+     ],
+     "fknee": [
+      43.5,
+      72.7
+     ],
+     "ffoot": [
+      23.2,
+      67.3
+     ],
+     "nknee": [
+      63.8,
+      73.1
+     ],
+     "nfoot": [
+      62.0,
+      94.0
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      49.6,
+      32.7
+     ],
+     "neck": [
+      47.9,
+      42.6
+     ],
+     "hip": [
+      43.0,
+      70.2
+     ],
+     "fsh": [
+      47.5,
+      44.6
+     ],
+     "nsh": [
+      47.5,
+      44.6
+     ],
+     "fhip": [
+      43.0,
+      70.2
+     ],
+     "nhip": [
+      43.0,
+      70.2
+     ],
+     "felb": [
+      48.9,
+      59.5
+     ],
+     "fhand": [
+      50.1,
+      73.4
+     ],
+     "nelb": [
+      48.9,
+      59.5
+     ],
+     "nhand": [
+      50.1,
+      73.4
+     ],
+     "fknee": [
+      39.4,
+      90.8
+     ],
+     "ffoot": [
+      18.7,
+      87.2
+     ],
+     "nknee": [
+      63.8,
+      73.1
+     ],
+     "nfoot": [
+      62.0,
+      94.0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "chair",
+     "x": 8,
+     "w": 20,
+     "seat": 68,
+     "back": false
+    }
+   ],
+   "easier": "Split squat",
+   "harder": "Single-leg sit-to-stand",
+   "perSide": true,
+   "tags": [
+    "golf",
+    "bowling"
+   ]
+  },
+  {
+   "id": "single_leg_sit_to_stand",
+   "name": "Single-leg sit-to-stand",
+   "kind": "reps",
+   "muscles": "Quads, glutes, balance",
+   "cues": [
+    "Sit at the front of a chair, one leg held out straight",
+    "Stand up on the other leg",
+    "Lower slowly; this is pistol-squat training"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      43.0,
+      26.3
+     ],
+     "neck": [
+      39.6,
+      35.7
+     ],
+     "hip": [
+      30.0,
+      62.0
+     ],
+     "fsh": [
+      38.9,
+      37.6
+     ],
+     "nsh": [
+      38.9,
+      37.6
+     ],
+     "fhip": [
+      30.0,
+      62.0
+     ],
+     "nhip": [
+      30.0,
+      62.0
+     ],
+     "felb": [
+      53.8,
+      38.9
+     ],
+     "fhand": [
+      67.8,
+      40.1
+     ],
+     "nelb": [
+      53.8,
+      38.9
+     ],
+     "nhand": [
+      67.8,
+      40.1
+     ],
+     "fknee": [
+      51.0,
+      62.0
+     ],
+     "ffoot": [
+      71.9,
+      63.8
+     ],
+     "nknee": [
+      51.0,
+      62.0
+     ],
+     "nfoot": [
+      51.0,
+      83.0
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      54.3,
+      14.1
+     ],
+     "neck": [
+      53.4,
+      24.1
+     ],
+     "hip": [
+      51.0,
+      52.0
+     ],
+     "fsh": [
+      53.3,
+      26.1
+     ],
+     "nsh": [
+      53.3,
+      26.1
+     ],
+     "fhip": [
+      51.0,
+      52.0
+     ],
+     "nhip": [
+      51.0,
+      52.0
+     ],
+     "felb": [
+      68.2,
+      27.4
+     ],
+     "fhand": [
+      82.2,
+      28.6
+     ],
+     "nelb": [
+      68.2,
+      27.4
+     ],
+     "nhand": [
+      82.2,
+      28.6
+     ],
+     "fknee": [
+      69.2,
+      62.5
+     ],
+     "ffoot": [
+      87.4,
+      73.0
+     ],
+     "nknee": [
+      51.0,
+      73.0
+     ],
+     "nfoot": [
+      51.0,
+      94.0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "chair",
+     "x": 14,
+     "w": 20,
+     "seat": 64
+    }
+   ],
+   "easier": "Bulgarian split squat",
+   "harder": null,
+   "perSide": true,
+   "tags": [
+    "bowling"
+   ]
+  },
+  {
+   "id": "glute_bridge",
+   "name": "Glute bridge",
+   "kind": "reps",
+   "muscles": "Glutes, hamstrings, low back",
+   "cues": [
+    "Lie on your back, knees bent, feet flat",
+    "Squeeze glutes and lift hips to a straight line",
+    "Pause at the top, lower slowly"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      15.3,
+      87.9
+     ],
+     "neck": [
+      25.3,
+      87.9
+     ],
+     "hip": [
+      53.3,
+      87.9
+     ],
+     "fsh": [
+      27.3,
+      87.9
+     ],
+     "nsh": [
+      27.3,
+      87.9
+     ],
+     "fhip": [
+      53.3,
+      87.9
+     ],
+     "nhip": [
+      53.3,
+      87.9
+     ],
+     "felb": [
+      12.3,
+      87.4
+     ],
+     "fhand": [
+      -1.7,
+      86.9
+     ],
+     "nelb": [
+      12.3,
+      87.4
+     ],
+     "nhand": [
+      -1.7,
+      86.9
+     ],
+     "fknee": [
+      68.2,
+      73.1
+     ],
+     "ffoot": [
+      70.0,
+      94.0
+     ],
+     "nknee": [
+      68.2,
+      73.1
+     ],
+     "nfoot": [
+      70.0,
+      94.0
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      14.9,
+      92.7
+     ],
+     "neck": [
+      23.9,
+      88.5
+     ],
+     "hip": [
+      49.3,
+      76.6
+     ],
+     "fsh": [
+      25.8,
+      87.6
+     ],
+     "nsh": [
+      25.8,
+      87.6
+     ],
+     "fhip": [
+      49.3,
+      76.6
+     ],
+     "nhip": [
+      49.3,
+      76.6
+     ],
+     "felb": [
+      10.8,
+      88.2
+     ],
+     "fhand": [
+      -3.2,
+      88.6
+     ],
+     "nelb": [
+      10.8,
+      88.2
+     ],
+     "nhand": [
+      -3.2,
+      88.6
+     ],
+     "fknee": [
+      70.0,
+      73.0
+     ],
+     "ffoot": [
+      70.0,
+      94.0
+     ],
+     "nknee": [
+      70.0,
+      73.0
+     ],
+     "nfoot": [
+      70.0,
+      94.0
+     ]
+    }
+   ],
+   "props": [],
+   "easier": null,
+   "harder": "Single-leg glute bridge",
+   "perSide": false,
+   "tags": [
+    "golf",
+    "bowling",
+    "softball"
+   ]
+  },
+  {
+   "id": "single_leg_bridge",
+   "name": "Single-leg glute bridge",
+   "kind": "reps",
+   "muscles": "Glutes, hamstrings",
+   "cues": [
+    "One foot on the floor, other leg straight",
+    "Lift hips level; don't let them tilt",
+    "Switch legs"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      15.3,
+      87.9
+     ],
+     "neck": [
+      25.3,
+      87.9
+     ],
+     "hip": [
+      53.3,
+      87.9
+     ],
+     "fsh": [
+      27.3,
+      87.9
+     ],
+     "nsh": [
+      27.3,
+      87.9
+     ],
+     "fhip": [
+      53.3,
+      87.9
+     ],
+     "nhip": [
+      53.3,
+      87.9
+     ],
+     "felb": [
+      12.3,
+      87.4
+     ],
+     "fhand": [
+      -1.7,
+      86.9
+     ],
+     "nelb": [
+      12.3,
+      87.4
+     ],
+     "nhand": [
+      -1.7,
+      86.9
+     ],
+     "fknee": [
+      68.2,
+      73.1
+     ],
+     "ffoot": [
+      88.9,
+      76.7
+     ],
+     "nknee": [
+      68.2,
+      73.1
+     ],
+     "nfoot": [
+      70.0,
+      94.0
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      14.9,
+      92.7
+     ],
+     "neck": [
+      23.9,
+      88.5
+     ],
+     "hip": [
+      49.3,
+      76.6
+     ],
+     "fsh": [
+      25.8,
+      87.6
+     ],
+     "nsh": [
+      25.8,
+      87.6
+     ],
+     "fhip": [
+      49.3,
+      76.6
+     ],
+     "nhip": [
+      49.3,
+      76.6
+     ],
+     "felb": [
+      10.8,
+      88.2
+     ],
+     "fhand": [
+      -3.2,
+      88.6
+     ],
+     "nelb": [
+      10.8,
+      88.2
+     ],
+     "nhand": [
+      -3.2,
+      88.6
+     ],
+     "fknee": [
+      68.4,
+      85.5
+     ],
+     "ffoot": [
+      87.4,
+      94.4
+     ],
+     "nknee": [
+      70.0,
+      73.0
+     ],
+     "nfoot": [
+      70.0,
+      94.0
+     ]
+    }
+   ],
+   "props": [],
+   "easier": "Glute bridge",
+   "harder": "Single-leg Romanian deadlift",
+   "perSide": true,
+   "tags": [
+    "golf",
+    "softball"
+   ]
+  },
+  {
+   "id": "single_leg_rdl",
+   "name": "Single-leg Romanian deadlift",
+   "kind": "reps",
+   "muscles": "Hamstrings, glutes, balance",
+   "cues": [
+    "Stand on one leg, soft knee",
+    "Hinge at the hip; back leg rises behind you",
+    "Keep hips square, back flat"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      50.0,
+      14.0
+     ],
+     "neck": [
+      50.0,
+      24.0
+     ],
+     "hip": [
+      50.0,
+      52.0
+     ],
+     "fsh": [
+      50.0,
+      26.0
+     ],
+     "nsh": [
+      50.0,
+      26.0
+     ],
+     "fhip": [
+      50.0,
+      52.0
+     ],
+     "nhip": [
+      50.0,
+      52.0
+     ],
+     "felb": [
+      51.3,
+      40.9
+     ],
+     "fhand": [
+      52.5,
+      54.9
+     ],
+     "nelb": [
+      51.3,
+      40.9
+     ],
+     "nhand": [
+      52.5,
+      54.9
+     ],
+     "fknee": [
+      50.0,
+      73.0
+     ],
+     "ffoot": [
+      50.0,
+      94.0
+     ],
+     "nknee": [
+      50.0,
+      73.0
+     ],
+     "nfoot": [
+      50.0,
+      94.0
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      84.5,
+      45.6
+     ],
+     "neck": [
+      74.7,
+      47.3
+     ],
+     "hip": [
+      47.1,
+      52.2
+     ],
+     "fsh": [
+      72.7,
+      47.7
+     ],
+     "nsh": [
+      72.7,
+      47.7
+     ],
+     "fhip": [
+      47.1,
+      52.2
+     ],
+     "nhip": [
+      47.1,
+      52.2
+     ],
+     "felb": [
+      72.7,
+      62.7
+     ],
+     "fhand": [
+      72.7,
+      76.7
+     ],
+     "nelb": [
+      72.7,
+      62.7
+     ],
+     "nhand": [
+      72.7,
+      76.7
+     ],
+     "fknee": [
+      26.2,
+      50.4
+     ],
+     "ffoot": [
+      5.2,
+      48.5
+     ],
+     "nknee": [
+      50.0,
+      73.0
+     ],
+     "nfoot": [
+      50.0,
+      94.0
+     ]
+    }
+   ],
+   "props": [],
+   "easier": "Light fingertip touch on a counter",
+   "harder": null,
+   "perSide": true,
+   "tags": [
+    "golf",
+    "bowling",
+    "softball"
+   ]
+  },
+  {
+   "id": "superman",
+   "name": "Superman",
+   "kind": "reps",
+   "muscles": "Low back, glutes, upper back",
+   "cues": [
+    "Lie face down, arms overhead",
+    "Lift arms, chest and legs a few inches",
+    "Look at the floor; hold 2 seconds"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      81.6,
+      88.0
+     ],
+     "neck": [
+      71.6,
+      88.0
+     ],
+     "hip": [
+      43.6,
+      88.0
+     ],
+     "fsh": [
+      69.6,
+      88.0
+     ],
+     "nsh": [
+      69.6,
+      88.0
+     ],
+     "fhip": [
+      43.6,
+      88.0
+     ],
+     "nhip": [
+      43.6,
+      88.0
+     ],
+     "felb": [
+      84.5,
+      86.7
+     ],
+     "fhand": [
+      98.4,
+      85.5
+     ],
+     "nelb": [
+      84.5,
+      86.7
+     ],
+     "nhand": [
+      98.4,
+      85.5
+     ],
+     "fknee": [
+      22.6,
+      88.0
+     ],
+     "ffoot": [
+      1.6,
+      88.0
+     ],
+     "nknee": [
+      22.6,
+      88.0
+     ],
+     "nfoot": [
+      1.6,
+      88.0
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      82.2,
+      87.4
+     ],
+     "neck": [
+      72.4,
+      89.1
+     ],
+     "hip": [
+      44.8,
+      94.0
+     ],
+     "fsh": [
+      70.4,
+      89.5
+     ],
+     "nsh": [
+      70.4,
+      89.5
+     ],
+     "fhip": [
+      44.8,
+      94.0
+     ],
+     "nhip": [
+      44.8,
+      94.0
+     ],
+     "felb": [
+      84.0,
+      83.1
+     ],
+     "fhand": [
+      96.7,
+      77.2
+     ],
+     "nelb": [
+      84.0,
+      83.1
+     ],
+     "nhand": [
+      96.7,
+      77.2
+     ],
+     "fknee": [
+      24.1,
+      90.7
+     ],
+     "ffoot": [
+      3.3,
+      87.4
+     ],
+     "nknee": [
+      24.1,
+      90.7
+     ],
+     "nfoot": [
+      3.3,
+      87.4
+     ]
+    }
+   ],
+   "props": [],
+   "easier": null,
+   "harder": "Superman hold",
+   "perSide": false,
+   "tags": []
+  },
+  {
+   "id": "prone_ytw",
+   "name": "Prone Y-T-W raises",
+   "kind": "reps",
+   "muscles": "Upper back, shoulder blades, rear shoulders",
+   "cues": [
+    "Lie face down, forehead on a towel",
+    "Lift arms into a Y, then a T, then a W",
+    "Squeeze shoulder blades down and back"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      81.6,
+      88.0
+     ],
+     "neck": [
+      71.6,
+      88.0
+     ],
+     "hip": [
+      43.6,
+      88.0
+     ],
+     "fsh": [
+      69.6,
+      88.0
+     ],
+     "nsh": [
+      69.6,
+      88.0
+     ],
+     "fhip": [
+      43.6,
+      88.0
+     ],
+     "nhip": [
+      43.6,
+      88.0
+     ],
+     "felb": [
+      84.5,
+      86.4
+     ],
+     "fhand": [
+      98.4,
+      85.0
+     ],
+     "nelb": [
+      84.5,
+      86.4
+     ],
+     "nhand": [
+      98.4,
+      85.0
+     ],
+     "fknee": [
+      22.6,
+      88.0
+     ],
+     "ffoot": [
+      1.6,
+      88.0
+     ],
+     "nknee": [
+      22.6,
+      88.0
+     ],
+     "nfoot": [
+      1.6,
+      88.0
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      83.1,
+      88.0
+     ],
+     "neck": [
+      73.2,
+      88.7
+     ],
+     "hip": [
+      45.2,
+      90.7
+     ],
+     "fsh": [
+      71.2,
+      88.8
+     ],
+     "nsh": [
+      71.2,
+      88.8
+     ],
+     "fhip": [
+      45.2,
+      90.7
+     ],
+     "nhip": [
+      45.2,
+      90.7
+     ],
+     "felb": [
+      84.4,
+      81.8
+     ],
+     "fhand": [
+      96.8,
+      75.2
+     ],
+     "nelb": [
+      84.4,
+      81.8
+     ],
+     "nhand": [
+      96.8,
+      75.2
+     ],
+     "fknee": [
+      24.2,
+      90.7
+     ],
+     "ffoot": [
+      3.2,
+      90.7
+     ],
+     "nknee": [
+      24.2,
+      90.7
+     ],
+     "nfoot": [
+      3.2,
+      90.7
+     ]
+    }
+   ],
+   "props": [],
+   "easier": null,
+   "harder": null,
+   "perSide": false,
+   "tags": [
+    "golf",
+    "bowling",
+    "softball"
+   ]
+  },
+  {
+   "id": "reverse_snow_angel",
+   "name": "Reverse snow angel",
+   "kind": "reps",
+   "muscles": "Upper back, rear shoulders",
+   "cues": [
+    "Lie face down, arms by your sides, palms down",
+    "Lift arms an inch and sweep them overhead",
+    "Sweep back down slowly"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      90.0,
+      88.0
+     ],
+     "neck": [
+      80.0,
+      88.3
+     ],
+     "hip": [
+      52.0,
+      89.3
+     ],
+     "fsh": [
+      78.0,
+      88.4
+     ],
+     "nsh": [
+      78.0,
+      88.4
+     ],
+     "fhip": [
+      52.0,
+      89.3
+     ],
+     "nhip": [
+      52.0,
+      89.3
+     ],
+     "felb": [
+      63.2,
+      91.0
+     ],
+     "fhand": [
+      49.4,
+      93.5
+     ],
+     "nelb": [
+      63.2,
+      91.0
+     ],
+     "nhand": [
+      49.4,
+      93.5
+     ],
+     "fknee": [
+      31.0,
+      89.3
+     ],
+     "ffoot": [
+      10.0,
+      89.3
+     ],
+     "nknee": [
+      31.0,
+      89.3
+     ],
+     "nfoot": [
+      10.0,
+      89.3
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      82.0,
+      88.0
+     ],
+     "neck": [
+      72.0,
+      88.3
+     ],
+     "hip": [
+      44.0,
+      89.3
+     ],
+     "fsh": [
+      70.0,
+      88.4
+     ],
+     "nsh": [
+      70.0,
+      88.4
+     ],
+     "fhip": [
+      44.0,
+      89.3
+     ],
+     "nhip": [
+      44.0,
+      89.3
+     ],
+     "felb": [
+      84.5,
+      84.5
+     ],
+     "fhand": [
+      98.0,
+      80.9
+     ],
+     "nelb": [
+      84.5,
+      84.5
+     ],
+     "nhand": [
+      98.0,
+      80.9
+     ],
+     "fknee": [
+      23.0,
+      89.3
+     ],
+     "ffoot": [
+      2.0,
+      89.3
+     ],
+     "nknee": [
+      23.0,
+      89.3
+     ],
+     "nfoot": [
+      2.0,
+      89.3
+     ]
+    }
+   ],
+   "props": [],
+   "easier": null,
+   "harder": null,
+   "perSide": false,
+   "tags": [
+    "golf",
+    "bowling",
+    "softball"
+   ]
+  },
+  {
+   "id": "dead_bug",
+   "name": "Dead bug",
+   "kind": "reps",
+   "muscles": "Deep abs (anti-extension)",
+   "cues": [
+    "On your back, arms to the ceiling, knees over hips",
+    "Lower opposite arm and leg; low back stays down",
+    "Return and switch sides"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      20.5,
+      88.0
+     ],
+     "neck": [
+      30.5,
+      88.0
+     ],
+     "hip": [
+      58.5,
+      88.0
+     ],
+     "fsh": [
+      32.5,
+      88.0
+     ],
+     "nsh": [
+      32.5,
+      88.0
+     ],
+     "fhip": [
+      58.5,
+      88.0
+     ],
+     "nhip": [
+      58.5,
+      88.0
+     ],
+     "felb": [
+      32.5,
+      73.0
+     ],
+     "fhand": [
+      32.5,
+      59.0
+     ],
+     "nelb": [
+      32.5,
+      73.0
+     ],
+     "nhand": [
+      32.5,
+      59.0
+     ],
+     "fknee": [
+      58.5,
+      67.0
+     ],
+     "ffoot": [
+      79.5,
+      67.0
+     ],
+     "nknee": [
+      58.5,
+      67.0
+     ],
+     "nfoot": [
+      79.5,
+      67.0
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      18.8,
+      88.0
+     ],
+     "neck": [
+      28.8,
+      88.0
+     ],
+     "hip": [
+      56.8,
+      88.0
+     ],
+     "fsh": [
+      30.8,
+      88.0
+     ],
+     "nsh": [
+      30.8,
+      88.0
+     ],
+     "fhip": [
+      56.8,
+      88.0
+     ],
+     "nhip": [
+      56.8,
+      88.0
+     ],
+     "felb": [
+      15.8,
+      86.7
+     ],
+     "fhand": [
+      1.9,
+      85.5
+     ],
+     "nelb": [
+      30.8,
+      73.0
+     ],
+     "nhand": [
+      30.8,
+      59.0
+     ],
+     "fknee": [
+      56.8,
+      67.0
+     ],
+     "ffoot": [
+      77.8,
+      67.0
+     ],
+     "nknee": [
+      77.4,
+      84.4
+     ],
+     "nfoot": [
+      98.1,
+      80.7
+     ]
+    }
+   ],
+   "props": [],
+   "easier": "Move just the legs",
+   "harder": "Hollow hold",
+   "perSide": false,
+   "tags": [
+    "golf",
+    "softball"
+   ]
+  },
+  {
+   "id": "hollow_hold",
+   "name": "Hollow body hold",
+   "kind": "hold",
+   "muscles": "Abs, hip flexors",
+   "cues": [
+    "On your back, press low back into the floor",
+    "Lift shoulders and legs; arms overhead",
+    "Bend knees to make it easier"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      19.2,
+      84.2
+     ],
+     "neck": [
+      28.9,
+      86.8
+     ],
+     "hip": [
+      55.9,
+      94.0
+     ],
+     "fsh": [
+      30.8,
+      87.3
+     ],
+     "nsh": [
+      30.8,
+      87.3
+     ],
+     "fhip": [
+      55.9,
+      94.0
+     ],
+     "nhip": [
+      55.9,
+      94.0
+     ],
+     "felb": [
+      16.7,
+      82.1
+     ],
+     "fhand": [
+      3.5,
+      77.4
+     ],
+     "nelb": [
+      16.7,
+      82.1
+     ],
+     "nhand": [
+      3.5,
+      77.4
+     ],
+     "fknee": [
+      76.2,
+      88.6
+     ],
+     "ffoot": [
+      96.5,
+      83.1
+     ],
+     "nknee": [
+      76.2,
+      88.6
+     ],
+     "nfoot": [
+      96.5,
+      83.1
+     ]
+    }
+   ],
+   "props": [],
+   "easier": "Knees bent (tuck hollow)",
+   "harder": null,
+   "perSide": false,
+   "tags": []
+  },
+  {
+   "id": "bird_dog",
+   "name": "Bird dog",
+   "kind": "reps",
+   "muscles": "Back extensors, glutes, deep core",
+   "cues": [
+    "Hands under shoulders, knees under hips",
+    "Reach one arm forward and the opposite leg back",
+    "Keep hips level; hold 5 to 10 seconds"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      74.0,
+      72.0
+     ],
+     "neck": [
+      64.0,
+      72.0
+     ],
+     "hip": [
+      36.0,
+      72.0
+     ],
+     "fsh": [
+      62.0,
+      72.0
+     ],
+     "nsh": [
+      62.0,
+      72.0
+     ],
+     "fhip": [
+      36.0,
+      72.0
+     ],
+     "nhip": [
+      36.0,
+      72.0
+     ],
+     "felb": [
+      62.0,
+      87.0
+     ],
+     "fhand": [
+      62.0,
+      101.0
+     ],
+     "nelb": [
+      62.0,
+      87.0
+     ],
+     "nhand": [
+      62.0,
+      101.0
+     ],
+     "fknee": [
+      36.0,
+      93.0
+     ],
+     "ffoot": [
+      15.0,
+      93.0
+     ],
+     "nknee": [
+      36.0,
+      93.0
+     ],
+     "nfoot": [
+      15.0,
+      93.0
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      74.0,
+      72.0
+     ],
+     "neck": [
+      64.0,
+      72.0
+     ],
+     "hip": [
+      36.0,
+      72.0
+     ],
+     "fsh": [
+      62.0,
+      72.0
+     ],
+     "nsh": [
+      62.0,
+      72.0
+     ],
+     "fhip": [
+      36.0,
+      72.0
+     ],
+     "nhip": [
+      36.0,
+      72.0
+     ],
+     "felb": [
+      62.0,
+      87.0
+     ],
+     "fhand": [
+      62.0,
+      101.0
+     ],
+     "nelb": [
+      76.9,
+      70.7
+     ],
+     "nhand": [
+      90.9,
+      69.5
+     ],
+     "fknee": [
+      15.0,
+      72.0
+     ],
+     "ffoot": [
+      -6.0,
+      72.0
+     ],
+     "nknee": [
+      36.0,
+      93.0
+     ],
+     "nfoot": [
+      15.0,
+      93.0
+     ]
+    }
+   ],
+   "props": [],
+   "easier": null,
+   "harder": null,
+   "perSide": true,
+   "tags": [
+    "golf",
+    "bowling",
+    "softball"
+   ]
+  },
+  {
+   "id": "trunk_rotation",
+   "name": "Standing trunk rotation",
+   "kind": "reps",
+   "muscles": "Obliques, upper-back mobility",
+   "cues": [
+    "Athletic stance, arms crossed on chest",
+    "Turn shoulders as far as you can, hips stay facing forward",
+    "Smooth and controlled, both ways"
+   ],
+   "frames": [
+    {
+     "front": true,
+     "head": [
+      50.0,
+      14.5
+     ],
+     "neck": [
+      50.0,
+      24.5
+     ],
+     "hip": [
+      50.0,
+      52.5
+     ],
+     "fsh": [
+      43.0,
+      26.5
+     ],
+     "nsh": [
+      57.0,
+      26.5
+     ],
+     "fhip": [
+      46.0,
+      52.5
+     ],
+     "nhip": [
+      54.0,
+      52.5
+     ],
+     "felb": [
+      37.9,
+      40.6
+     ],
+     "fhand": [
+      51.7,
+      38.1
+     ],
+     "nelb": [
+      62.1,
+      40.6
+     ],
+     "nhand": [
+      48.3,
+      38.1
+     ],
+     "fknee": [
+      41.6,
+      73.0
+     ],
+     "ffoot": [
+      41.6,
+      94.0
+     ],
+     "nknee": [
+      58.4,
+      73.0
+     ],
+     "nfoot": [
+      58.4,
+      94.0
+     ]
+    },
+    {
+     "front": true,
+     "head": [
+      43.2,
+      14.3
+     ],
+     "neck": [
+      44.6,
+      24.2
+     ],
+     "hip": [
+      48.5,
+      51.9
+     ],
+     "fsh": [
+      38.0,
+      27.1
+     ],
+     "nsh": [
+      51.8,
+      25.2
+     ],
+     "fhip": [
+      44.6,
+      52.5
+     ],
+     "nhip": [
+      52.5,
+      51.3
+     ],
+     "felb": [
+      36.7,
+      42.1
+     ],
+     "fhand": [
+      50.6,
+      43.3
+     ],
+     "nelb": [
+      63.3,
+      34.8
+     ],
+     "nhand": [
+      51.2,
+      27.8
+     ],
+     "fknee": [
+      40.2,
+      73.0
+     ],
+     "ffoot": [
+      40.2,
+      94.0
+     ],
+     "nknee": [
+      56.9,
+      71.9
+     ],
+     "nfoot": [
+      56.9,
+      92.9
+     ]
+    }
+   ],
+   "props": [],
+   "easier": null,
+   "harder": null,
+   "perSide": false,
+   "tags": [
+    "golf",
+    "softball"
+   ]
+  },
+  {
+   "id": "lateral_lunge",
+   "name": "Side lunge",
+   "kind": "reps",
+   "muscles": "Inner thighs, glutes, quads",
+   "cues": [
+    "Wide stance, toes forward",
+    "Sit back into one hip; other leg stays straight",
+    "Push back to the middle and switch"
+   ],
+   "frames": [
+    {
+     "front": true,
+     "head": [
+      50.0,
+      17.1
+     ],
+     "neck": [
+      50.0,
+      27.1
+     ],
+     "hip": [
+      50.0,
+      55.1
+     ],
+     "fsh": [
+      43.0,
+      29.1
+     ],
+     "nsh": [
+      57.0,
+      29.1
+     ],
+     "fhip": [
+      46.0,
+      55.1
+     ],
+     "nhip": [
+      54.0,
+      55.1
+     ],
+     "felb": [
+      40.4,
+      43.8
+     ],
+     "fhand": [
+      38.0,
+      57.6
+     ],
+     "nelb": [
+      59.6,
+      43.8
+     ],
+     "nhand": [
+      62.0,
+      57.6
+     ],
+     "fknee": [
+      38.1,
+      74.5
+     ],
+     "ffoot": [
+      30.3,
+      94.0
+     ],
+     "nknee": [
+      61.9,
+      74.5
+     ],
+     "nfoot": [
+      69.7,
+      94.0
+     ]
+    },
+    {
+     "front": true,
+     "head": [
+      42.1,
+      23.0
+     ],
+     "neck": [
+      42.1,
+      33.0
+     ],
+     "hip": [
+      42.1,
+      61.0
+     ],
+     "fsh": [
+      35.1,
+      35.0
+     ],
+     "nsh": [
+      49.1,
+      35.0
+     ],
+     "fhip": [
+      38.1,
+      61.0
+     ],
+     "nhip": [
+      46.1,
+      61.0
+     ],
+     "felb": [
+      29.9,
+      49.1
+     ],
+     "fhand": [
+      42.0,
+      56.1
+     ],
+     "nelb": [
+      62.0,
+      42.5
+     ],
+     "nhand": [
+      74.2,
+      49.5
+     ],
+     "fknee": [
+      20.9,
+      73.0
+     ],
+     "ffoot": [
+      20.9,
+      94.0
+     ],
+     "nknee": [
+      62.6,
+      73.9
+     ],
+     "nfoot": [
+      79.1,
+      86.8
+     ]
+    }
+   ],
+   "props": [],
+   "easier": null,
+   "harder": null,
+   "perSide": true,
+   "tags": [
+    "golf",
+    "bowling",
+    "softball"
+   ]
+  },
+  {
+   "id": "skater_hop",
+   "name": "Skater hops",
+   "kind": "time",
+   "muscles": "Glutes, legs, balance, power",
+   "cues": [
+    "Leap sideways onto one foot",
+    "Land softly and balance a moment",
+    "No-jump option: step side to side"
+   ],
+   "frames": [
+    {
+     "front": true,
+     "head": [
+      39.7,
+      14.1
+     ],
+     "neck": [
+      38.0,
+      23.9
+     ],
+     "hip": [
+      33.1,
+      51.5
+     ],
+     "fsh": [
+      30.8,
+      24.7
+     ],
+     "nsh": [
+      44.5,
+      27.1
+     ],
+     "fhip": [
+      29.2,
+      50.8
+     ],
+     "nhip": [
+      37.1,
+      52.2
+     ],
+     "felb": [
+      17.8,
+      32.2
+     ],
+     "fhand": [
+      5.6,
+      39.2
+     ],
+     "nelb": [
+      34.9,
+      38.6
+     ],
+     "nhand": [
+      25.9,
+      49.3
+     ],
+     "fknee": [
+      39.7,
+      69.0
+     ],
+     "ffoot": [
+      55.8,
+      82.5
+     ],
+     "nknee": [
+      40.0,
+      73.0
+     ],
+     "nfoot": [
+      40.0,
+      94.0
+     ]
+    },
+    {
+     "front": true,
+     "head": [
+      60.3,
+      14.1
+     ],
+     "neck": [
+      62.0,
+      23.9
+     ],
+     "hip": [
+      66.9,
+      51.5
+     ],
+     "fsh": [
+      55.5,
+      27.1
+     ],
+     "nsh": [
+      69.2,
+      24.7
+     ],
+     "fhip": [
+      62.9,
+      52.2
+     ],
+     "nhip": [
+      70.8,
+      50.8
+     ],
+     "felb": [
+      65.1,
+      38.6
+     ],
+     "fhand": [
+      74.1,
+      49.3
+     ],
+     "nelb": [
+      82.2,
+      32.2
+     ],
+     "nhand": [
+      94.4,
+      39.2
+     ],
+     "fknee": [
+      60.0,
+      73.0
+     ],
+     "ffoot": [
+      60.0,
+      94.0
+     ],
+     "nknee": [
+      60.3,
+      69.0
+     ],
+     "nfoot": [
+      44.2,
+      82.5
+     ]
+    }
+   ],
+   "props": [],
+   "easier": null,
+   "harder": null,
+   "perSide": false,
+   "tags": [
+    "softball"
+   ]
+  },
+  {
+   "id": "squat_jump",
+   "name": "Squat jump",
+   "kind": "reps",
+   "muscles": "Legs, glutes, power",
+   "cues": [
+    "Quarter squat, swing arms back",
+    "Jump straight up, arms up",
+    "Land softly and sink back into the squat"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      58.0,
+      30.9
+     ],
+     "neck": [
+      53.0,
+      39.5
+     ],
+     "hip": [
+      39.0,
+      63.8
+     ],
+     "fsh": [
+      52.0,
+      41.2
+     ],
+     "nsh": [
+      52.0,
+      41.2
+     ],
+     "fhip": [
+      39.0,
+      63.8
+     ],
+     "nhip": [
+      39.0,
+      63.8
+     ],
+     "felb": [
+      42.4,
+      52.7
+     ],
+     "fhand": [
+      33.4,
+      63.5
+     ],
+     "nelb": [
+      42.4,
+      52.7
+     ],
+     "nhand": [
+      33.4,
+      63.5
+     ],
+     "fknee": [
+      57.2,
+      74.3
+     ],
+     "ffoot": [
+      50.0,
+      94.0
+     ],
+     "nknee": [
+      57.2,
+      74.3
+     ],
+     "nfoot": [
+      50.0,
+      94.0
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      50.0,
+      6.0
+     ],
+     "neck": [
+      50.0,
+      16.0
+     ],
+     "hip": [
+      50.0,
+      44.0
+     ],
+     "fsh": [
+      50.0,
+      18.0
+     ],
+     "nsh": [
+      50.0,
+      18.0
+     ],
+     "fhip": [
+      50.0,
+      44.0
+     ],
+     "nhip": [
+      50.0,
+      44.0
+     ],
+     "felb": [
+      52.6,
+      3.2
+     ],
+     "fhand": [
+      55.0,
+      -10.6
+     ],
+     "nelb": [
+      52.6,
+      3.2
+     ],
+     "nhand": [
+      55.0,
+      -10.6
+     ],
+     "fknee": [
+      48.2,
+      64.9
+     ],
+     "ffoot": [
+      46.3,
+      85.8
+     ],
+     "nknee": [
+      50.0,
+      65.0
+     ],
+     "nfoot": [
+      50.0,
+      86.0
+     ]
+    }
+   ],
+   "props": [],
+   "easier": "Fast bodyweight squats (no jump)",
+   "harder": null,
+   "perSide": false,
+   "tags": [
+    "golf",
+    "softball"
+   ]
+  },
+  {
+   "id": "shoulder_taps",
+   "name": "Plank shoulder taps",
+   "kind": "reps",
+   "muscles": "Shoulders, core (anti-rotation)",
+   "cues": [
+    "High plank, feet wide",
+    "Tap the opposite shoulder",
+    "Keep hips still; no rocking"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      91.1,
+      61.5
+     ],
+     "neck": [
+      81.9,
+      65.5
+     ],
+     "hip": [
+      56.4,
+      76.9
+     ],
+     "fsh": [
+      80.1,
+      66.3
+     ],
+     "nsh": [
+      80.1,
+      66.3
+     ],
+     "fhip": [
+      56.4,
+      76.9
+     ],
+     "nhip": [
+      56.4,
+      76.9
+     ],
+     "felb": [
+      80.6,
+      81.3
+     ],
+     "fhand": [
+      81.1,
+      95.3
+     ],
+     "nelb": [
+      80.6,
+      81.3
+     ],
+     "nhand": [
+      81.1,
+      95.3
+     ],
+     "fknee": [
+      37.2,
+      85.5
+     ],
+     "ffoot": [
+      18.0,
+      94.0
+     ],
+     "nknee": [
+      37.2,
+      85.5
+     ],
+     "nfoot": [
+      18.0,
+      94.0
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      91.1,
+      61.5
+     ],
+     "neck": [
+      81.9,
+      65.5
+     ],
+     "hip": [
+      56.4,
+      76.9
+     ],
+     "fsh": [
+      80.1,
+      66.3
+     ],
+     "nsh": [
+      80.1,
+      66.3
+     ],
+     "fhip": [
+      56.4,
+      76.9
+     ],
+     "nhip": [
+      56.4,
+      76.9
+     ],
+     "felb": [
+      80.6,
+      81.3
+     ],
+     "fhand": [
+      81.1,
+      95.3
+     ],
+     "nelb": [
+      94.9,
+      68.9
+     ],
+     "nhand": [
+      82.8,
+      75.9
+     ],
+     "fknee": [
+      37.2,
+      85.5
+     ],
+     "ffoot": [
+      18.0,
+      94.0
+     ],
+     "nknee": [
+      37.2,
+      85.5
+     ],
+     "nfoot": [
+      18.0,
+      94.0
+     ]
+    }
+   ],
+   "props": [],
+   "easier": "From your knees",
+   "harder": null,
+   "perSide": false,
+   "tags": [
+    "softball"
+   ]
+  },
+  {
+   "id": "calf_raise",
+   "name": "Calf raise",
+   "kind": "reps",
+   "muscles": "Calves, ankles",
+   "cues": [
+    "Feet hip-width; fingertips on a wall for balance",
+    "Rise as high as you can on your toes",
+    "Lower slowly"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      50.0,
+      14.0
+     ],
+     "neck": [
+      50.0,
+      24.0
+     ],
+     "hip": [
+      50.0,
+      52.0
+     ],
+     "fsh": [
+      50.0,
+      26.0
+     ],
+     "nsh": [
+      50.0,
+      26.0
+     ],
+     "fhip": [
+      50.0,
+      52.0
+     ],
+     "nhip": [
+      50.0,
+      52.0
+     ],
+     "felb": [
+      51.3,
+      40.9
+     ],
+     "fhand": [
+      52.5,
+      54.9
+     ],
+     "nelb": [
+      51.3,
+      40.9
+     ],
+     "nhand": [
+      52.5,
+      54.9
+     ],
+     "fknee": [
+      50.0,
+      73.0
+     ],
+     "ffoot": [
+      50.0,
+      94.0
+     ],
+     "nknee": [
+      50.0,
+      73.0
+     ],
+     "nfoot": [
+      50.0,
+      94.0
+     ]
+    },
+    {
+     "front": false,
+     "head": [
+      50.0,
+      10.0
+     ],
+     "neck": [
+      50.0,
+      20.0
+     ],
+     "hip": [
+      50.0,
+      48.0
+     ],
+     "fsh": [
+      50.0,
+      22.0
+     ],
+     "nsh": [
+      50.0,
+      22.0
+     ],
+     "fhip": [
+      50.0,
+      48.0
+     ],
+     "nhip": [
+      50.0,
+      48.0
+     ],
+     "felb": [
+      51.3,
+      36.9
+     ],
+     "fhand": [
+      52.5,
+      50.9
+     ],
+     "nelb": [
+      51.3,
+      36.9
+     ],
+     "nhand": [
+      52.5,
+      50.9
+     ],
+     "fknee": [
+      50.0,
+      69.0
+     ],
+     "ffoot": [
+      50.0,
+      90.0
+     ],
+     "nknee": [
+      50.0,
+      69.0
+     ],
+     "nfoot": [
+      50.0,
+      90.0
+     ]
+    }
+   ],
+   "props": [],
+   "easier": "Both feet",
+   "harder": "One foot at a time",
+   "perSide": false,
+   "tags": [
+    "bowling"
+   ]
+  },
+  {
+   "id": "bridge_hold",
+   "name": "Glute bridge hold",
+   "kind": "hold",
+   "muscles": "Glutes, hamstrings",
+   "cues": [
+    "Lift hips to a straight line and hold",
+    "Squeeze glutes the whole time",
+    "Ribs down; don't arch your low back"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      14.9,
+      92.7
+     ],
+     "neck": [
+      23.9,
+      88.5
+     ],
+     "hip": [
+      49.3,
+      76.6
+     ],
+     "fsh": [
+      25.8,
+      87.6
+     ],
+     "nsh": [
+      25.8,
+      87.6
+     ],
+     "fhip": [
+      49.3,
+      76.6
+     ],
+     "nhip": [
+      49.3,
+      76.6
+     ],
+     "felb": [
+      10.8,
+      88.2
+     ],
+     "fhand": [
+      -3.2,
+      88.6
+     ],
+     "nelb": [
+      10.8,
+      88.2
+     ],
+     "nhand": [
+      -3.2,
+      88.6
+     ],
+     "fknee": [
+      70.0,
+      73.0
+     ],
+     "ffoot": [
+      70.0,
+      94.0
+     ],
+     "nknee": [
+      70.0,
+      73.0
+     ],
+     "nfoot": [
+      70.0,
+      94.0
+     ]
+    }
+   ],
+   "props": [],
+   "easier": null,
+   "harder": null,
+   "perSide": false,
+   "tags": [
+    "golf",
+    "bowling",
+    "softball"
+   ]
+  },
+  {
+   "id": "superman_hold",
+   "name": "Superman hold",
+   "kind": "hold",
+   "muscles": "Low back, glutes, upper back",
+   "cues": [
+    "Lift arms, chest and legs a few inches",
+    "Look down at the floor",
+    "Breathe; stop if your back complains"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      82.2,
+      87.4
+     ],
+     "neck": [
+      72.4,
+      89.1
+     ],
+     "hip": [
+      44.8,
+      94.0
+     ],
+     "fsh": [
+      70.4,
+      89.5
+     ],
+     "nsh": [
+      70.4,
+      89.5
+     ],
+     "fhip": [
+      44.8,
+      94.0
+     ],
+     "nhip": [
+      44.8,
+      94.0
+     ],
+     "felb": [
+      84.0,
+      83.1
+     ],
+     "fhand": [
+      96.7,
+      77.2
+     ],
+     "nelb": [
+      84.0,
+      83.1
+     ],
+     "nhand": [
+      96.7,
+      77.2
+     ],
+     "fknee": [
+      24.1,
+      90.7
+     ],
+     "ffoot": [
+      3.3,
+      87.4
+     ],
+     "nknee": [
+      24.1,
+      90.7
+     ],
+     "nfoot": [
+      3.3,
+      87.4
+     ]
+    }
+   ],
+   "props": [],
+   "easier": null,
+   "harder": null,
+   "perSide": false,
+   "tags": []
+  },
+  {
+   "id": "split_squat_hold",
+   "name": "Split squat hold",
+   "kind": "hold",
+   "muscles": "Quads, glutes",
+   "cues": [
+    "Lower into the bottom of a split squat",
+    "Back knee just above the floor",
+    "Hold, then switch legs"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      41.3,
+      31.4
+     ],
+     "neck": [
+      41.3,
+      41.4
+     ],
+     "hip": [
+      41.3,
+      69.4
+     ],
+     "fsh": [
+      41.3,
+      43.4
+     ],
+     "nsh": [
+      41.3,
+      43.4
+     ],
+     "fhip": [
+      41.3,
+      69.4
+     ],
+     "nhip": [
+      41.3,
+      69.4
+     ],
+     "felb": [
+      42.6,
+      58.3
+     ],
+     "fhand": [
+      43.8,
+      72.2
+     ],
+     "nelb": [
+      42.6,
+      58.3
+     ],
+     "nhand": [
+      43.8,
+      72.2
+     ],
+     "fknee": [
+      35.9,
+      89.6
+     ],
+     "ffoot": [
+      14.9,
+      89.6
+     ],
+     "nknee": [
+      62.0,
+      73.0
+     ],
+     "nfoot": [
+      62.0,
+      94.0
+     ]
+    }
+   ],
+   "props": [],
+   "easier": null,
+   "harder": null,
+   "perSide": true,
+   "tags": [
+    "bowling"
+   ]
+  },
+  {
+   "id": "squat_hold",
+   "name": "Squat hold",
+   "kind": "hold",
+   "muscles": "Quads, glutes",
+   "cues": [
+    "Sit into a squat, thighs as low as is comfortable",
+    "Chest up, weight in heels",
+    "Arms forward for balance"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      61.6,
+      41.4
+     ],
+     "neck": [
+      55.4,
+      49.3
+     ],
+     "hip": [
+      38.2,
+      71.3
+     ],
+     "fsh": [
+      54.2,
+      50.8
+     ],
+     "nsh": [
+      54.2,
+      50.8
+     ],
+     "fhip": [
+      38.2,
+      71.3
+     ],
+     "nhip": [
+      38.2,
+      71.3
+     ],
+     "felb": [
+      69.1,
+      52.1
+     ],
+     "fhand": [
+      83.1,
+      53.4
+     ],
+     "nelb": [
+      69.1,
+      52.1
+     ],
+     "nhand": [
+      83.1,
+      53.4
+     ],
+     "fknee": [
+      58.9,
+      75.0
+     ],
+     "ffoot": [
+      50.0,
+      94.0
+     ],
+     "nknee": [
+      58.9,
+      75.0
+     ],
+     "nfoot": [
+      50.0,
+      94.0
+     ]
+    }
+   ],
+   "props": [],
+   "easier": null,
+   "harder": null,
+   "perSide": false,
+   "tags": []
+  },
+  {
+   "id": "high_plank",
+   "name": "High plank hold",
+   "kind": "hold",
+   "muscles": "Core, chest, shoulders",
+   "cues": [
+    "Arms straight, hands under shoulders",
+    "Body in one straight line",
+    "Push the floor away"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      91.1,
+      61.5
+     ],
+     "neck": [
+      81.9,
+      65.5
+     ],
+     "hip": [
+      56.4,
+      76.9
+     ],
+     "fsh": [
+      80.1,
+      66.3
+     ],
+     "nsh": [
+      80.1,
+      66.3
+     ],
+     "fhip": [
+      56.4,
+      76.9
+     ],
+     "nhip": [
+      56.4,
+      76.9
+     ],
+     "felb": [
+      80.6,
+      81.3
+     ],
+     "fhand": [
+      81.1,
+      95.3
+     ],
+     "nelb": [
+      80.6,
+      81.3
+     ],
+     "nhand": [
+      81.1,
+      95.3
+     ],
+     "fknee": [
+      37.2,
+      85.5
+     ],
+     "ffoot": [
+      18.0,
+      94.0
+     ],
+     "nknee": [
+      37.2,
+      85.5
+     ],
+     "nfoot": [
+      18.0,
+      94.0
+     ]
+    }
+   ],
+   "props": [],
+   "easier": null,
+   "harder": null,
+   "perSide": false,
+   "tags": []
+  },
+  {
+   "id": "calf_raise_hold",
+   "name": "Calf raise hold",
+   "kind": "hold",
+   "muscles": "Calves, ankles",
+   "cues": [
+    "Rise high onto your toes and hold",
+    "Light fingertip touch on a wall is fine",
+    "Lower slowly at the end"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      50.0,
+      10.0
+     ],
+     "neck": [
+      50.0,
+      20.0
+     ],
+     "hip": [
+      50.0,
+      48.0
+     ],
+     "fsh": [
+      50.0,
+      22.0
+     ],
+     "nsh": [
+      50.0,
+      22.0
+     ],
+     "fhip": [
+      50.0,
+      48.0
+     ],
+     "nhip": [
+      50.0,
+      48.0
+     ],
+     "felb": [
+      51.3,
+      36.9
+     ],
+     "fhand": [
+      52.5,
+      50.9
+     ],
+     "nelb": [
+      51.3,
+      36.9
+     ],
+     "nhand": [
+      52.5,
+      50.9
+     ],
+     "fknee": [
+      50.0,
+      69.0
+     ],
+     "ffoot": [
+      50.0,
+      90.0
+     ],
+     "nknee": [
+      50.0,
+      69.0
+     ],
+     "nfoot": [
+      50.0,
+      90.0
+     ]
+    }
+   ],
+   "props": [],
+   "easier": null,
+   "harder": null,
+   "perSide": false,
+   "tags": [
+    "bowling"
+   ]
+  },
+  {
+   "id": "bird_dog_hold",
+   "name": "Bird dog hold",
+   "kind": "hold",
+   "muscles": "Back extensors, glutes, core",
+   "cues": [
+    "Arm forward, opposite leg back",
+    "Hips level, back flat",
+    "Switch sides halfway"
+   ],
+   "frames": [
+    {
+     "front": false,
+     "head": [
+      74.0,
+      72.0
+     ],
+     "neck": [
+      64.0,
+      72.0
+     ],
+     "hip": [
+      36.0,
+      72.0
+     ],
+     "fsh": [
+      62.0,
+      72.0
+     ],
+     "nsh": [
+      62.0,
+      72.0
+     ],
+     "fhip": [
+      36.0,
+      72.0
+     ],
+     "nhip": [
+      36.0,
+      72.0
+     ],
+     "felb": [
+      62.0,
+      87.0
+     ],
+     "fhand": [
+      62.0,
+      101.0
+     ],
+     "nelb": [
+      76.9,
+      70.7
+     ],
+     "nhand": [
+      90.9,
+      69.5
+     ],
+     "fknee": [
+      15.0,
+      72.0
+     ],
+     "ffoot": [
+      -6.0,
+      72.0
+     ],
+     "nknee": [
+      36.0,
+      93.0
+     ],
+     "nfoot": [
+      15.0,
+      93.0
+     ]
+    }
+   ],
+   "props": [],
+   "easier": null,
+   "harder": null,
+   "perSide": true,
+   "tags": [
+    "golf",
+    "bowling",
+    "softball"
+   ]
+  }
+ ],
+ "programs": [
+  {
+   "id": "seven",
+   "title": "7-Minute Workout",
+   "emoji": "⏱️",
+   "type": "circuit",
+   "subtitle": "12 moves · 30 s each, 10 s rest · 1 to 3 rounds",
+   "why": "The classic high-intensity circuit training routine from the American College of Sports Medicine's Health & Fitness Journal. Body weight only, plus a chair and a wall. The authors suggest 2 or 3 rounds when you can; one round still counts.",
+   "schedule": "Any day. Good on days you don't do Strength.",
+   "work": 30,
+   "rest": 10,
+   "rounds": 1,
+   "roundRest": 60,
+   "items": [
+    "jumping_jacks",
+    "wall_sit",
+    "push_up",
+    "crunch",
+    "step_up",
+    "squat",
+    "tricep_dip",
+    "plank",
+    "high_knees",
+    "lunge",
+    "pushup_rotation",
+    "side_plank"
+   ],
+   "sources": [
+    "klika2013",
+    "who2020"
+   ]
+  },
+  {
+   "id": "strength",
+   "title": "Strength Builder",
+   "emoji": "💪",
+   "type": "strength",
+   "subtitle": "Progressive calisthenics · 5 moves × 3 sets · about 25 min",
+   "why": "Push-ups and squats get as hard as you need by changing the variation. Trained close to failure, body weight builds strength and muscle like weights do (push-ups matched bench press in a 4-week trial). Do 3 sets of 6 to 12. When all 3 sets reach 12 with good form, tap + to move that move one step harder.",
+   "schedule": "2 or 3 days a week, with a day off in between.",
+   "sets": 3,
+   "reps": "6–12",
+   "rest": 75,
+   "ladders": [
+    {
+     "id": "push",
+     "name": "Push",
+     "steps": [
+      "wall_pushup",
+      "incline_pushup",
+      "knee_pushup",
+      "push_up",
+      "decline_pushup",
+      "pike_pushup"
+     ],
+     "start": 2
+    },
+    {
+     "id": "legs",
+     "name": "Legs",
+     "steps": [
+      "sit_to_stand",
+      "squat",
+      "split_squat",
+      "bulgarian_split_squat",
+      "single_leg_sit_to_stand"
+     ],
+     "start": 1
+    },
+    {
+     "id": "hinge",
+     "name": "Hips",
+     "steps": [
+      "glute_bridge",
+      "single_leg_bridge",
+      "single_leg_rdl"
+     ],
+     "start": 0
+    },
+    {
+     "id": "back",
+     "name": "Upper back",
+     "steps": [
+      "superman",
+      "reverse_snow_angel",
+      "prone_ytw"
+     ],
+     "start": 0
+    },
+    {
+     "id": "core",
+     "name": "Core",
+     "steps": [
+      "dead_bug",
+      "plank",
+      "hollow_hold"
+     ],
+     "start": 0
+    }
+   ],
+   "warmup": [
+    "jumping_jacks",
+    "squat",
+    "trunk_rotation"
+   ],
+   "warmupSeconds": 40,
+   "sources": [
+    "kotarsky2018",
+    "schoenfeld2017",
+    "acsm2009",
+    "who2020"
+   ]
+  },
+  {
+   "id": "wallsit",
+   "title": "Wall Sit for Blood Pressure",
+   "emoji": "🧱",
+   "type": "holds",
+   "subtitle": "4 × 2 min wall sit · 2 min rest · about 14 min",
+   "why": "A 2023 analysis of 270 trials in the British Journal of Sports Medicine found isometric training lowered resting blood pressure the most of any exercise type, and the wall squat the most of all. This is the standard study protocol. Pick a height that feels hard but doable by the end of each 2 minutes. Breathe the whole time.",
+   "schedule": "3 days a week.",
+   "work": 120,
+   "rest": 120,
+   "rounds": 4,
+   "items": [
+    "wall_sit"
+   ],
+   "sources": [
+    "edwards2023",
+    "wiles2017"
+   ],
+   "caution": "If you have high blood pressure or heart trouble, check with your doctor first. Never hold your breath during holds."
+  },
+  {
+   "id": "holds",
+   "title": "Isometric Holds",
+   "emoji": "🧘",
+   "type": "circuit",
+   "subtitle": "10 holds · 30 s each, 15 s rest · 2 rounds",
+   "why": "Holding a position under tension builds strength at that joint angle, and with long-muscle positions it carries over to the whole movement. Joint-friendly and quiet. Includes the core holds physical therapists use most.",
+   "schedule": "2 or 3 days a week, or as a finisher.",
+   "work": 30,
+   "rest": 15,
+   "rounds": 2,
+   "roundRest": 60,
+   "items": [
+    "high_plank",
+    "side_plank",
+    "bridge_hold",
+    "hollow_hold",
+    "superman_hold",
+    "split_squat_hold",
+    "wall_sit",
+    "bird_dog_hold",
+    "squat_hold",
+    "calf_raise_hold"
+   ],
+   "sources": [
+    "lum2019",
+    "mcgill2016",
+    "edwards2023"
+   ]
+  }
+ ],
+ "sports": [
+  {
+   "id": "all",
+   "name": "All",
+   "emoji": "✨"
+  },
+  {
+   "id": "golf",
+   "name": "Golf",
+   "emoji": "⛳",
+   "muscles": "Glutes and hips (the power source), legs, obliques and deep core (turning and resisting turning), upper back and shoulder blades (posture through the swing).",
+   "why": "Reviews of golf training studies find strength and power work raises clubhead speed and driving distance, with hip, leg and trunk strength the key links. Single-leg and rotation work also helps balance through the swing.",
+   "program": {
+    "id": "golf",
+    "title": "Golf Strength",
+    "emoji": "⛳",
+    "type": "circuit",
+    "subtitle": "10 moves · 40 s each, 20 s rest · 2 rounds",
+    "why": "Hips, glutes, core rotation and anti-rotation, and upper-back posture: the links golf training studies tie to clubhead speed.",
+    "schedule": "2 days a week, plus Strength Builder if you like.",
+    "work": 40,
+    "rest": 20,
+    "rounds": 2,
+    "roundRest": 60,
+    "items": [
+     "squat_jump",
+     "split_squat",
+     "single_leg_rdl",
+     "lateral_lunge",
+     "glute_bridge",
+     "side_plank",
+     "dead_bug",
+     "bird_dog",
+     "trunk_rotation",
+     "prone_ytw"
+    ],
+    "sources": [
+     "ehlert2020",
+     "golfrt2021"
+    ]
+   },
+   "finisher": [
+    "single_leg_rdl",
+    "trunk_rotation",
+    "side_plank"
+   ]
+  },
+  {
+   "id": "bowling",
+   "name": "Bowling",
+   "emoji": "🎳",
+   "muscles": "Front-leg quads and glutes (the slide and the deep finish), single-leg balance, core (holding posture as you release), shoulder blades and rotator cuff, calves and ankles.",
+   "why": "Motion studies of elite bowlers show a deep, single-leg slide with a big forward trunk lean and high load on the sliding leg, and bowlers' common injuries are in the wrist, shoulder, back and knee. Leg strength, balance and shoulder-blade control address those.",
+   "program": {
+    "id": "bowling",
+    "title": "Bowling Strength",
+    "emoji": "🎳",
+    "type": "circuit",
+    "subtitle": "10 moves · 40 s each, 20 s rest · 2 rounds",
+    "why": "Strong, stable slide leg, balance on one foot, a steady trunk at release, and healthy shoulders.",
+    "schedule": "2 days a week.",
+    "work": 40,
+    "rest": 20,
+    "rounds": 2,
+    "roundRest": 60,
+    "items": [
+     "split_squat",
+     "single_leg_rdl",
+     "lateral_lunge",
+     "step_up",
+     "wall_sit",
+     "plank",
+     "side_plank",
+     "bird_dog",
+     "prone_ytw",
+     "calf_raise"
+    ],
+    "sources": [
+     "razman2023",
+     "bowlwrist2021"
+    ]
+   },
+   "finisher": [
+    "split_squat_hold",
+    "single_leg_rdl",
+    "prone_ytw"
+   ]
+  },
+  {
+   "id": "softball",
+   "name": "Softball",
+   "emoji": "🥎",
+   "muscles": "Legs and glutes (power from the ground), hips and obliques (hip-to-shoulder turn in hitting and throwing), shoulder blades and rotator cuff (throwing health), plus quick feet.",
+   "why": "Hitting and throwing are a chain from the legs through the hips and trunk to the arm. Sports-medicine guidance for softball stresses lower-body and core strength plus shoulder-blade control to make throwing faster and reduce shoulder and elbow strain.",
+   "program": {
+    "id": "softball",
+    "title": "Softball Strength",
+    "emoji": "🥎",
+    "type": "circuit",
+    "subtitle": "10 moves · 40 s each, 20 s rest · 2 rounds",
+    "why": "Ground-up power, hip and trunk rotation, shoulder-blade control and quick feet.",
+    "schedule": "2 days a week, not the day before a game.",
+    "work": 40,
+    "rest": 20,
+    "rounds": 2,
+    "roundRest": 60,
+    "items": [
+     "squat_jump",
+     "skater_hop",
+     "split_squat",
+     "single_leg_bridge",
+     "side_plank",
+     "dead_bug",
+     "shoulder_taps",
+     "trunk_rotation",
+     "reverse_snow_angel",
+     "high_knees"
+    ],
+    "sources": [
+     "softball2025",
+     "ehlert2020"
+    ]
+   },
+   "finisher": [
+    "skater_hop",
+    "shoulder_taps",
+    "reverse_snow_angel"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "klika2013",
+   "cite": "Klika B, Jordan C. High-intensity circuit training using body weight: maximum results with minimal investment. ACSM's Health & Fitness Journal 2013;17(3):8–13.",
+   "url": "https://journals.lww.com/acsm-healthfitness/fulltext/2013/05000/high_intensity_circuit_training_using_body_weight_.5.aspx",
+   "finding": "Source of the 12-move, 30-second 7-Minute Workout."
+  },
+  {
+   "id": "who2020",
+   "cite": "Bull FC et al. World Health Organization 2020 guidelines on physical activity and sedentary behaviour. British Journal of Sports Medicine 2020;54:1451–1462.",
+   "url": "https://bjsm.bmj.com/content/54/24/1451",
+   "finding": "Adults: 150–300 min of moderate activity a week, plus muscle-strengthening for all major muscle groups on 2 or more days."
+  },
+  {
+   "id": "kotarsky2018",
+   "cite": "Kotarsky CJ et al. Effect of progressive calisthenic push-up training on muscle strength and thickness. J Strength Cond Res 2018;32(3):651–659.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29466268/",
+   "finding": "Progressing push-up variations gave similar strength and muscle gains to bench press over 4 weeks."
+  },
+  {
+   "id": "schoenfeld2017",
+   "cite": "Schoenfeld BJ et al. Strength and hypertrophy adaptations between low- vs. high-load resistance training: a systematic review and meta-analysis. J Strength Cond Res 2017;31(12):3508–3523.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28834797/",
+   "finding": "Lighter loads taken close to failure build muscle about as well as heavy loads."
+  },
+  {
+   "id": "acsm2009",
+   "cite": "American College of Sports Medicine. Progression models in resistance training for healthy adults. Med Sci Sports Exerc 2009;41(3):687–708.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19204579/",
+   "finding": "Basis for sets, reps, rest and progressing difficulty over time."
+  },
+  {
+   "id": "edwards2023",
+   "cite": "Edwards JJ et al. Exercise training and resting blood pressure: a large-scale pairwise and network meta-analysis of randomised controlled trials. Br J Sports Med 2023;57:1317–1326.",
+   "url": "https://bjsm.bmj.com/content/57/20/1317",
+   "finding": "Isometric exercise lowered resting blood pressure most; the wall squat was the single most effective."
+  },
+  {
+   "id": "wiles2017",
+   "cite": "Wiles JD et al. The effects of performing isometric training at two exercise intensities in healthy young males. Eur J Appl Physiol 2017;117:1033–1045.",
+   "url": "https://link.springer.com/article/10.1007/s00421-016-3501-0",
+   "finding": "Home wall squat protocol: 4 × 2 min with 2 min rest, 3 days a week."
+  },
+  {
+   "id": "lum2019",
+   "cite": "Lum D, Barbosa TM. Brief review: effects of isometric strength training on strength and dynamic performance. Int J Sports Med 2019;40(6):363–375.",
+   "url": "https://www.thieme-connect.de/products/ejournals/abstract/10.1055/a-0863-4539",
+   "finding": "Isometric training increases strength; holds at longer muscle lengths carry over more widely."
+  },
+  {
+   "id": "mcgill2016",
+   "cite": "McGill SM. Low Back Disorders: Evidence-Based Prevention and Rehabilitation, 3rd ed. Human Kinetics, 2016.",
+   "url": "https://us.humankinetics.com/products/low-back-disorders-3rd-edition",
+   "finding": "Side plank, bird dog and curl-up holds for spine-friendly core endurance."
+  },
+  {
+   "id": "ehlert2020",
+   "cite": "Ehlert A. The effects of strength and conditioning interventions on golf performance: a systematic review. J Sports Sci 2020;38(23):2720–2731.",
+   "url": "https://www.tandfonline.com/doi/abs/10.1080/02640414.2020.1796470",
+   "finding": "Strength and conditioning programs improved clubhead speed and driving distance."
+  },
+  {
+   "id": "golfrt2021",
+   "cite": "Effects of resistance training methods on golf clubhead speed and hitting distance: a systematic review. 2021.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34224506/",
+   "finding": "Resistance training, especially lower-body and power work, increased clubhead speed and distance."
+  },
+  {
+   "id": "razman2023",
+   "cite": "Full-body kinematics and vertical ground reaction forces in elite ten-pin bowling: a field study. Sensors 2023;23(19):8284.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10575452/",
+   "finding": "Elite bowlers slide on one leg with a deep knee bend and forward trunk lean, loading the slide leg heavily."
+  },
+  {
+   "id": "bowlwrist2021",
+   "cite": "Bowling: occupational hazards of the wrist and hand in elite tenpin bowlers. 2021.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8043644/",
+   "finding": "Wrist, hand and upper-limb overuse problems are common in competitive bowlers."
+  },
+  {
+   "id": "softball2025",
+   "cite": "Biomechanics of fastpitch softball pitching: a practitioner's guide. 2025.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11969493/",
+   "finding": "Throwing power comes up the chain from legs and hips through the trunk; strength and shoulder-blade control protect the arm."
+  }
+ ]
+}
