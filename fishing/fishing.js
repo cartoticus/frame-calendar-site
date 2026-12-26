@@ -101,7 +101,7 @@ const Fishing = {
     if (zone === "High") return ["Poor", "High pressure, clear skies: fish slow and deep"];
     if (trend === "falling fast") return ["Best", "Falling fast ahead of a front: often a feeding burst"];
     if (trend === "falling" && zone !== "Low") return ["Best", "Slowly falling: fish usually feed actively"];
-    if (zone === "Normal" && trend === "steady") return ["Ideal", "Normal and steady: good, normal fishing"];
+    if (zone === "Normal" && trend === "steady") return ["Good", "Normal and steady: good, normal fishing"];
     if (zone === "Low") return ["Fair", "Low pressure (stormy): fish can be sluggish"];
     if (trend === "rising") return ["Fair", "Rising slowly: fishing slows down"];
     return ["Fair", "Fair pressure for fishing"];
@@ -132,6 +132,40 @@ const Fishing = {
       return { pressureHpa: p[i][1], trend: this.pressureChange(w, now) ?? 0, windMph: Math.round(at("wind_speed_10m")),
         airF: Math.round(at("temperature_2m")), cloud: Math.round(at("cloud_cover")) };
     } catch (e) { return null; }
+  },
+  /** What the last 6 hours of pressure change does to fishing: [word, effect], effect "good", "neutral", "slow" or "poor". */
+  trendEffect(change) {
+    const w = this.trendWord(change);
+    return [w, { "falling fast": "good", "falling": "good", "steady": "neutral", "rising": "slow", "rising fast": "poor" }[w]];
+  },
+  /**
+   * Is now a good time to fish? Starts from the day's rating (1 to 4 fish) and adjusts for this moment:
+   * +1 inside a major period, +0.5 inside a minor one, +0.5 within an hour of sunrise or sunset,
+   * -1 when it's dark (more than an hour after sunset or before sunrise), +1 when the pressure verdict is Best,
+   * -1 when it's Poor, -1 for wind of 20 mph or more, -1 when the river is much above normal (high, muddy water),
+   * -0.5 when it is much below normal (low, clear water). 4 or more = Good, 2.5 or more = Fair, below = Poor.
+   * c = conditionsNow (or null), river = River.classify text for the picked gauge (or null).
+   */
+  nowVerdict(day, c, river, now = new Date()) {
+    let score = day.rating;
+    const plus = [], minus = [];
+    const p = day.periods.find(x => now >= x.start && now < x.end);
+    if (p && p.major) { score += 1; plus.push("Inside a major feeding period"); }
+    else if (p) { score += 0.5; plus.push("Inside a minor feeding period"); }
+    const near = [day.sunrise, day.sunset].filter(Boolean).some(t => Math.abs(now - t) <= HOUR);
+    const dark = day.sunrise && day.sunset && (now < +day.sunrise - HOUR || now > +day.sunset + HOUR);
+    if (near) { score += 0.5; plus.push("Close to sunrise or sunset"); }
+    if (dark) { score -= 1; minus.push("It's dark"); }
+    if (c) {
+      const inHg = c.pressureHpa * 0.02953, [verdict, why] = this.pressureVerdict(inHg, c.trend);
+      if (verdict === "Best") { score += 1; plus.push(why); }
+      if (verdict === "Poor") { score -= 1; minus.push(why); }
+      if (c.windMph >= 20) { score -= 1; minus.push(`Windy (${c.windMph} mph)`); }
+    }
+    if (river === "Much above normal") { score -= 1; minus.push("River much above normal: high, muddy water (try lakes or slack water)"); }
+    if (river === "Much below normal") { score -= 0.5; minus.push("River much below normal: low, clear water makes fish spooky"); }
+    const word = score >= 4 ? "Good" : score >= 2.5 ? "Fair" : "Poor";
+    return { word, score, plus, minus, dark };
   },
   /** Rating 1..4 with reasons, moon, sun and solunar periods for a local date. */
   day(date, place, weather) {
