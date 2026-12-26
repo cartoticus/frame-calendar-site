@@ -386,7 +386,7 @@ function render() {
     const label = rv ? shortName(rv) : (KNOWN[g] || g);
     return `<button class="${g === currentRiver() ? "on" : ""}" data-river="${g}">${esc(label.replace(/ River$/, ""))}</button>`;
   }).join("");
-  let html = `<header><nav class="nav"><a class="on" href="./">🎣 Fishing</a><a href="notes.html">📝 Notes</a><a href="ask.html">🎤 Ask</a></nav><h1>Fishing · ${esc(state.place.name)}</h1>
+  let html = `<header>${navHtml("FISHING")}<h1>Fishing · ${esc(state.place.name)}</h1>
     ${state.gauges.length > 1 ? `<div class="picker">${picks}</div>` : ""}
     <button class="big" data-speak="summary">🔊 Tell me today's conditions</button>
     <a class="btn learn" href="learn.html">📚 Learn: fish, rivers, knots, rules</a>
@@ -512,6 +512,5 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
 if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
 setInterval(render, 60000);
 setInterval(refresh, 30 * 60000);
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 render();
 refresh();

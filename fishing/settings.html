@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Settings</title>
+<meta name="theme-color" content="#0f1720">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <div id="nav"></div>
+  <h1>Settings</h1>
+  <p class="status" id="status"></p>
+  <section class="card">
+    <div class="head"><h2>Google account</h2></div>
+    <p class="dim small" id="account">Not signed in.</p>
+    <p><button class="mini" id="signin">Sign in with Google</button> <button id="signout">Sign out</button></p>
+    <p class="dim small">Used for notes and questions to the frame, and for the event and task counts on Home. Use the same Google account as the frame.</p>
+  </section>
+  <section class="card">
+    <div class="head"><h2>Copy from the frame</h2></div>
+    <p class="dim small">Copies the frame's weather places, your teams, which calendars and task lists it shows, and its menu order, from the
+      settings backup the frame saves in your Google Tasks ("Frame backup"). You can change them here afterwards; the frame isn't changed.</p>
+    <p><button class="mini" id="copy">⇩ Copy settings from the frame</button></p>
+    <p class="dim small" id="copied"></p>
+  </section>
+  <section class="card">
+    <div class="head"><h2>Weather places</h2></div>
+    <ul class="plist" id="plist"></ul>
+    <p><input id="zip" inputmode="numeric" maxlength="5" placeholder="Zip code"> <button class="mini" id="addzip">Add</button></p>
+  </section>
+  <section class="card">
+    <div class="head"><h2>My teams</h2></div>
+    <p class="dim small">Shown first on Sports and Home.</p>
+    <div id="teams"></div>
+  </section>
+  <section class="card">
+    <div class="head"><h2>What Home counts</h2></div>
+    <p class="dim small">Calendars and task lists included in the counts on Home.</p>
+    <div id="cals"><p class="dim small">Sign in to choose.</p></div>
+  </section>
+  <section class="card">
+    <div class="head"><h2>Fishing</h2></div>
+    <p class="dim small">The fishing location and river gauges are set on the Fishing page (⚙︎ at the bottom).</p>
+    <p><a class="btn" href="fishing.html">Open Fishing →</a></p>
+  </section>
+  <p class="dim small foot">Everything here is saved on this phone only. <a href="../privacy.html">Privacy</a></p>
+</main>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="gtasks.js"></script>
+<script src="common.js"></script>
+<script src="sports-data.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>

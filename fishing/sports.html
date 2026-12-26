@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sports</title>
+<meta name="theme-color" content="#0f1720">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <div id="nav"></div>
+  <div class="picker" id="tabs"><button data-tab="scores" class="on">Scores</button><button data-tab="nfl">NFL standings</button><button data-tab="mlb">MLB standings</button></div>
+  <p class="status" id="status"></p>
+  <div id="body"><p class="dim">Loading…</p></div>
+  <p class="dim small foot">Scores and standings: ESPN's public feed (unofficial). Pick your teams in <a href="settings.html">Settings</a>.
+    <button data-refresh>↻ Refresh</button></p>
+</main>
+<dialog id="game" class="wide"><div class="ohead"><span></span><button data-close>✕ Close</button></div><div class="body"></div></dialog>
+<script src="common.js"></script>
+<script src="sports-data.js"></script>
+<script src="sports.js"></script>
+</body>
+</html>
