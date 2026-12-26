@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ice reports</title>
+<meta name="theme-color" content="#0f1720">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <div class="lhead"><a class="back" href="fishing.html">← Fishing</a><h1>🧊 Ice reports</h1></div>
+  <div class="icewarn">⚠️ <b>No ice is ever guaranteed safe.</b> These are reports and estimates, not safety checks.
+    Check the ice yourself with a spud bar or auger as you go, and check local rules.</div>
+  <p class="dim small">Lakes within about a 2-hour drive of Great Barrington.</p>
+  <section class="card" id="reports"><div class="head"><h2>Reports</h2></div><p class="dim">Loading…</p></section>
+  <section class="card" id="estimate"><div class="head"><h2>Estimate by lake</h2></div><p class="dim">Loading…</p></section>
+  <section class="card" id="links"></section>
+</main>
+<script src="common.js"></script>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="gtasks.js"></script>
+<script src="ice.js"></script>
+</body>
+</html>
