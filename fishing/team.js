@@ -56,7 +56,7 @@ async function load() {
     <div class="big2">${escH(t.record)}</div><div class="dim">${escH(t.standing)}</div></div></div>
     <p><button data-follow="${escH(key)}" class="${mine ? "on" : ""}">${mine ? "⭐ My team" : "☆ Add to my teams"}</button></p></section>`;
   if (next) html += card("Next game", `<p class="big2">${next.home ? "vs" : "@"} ${escH(next.oppName)}</p><p class="dim">${next.state === "in" ? "Live now · " + escH(next.detail) : (next.detail === "TBD" ? escH(new Date(next.date).toLocaleDateString("en-US", { weekday: "short", month: "numeric", day: "numeric" })) + " · time TBD" : escH(when(next.date)))}${next.tv ? " · " + escH(next.tv) : ""}${next.week ? " · " + escH(next.week) : ""}</p>`);
-  if (league === "NFL") html += `<div id="playoff"></div>`;
+  if (league === "NFL") html += `<div id="playoff"></div><div id="draft"></div>`;
   html += card(league === "NFL" ? "Who's playing" : "Pitching and lineup", whoPlays(t, next));
   html += card("Injuries", t.injuries.length ? `<table class="stand small"><tbody>${t.injuries.map(i => `<tr><td>${escH(i.name)}</td><td class="dim">${escH(i.pos)}</td><td class="note">${escH(i.status)}</td></tr>`).join("")}</tbody></table>`
     : '<p class="dim">No injuries listed.</p>');
@@ -70,7 +70,7 @@ async function load() {
     `<p><a class="btn" href="https://x.com/search?q=${encodeURIComponent('"' + t.name + '"')}&f=live" target="_blank" rel="noopener">See posts on X →</a>${t.web ? ` &nbsp; <a class="btn" href="${escH(t.web)}" target="_blank" rel="noopener">ESPN team page →</a>` : ""}</p>
      <p class="dim small">X doesn't let free apps show posts, so this opens X instead.</p>`);
   $("#body").innerHTML = html;
-  if (league === "NFL") showPlayoff();
+  if (league === "NFL") { showPlayoff(); showDraft(); }
   try {
     const divs = await Sports.standings(path), d = divs.find(x => x.teams.some(y => y.id == id));
     if (d) $("#stand").innerHTML = card(escH(d.name), `<table class="stand"><tbody>${d.teams.map(x => `<tr class="${x.id == id ? "mine" : ""}"><td>${x.clinch ? `<span class="dim small">${escH(x.clinch)}-</span>` : ""}<a class="tlink" href="team.html?league=${league}&id=${x.id}">${escH(x.name)}</a></td><td>${escH(x.record)}</td><td class="dim">${escH(x.gb)}</td><td class="dim">${escH(x.streak)}</td></tr>`).join("")}</tbody></table>${keyLine(d.teams.map(x => [x.clinch, divs.key[x.clinch]]))}`);
@@ -152,4 +152,29 @@ function keyLine(pairs) {
   const m = {}; for (const [k, v] of pairs) if (k && v) m[k] = v;
   const ks = Object.keys(m).sort();
   return ks.length ? `<p class="dim small">Key: ${ks.map(k => `<b>${escH(k)}</b> = ${escH(m[k].toLowerCase())}`).join(" · ")}</p>` : "";
+}
+
+// ---------- NFL draft picture ----------
+async function showDraft() {
+  const el = document.getElementById("draft"); if (!el) return;
+  let d, news = [];
+  try { d = Playoff.draft(await Playoff.load(), id); } catch (e) { return; }
+  if (!d) return;
+  try { news = await Playoff.draftNews(id); } catch (e) { /* no news */ }
+  const me = d.me;
+  let h = `<p class="dim small">2027 NFL Draft: April 29 – May 1, on the National Mall in Washington, D.C.</p>`;
+  if (d.kind === "set") {
+    h += `<p class="big2">${d.seasonOver ? "First pick" : "If the season ended today"}: #${d.pick} overall</p>`;
+    h += `<p class="dim">${d.seasonOver ? "The regular season is over, so this is set, apart from ties decided by strength of schedule." : "<b>Projected</b>: it moves every week as records change. The worst record picks first."}</p>`;
+    if (d.ties.length) h += `<p class="note small">Same record as the ${d.ties.map(escH).join(", ")}; the NFL breaks that tie by strength of schedule (weaker schedule picks first).</p>`;
+    h += `<table class="stand small"><tbody>${d.near.map((t, i) => { const n = d.pick - d.near.indexOf(me) + i;
+      return `<tr class="${t.id == id ? "mine" : ""}"><td class="dim">#${n}</td><td>${tl(t)}</td><td>${t.w}-${t.l}${t.t ? "-" + t.t : ""}</td></tr>`; }).join("")}</tbody></table>`;
+  } else {
+    h += `<p class="big2">Playoff team: picks #19–#32</p><p class="dim">The further they go in the playoffs, the later they pick.${d.pick ? ` Losing in the wild-card round would put them around <b>#${d.pick}</b>.` : " As a #1 seed with a bye, they pick no earlier than #25."}</p>`;
+  }
+  if (d.rounds.length) h += `<p class="small"><b>${d.kind === "set" ? "Their picks" : "If out in the wild-card round"}:</b> ${d.rounds.map(([r, n]) => `R${r} #${n}`).join(" · ")}</p>
+    <p class="dim small">Before traded picks and compensatory picks (rounds 3–7), which free feeds don't list.</p>`;
+  if (news.length) h += `<h3>Draft talk</h3><ul class="plain">${news.map(n => `<li><a href="${escH(n.url)}" target="_blank" rel="noopener">${escH(n.title)}</a>${n.at ? ` <span class="dim small">${n.at.toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>` : ""}${n.mine ? "" : ' <span class="dim small">(all teams)</span>'}</li>`).join("")}</ul>`;
+  h += `<p class="small"><a href="https://www.tankathon.com/nfl" target="_blank" rel="noopener">Full order with traded picks (Tankathon) ↗</a> · <a href="https://www.nfl.com/draft/" target="_blank" rel="noopener">NFL.com draft ↗</a></p>`;
+  el.innerHTML = card("Draft picture", h);
 }
