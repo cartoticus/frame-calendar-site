@@ -9,7 +9,9 @@ const Playoff = (() => {
   const SEASON = 17;
   const get = async url => { const r = await fetch(url); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); };
 
+  let cached = null;
   async function load() {
+    if (cached && Date.now() - cached.at < 60000) return cached.data;
     const [st, sb] = await Promise.all([get("https://site.api.espn.com/apis/v2/sports/football/nfl/standings?level=3"),
       get("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard")]);
     const teams = {};
@@ -26,7 +28,8 @@ const Playoff = (() => {
       const away = side(cs.find(x => x.homeAway === "away") || cs[0] || {}), home = side(cs.find(x => x.homeAway === "home") || cs[1] || {});
       return { id: ev.id, state: st2.state || "pre", detail: st2.shortDetail || "", startMs: Date.parse(ev.date), away, home };
     });
-    return { teams, games, week: (sb.week || {}).number || "" };
+    const data = { teams, games, week: (sb.week || {}).number || "" };
+    cached = { at: Date.now(), data }; return data;
   }
 
   const pct = t => { const g = t.w + t.l + t.t; return g ? (t.w + t.t / 2) / g : 0; };
@@ -104,5 +107,35 @@ const Playoff = (() => {
     return out;
   }
 
-  return { load, picture, gamesBack };
+  /** Draft position "if the season ended today" (2027 draft: rounds of 32, before trades and compensatory picks). */
+  function draft(data, id) {
+    const all = Object.values(data.teams), me = data.teams[id]; if (!me) return null;
+    const left = t => Math.max(0, SEASON - t.w - t.l - t.t), seasonOver = all.every(t => left(t) === 0);
+    const worstFirst = (a, b) => pct(a) - pct(b) || b.seed - a.seed;
+    const out = { me, seasonOver };
+    if (me.seed > 7) {
+      const order = all.filter(t => t.seed > 7).sort(worstFirst), i = order.findIndex(t => t.id == id);
+      out.pick = i + 1; out.kind = "set";
+      out.ties = order.filter(t => t.id != id && pct(t) === pct(me)).map(t => t.name);
+      out.near = order.slice(Math.max(0, i - 2), i + 3);
+    } else {
+      // Playoff teams pick 19-32 by how far they go; losing in the wild-card round (the #1 seeds have a bye) means 19-24.
+      const wc = all.filter(t => t.seed <= 7 && t.seed > 1).sort(worstFirst), i = wc.findIndex(t => t.id == id);
+      out.kind = "playoff"; out.pick = i >= 0 ? 19 + i : null; out.range = [19, 32];
+    }
+    out.rounds = out.pick ? [1, 2, 3, 4, 5, 6, 7].map(r => [r, (r - 1) * 32 + out.pick]) : [];
+    return out;
+  }
+  async function draftNews(id) {
+    const [team, league] = await Promise.all([get(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/news?team=${id}&limit=50`).catch(() => null),
+      get("https://site.api.espn.com/apis/site/v2/sports/football/nfl/news?limit=50").catch(() => null)]);
+    const draftish = /draft|mock|prospect|pick|combine|big board/i, seen = new Set(), out = [];
+    const add = (a, mine) => { const u = ((a.links || {}).web || {}).href || ""; if (!u || seen.has(u)) return; seen.add(u);
+      out.push({ title: a.headline, url: u, at: a.published ? new Date(a.published) : null, mine }); };
+    for (const a of (team && team.articles) || []) if (draftish.test(a.headline + " " + (a.description || ""))) add(a, true);
+    for (const a of (league && league.articles) || []) if (/mock draft|big board|draft order|prospect rankings/i.test(a.headline)) add(a, false);
+    return out.slice(0, 8);
+  }
+
+  return { load, picture, gamesBack, draft, draftNews };
 })();
