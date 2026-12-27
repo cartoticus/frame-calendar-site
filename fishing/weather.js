@@ -6,7 +6,21 @@ let sel = +(sessionStorage.getItem("wx.sel") || 0);
 
 const AQI = [[50, "Good", "#3cb45a"], [100, "Moderate", "#e6c228"], [150, "Unhealthy for sensitive groups", "#f08c28"], [200, "Unhealthy", "#d24a3c"], [300, "Very unhealthy", "#8f3fa0"], [9999, "Hazardous", "#7e0023"]];
 const aqiCat = v => AQI.find(a => v <= a[0]);
-const hourLabel = s => new Date(s).toLocaleTimeString("en-US", { hour: "numeric" });
+// Open-Meteo gives times as the place's own wall-clock time ("2026-12-27T07:00", timezone=auto).
+// Read them as UTC and format in UTC to show that wall-clock time, whatever the phone's own time zone.
+const wall = (s, o) => new Date(s + (s.length <= 10 ? "T12:00" : "") + "Z").toLocaleString("en-US", { timeZone: "UTC", ...o });
+const hourLabel = s => wall(s, { hour: "numeric" });
+/** The real moment a place-local time string stands for. */
+const instant = (s, f) => Date.parse(s + "Z") - (f.utc_offset_seconds || 0) * 1000;
+/** "3:42 PM there · 2 hours behind you" when the place is in another time zone, else "". */
+function localTimeThere(f) {
+  const mine = -new Date().getTimezoneOffset() * 60, theirs = f.utc_offset_seconds;
+  if (theirs == null || theirs === mine || !f.timezone) return "";
+  let now; try { now = new Date().toLocaleString("en-US", { timeZone: f.timezone, weekday: "short", hour: "numeric", minute: "2-digit" }); }
+  catch (e) { now = wall(new Date(Date.now() + theirs * 1000).toISOString().slice(0, 16), { weekday: "short", hour: "numeric", minute: "2-digit" }); }
+  const diff = (theirs - mine) / 3600, n = Math.abs(diff), unit = n === 1 ? "hour" : "hours";
+  return `🕒 ${now} there${f.timezone_abbreviation ? " (" + escH(f.timezone_abbreviation) + ")" : ""} · ${n} ${unit} ${diff < 0 ? "behind" : "ahead of"} you`;
+}
 
 function drawPlaces() {
   const ps = places(); if (sel >= ps.length) sel = 0;
@@ -29,7 +43,8 @@ async function show(force) {
   const c = f.current, [em, desc] = describeWx(c.weather_code, c.is_day === 1), d = f.daily;
   let html = `<section class="card now"><div class="nowtop"><span class="wxem">${em}</span><div><div class="temp">${Math.round(c.temperature_2m)}°</div><div>${desc}</div></div></div>
     <p class="dim">Feels like ${Math.round(c.apparent_temperature)}° · Wind ${Math.round(c.wind_speed_10m)} mph · Humidity ${Math.round(c.relative_humidity_2m)}%</p>
-    ${d.sunrise ? `<p class="dim small">Sunrise ${new Date(d.sunrise[0]).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })} · Sunset ${new Date(d.sunset[0]).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}</p>` : ""}
+    ${localTimeThere(f) ? `<p class="big2">${localTimeThere(f)}</p>` : ""}
+    ${d.sunrise ? `<p class="dim small">Sunrise ${wall(d.sunrise[0], { hour: "numeric", minute: "2-digit" })} · Sunset ${wall(d.sunset[0], { hour: "numeric", minute: "2-digit" })}${localTimeThere(f) ? " (their time)" : ""}</p>` : ""}
     ${f.stale ? '<p class="note">Offline: showing the last saved forecast.</p>' : ""}</section>`;
 
   if (alerts && alerts.length) html += alerts.map((a, i) => `<details class="card alertc"><summary><b>⚠️ ${escH(a.event)}</b><br><span class="small">${escH(a.headline || "")}</span></summary>
@@ -38,10 +53,10 @@ async function show(force) {
   else if (alerts) html += `<p class="dim small">No weather alerts from the National Weather Service.</p>`;
 
   // next 24 hours
-  const now = new Date(); now.setMinutes(0, 0, 0);
+  const now = Date.now() - 3600000;
   const h = f.hourly, hours = [];
-  for (let i = 0; i < h.time.length && hours.length < 24; i++) if (new Date(h.time[i]) >= now) hours.push(i);
-  html += `<section class="card"><div class="head"><h2>Next 24 hours</h2></div><div class="hours">${hours.map(i => {
+  for (let i = 0; i < h.time.length && hours.length < 24; i++) if (instant(h.time[i], f) > now) hours.push(i);
+  html += `<section class="card"><div class="head"><h2>Next 24 hours${localTimeThere(f) ? ` <span class="dim small">(their time)</span>` : ""}</h2></div><div class="hours">${hours.map(i => {
     const amt = amountWx(h.precipitation[i] || 0, h.snowfall[i] || 0);
     return `<div class="hr"><div class="dim small">${hourLabel(h.time[i])}</div><div class="em">${describeWx(h.weather_code[i], h.is_day ? h.is_day[i] === 1 : true)[0]}</div>
       <div><b>${Math.round(h.temperature_2m[i])}°</b></div><div class="small c-rain">${h.precipitation_probability[i] ? "💧" + h.precipitation_probability[i] + "%" : "&nbsp;"}</div><div class="tiny2 dim">${amt || "&nbsp;"}</div></div>`;
@@ -49,8 +64,8 @@ async function show(force) {
 
   // 7 days
   html += `<section class="card"><div class="head"><h2>7 days</h2></div><ul class="days">${d.time.map((t, i) => {
-    const dt = new Date(t + "T12:00"), [e2, w] = describeWx(d.weather_code[i]), amt = amountWx(d.precipitation_sum[i] || 0, d.snowfall_sum[i] || 0);
-    const name = i === 0 ? "Today" : dt.toLocaleDateString("en-US", { weekday: "short" });
+    const [e2, w] = describeWx(d.weather_code[i]), amt = amountWx(d.precipitation_sum[i] || 0, d.snowfall_sum[i] || 0);
+    const name = i === 0 ? "Today" : wall(t, { weekday: "short" });
     return `<li><span class="dn">${name}</span><span class="em">${e2}</span><span class="dw">${w}${d.precipitation_probability_max[i] ? ` · 💧${d.precipitation_probability_max[i]}%` : ""}${amt ? ` · ${amt}` : ""}${d.wind_gusts_10m_max[i] >= 30 ? ` · 💨 ${Math.round(d.wind_gusts_10m_max[i])} mph gusts` : ""}</span>
       <span class="hl"><b>${Math.round(d.temperature_2m_max[i])}°</b> <span class="dim">${Math.round(d.temperature_2m_min[i])}°</span></span></li>`;
   }).join("")}</ul></section>`;
