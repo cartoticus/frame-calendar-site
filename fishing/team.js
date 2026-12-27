@@ -73,7 +73,7 @@ async function load() {
   if (league === "NFL") showPlayoff();
   try {
     const divs = await Sports.standings(path), d = divs.find(x => x.teams.some(y => y.id == id));
-    if (d) $("#stand").innerHTML = card(escH(d.name), `<table class="stand"><tbody>${d.teams.map(x => `<tr class="${x.id == id ? "mine" : ""}"><td>${x.clinch ? `<span class="dim small">${escH(x.clinch)}-</span>` : ""}<a class="tlink" href="team.html?league=${league}&id=${x.id}">${escH(x.name)}</a></td><td>${escH(x.record)}</td><td class="dim">${escH(x.gb)}</td><td class="dim">${escH(x.streak)}</td></tr>`).join("")}</tbody></table>`);
+    if (d) $("#stand").innerHTML = card(escH(d.name), `<table class="stand"><tbody>${d.teams.map(x => `<tr class="${x.id == id ? "mine" : ""}"><td>${x.clinch ? `<span class="dim small">${escH(x.clinch)}-</span>` : ""}<a class="tlink" href="team.html?league=${league}&id=${x.id}">${escH(x.name)}</a></td><td>${escH(x.record)}</td><td class="dim">${escH(x.gb)}</td><td class="dim">${escH(x.streak)}</td></tr>`).join("")}</tbody></table>${keyLine(d.teams.map(x => [x.clinch, divs.key[x.clinch]]))}`);
   } catch (e) { /* standings unavailable */ }
 }
 
@@ -139,10 +139,17 @@ async function showPlayoff() {
   const shown = conf.filter(t => t.seed <= 7 || t.clinch !== "e");
   h += `<details><summary>${escH(me.conf)} playoff race</summary><table class="stand small"><tbody>${shown.map(t =>
     `<tr class="${t.id == id ? "mine" : ""}${t.seed === 7 ? " cutline" : ""}"><td class="dim">${t.seed}</td><td>${t.clinch ? `<span class="dim small">${escH(t.clinch)}-</span>` : ""}${tl(t)}</td><td>${t.w}-${t.l}${t.t ? "-" + t.t : ""}</td><td class="dim small">${escH(t.div.replace(/^(AFC|NFC) /, ""))}</td></tr>`).join("")}</tbody></table>
-    <p class="dim small">Top 7 make the playoffs: the four division leaders, then three wild cards. The line is the cutoff.</p></details>`;
+    ${keyLine(shown.map(t => [t.clinch, t.clinchText]))}<p class="dim small">Top 7 make the playoffs: the four division leaders, then three wild cards. The line is the cutoff.</p></details>`;
   h += `<p class="dim small">Seeds and clinches are ESPN's. The what-ifs count this week's other games as they stand right now and go by win percentage, so tiebreakers can change them. Magic numbers count a tie in record as a loss.</p>`;
   el.innerHTML = card("Playoff picture", h);
   // Keep it current while games that matter are being played.
   clearTimeout(showPlayoff.timer);
   if ((p.mine && p.mine.state === "in") || p.root.some(r => r.g.state === "in")) showPlayoff.timer = setTimeout(showPlayoff, 2 * 60000);
+}
+
+/** "z = clinched division · e = eliminated" for the letters shown in a table. */
+function keyLine(pairs) {
+  const m = {}; for (const [k, v] of pairs) if (k && v) m[k] = v;
+  const ks = Object.keys(m).sort();
+  return ks.length ? `<p class="dim small">Key: ${ks.map(k => `<b>${escH(k)}</b> = ${escH(m[k].toLowerCase())}`).join(" · ")}</p>` : "";
 }

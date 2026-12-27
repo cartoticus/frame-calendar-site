@@ -54,10 +54,10 @@ async function openGame(id) {
 async function standings(path) {
   $("#body").innerHTML = '<p class="dim">Loading standings…</p>';
   const divs = await Sports.standings(path), league = path.endsWith("nfl") ? "NFL" : "MLB";
-  $("#body").innerHTML = divs.map(d => `<section class="card"><div class="head"><h2>${escH(d.name)}</h2></div><table class="stand"><tbody>${d.teams.map(t =>
-    `<tr class="${followed.includes(league + ":" + t.name) ? "mine" : ""}"><td>${t.clinch ? `<span class="dim small">${escH(t.clinch)}-</span>` : ""}<a class="tlink" href="team.html?league=${league}&id=${escH(t.id)}">${escH(t.name)}</a></td><td>${escH(t.record)}</td><td class="dim">${escH(t.gb)}</td><td class="dim">${escH(t.streak)}</td></tr>`).join("")}</tbody></table></section>`).join("") +
-    `<section class="card"><div class="head"><h2>Key</h2></div><p class="small">Columns: team, record, games behind, streak.</p>${Object.entries(divs.key || {}).sort().map(([k, v]) =>
-      `<p class="small"><b>${escH(k)}</b> = ${escH(v.toLowerCase())}</p>`).join("")}<p class="dim small">The letters come from ESPN and differ between the NFL and MLB.</p></section>`;
+  const keyCard = `<section class="card keyc"><p class="small"><b>Key:</b> ${Object.entries(divs.key || {}).sort().map(([k, v]) =>
+      `<b>${escH(k)}</b> = ${escH(v.toLowerCase())}`).join(" · ") || "no letters yet"}</p><p class="dim small">Columns: team, record, games behind, streak. Tap a team for its page.</p></section>`;
+  $("#body").innerHTML = keyCard + divs.map(d => `<section class="card"><div class="head"><h2>${escH(d.name)}</h2></div><table class="stand"><tbody>${d.teams.map(t =>
+    `<tr class="${followed.includes(league + ":" + t.name) ? "mine" : ""}"><td>${t.clinch ? `<span class="dim small">${escH(t.clinch)}-</span>` : ""}<a class="tlink" href="team.html?league=${league}&id=${escH(t.id)}">${escH(t.name)}</a></td><td>${escH(t.record)}</td><td class="dim">${escH(t.gb)}</td><td class="dim">${escH(t.streak)}</td></tr>`).join("")}</tbody></table></section>`).join("");
 }
 
 async function show() {
