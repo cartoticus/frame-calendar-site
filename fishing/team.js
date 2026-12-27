@@ -56,6 +56,7 @@ async function load() {
     <div class="big2">${escH(t.record)}</div><div class="dim">${escH(t.standing)}</div></div></div>
     <p><button data-follow="${escH(key)}" class="${mine ? "on" : ""}">${mine ? "⭐ My team" : "☆ Add to my teams"}</button></p></section>`;
   if (next) html += card("Next game", `<p class="big2">${next.home ? "vs" : "@"} ${escH(next.oppName)}</p><p class="dim">${next.state === "in" ? "Live now · " + escH(next.detail) : (next.detail === "TBD" ? escH(new Date(next.date).toLocaleDateString("en-US", { weekday: "short", month: "numeric", day: "numeric" })) + " · time TBD" : escH(when(next.date)))}${next.tv ? " · " + escH(next.tv) : ""}${next.week ? " · " + escH(next.week) : ""}</p>`);
+  if (league === "NFL") html += `<div id="playoff"></div>`;
   html += card(league === "NFL" ? "Who's playing" : "Pitching and lineup", whoPlays(t, next));
   html += card("Injuries", t.injuries.length ? `<table class="stand small"><tbody>${t.injuries.map(i => `<tr><td>${escH(i.name)}</td><td class="dim">${escH(i.pos)}</td><td class="note">${escH(i.status)}</td></tr>`).join("")}</tbody></table>`
     : '<p class="dim">No injuries listed.</p>');
@@ -69,6 +70,7 @@ async function load() {
     `<p><a class="btn" href="https://x.com/search?q=${encodeURIComponent('"' + t.name + '"')}&f=live" target="_blank" rel="noopener">See posts on X →</a>${t.web ? ` &nbsp; <a class="btn" href="${escH(t.web)}" target="_blank" rel="noopener">ESPN team page →</a>` : ""}</p>
      <p class="dim small">X doesn't let free apps show posts, so this opens X instead.</p>`);
   $("#body").innerHTML = html;
+  if (league === "NFL") showPlayoff();
   try {
     const divs = await Sports.standings(path), d = divs.find(x => x.teams.some(y => y.id == id));
     if (d) $("#stand").innerHTML = card(escH(d.name), `<table class="stand"><tbody>${d.teams.map(x => `<tr class="${x.id == id ? "mine" : ""}"><td>${x.clinch ? `<span class="dim small">${escH(x.clinch)}-</span>` : ""}<a class="tlink" href="team.html?league=${league}&id=${x.id}">${escH(x.name)}</a></td><td>${escH(x.record)}</td><td class="dim">${escH(x.gb)}</td><td class="dim">${escH(x.streak)}</td></tr>`).join("")}</tbody></table>`);
@@ -82,3 +84,65 @@ document.addEventListener("click", e => {
   b.classList.toggle("on", s.has(k)); b.textContent = s.has(k) ? "⭐ My team" : "☆ Add to my teams";
 });
 load();
+
+// ---------- NFL playoff picture ----------
+const ord = n => n + (["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th");
+const gms = n => { const v = Math.abs(n); return `${v % 1 ? v.toFixed(1) : v} game${v === 1 ? "" : "s"}`; };
+const tl = t => `<a class="tlink" href="team.html?league=NFL&id=${t.id}">${escH(t.name)}</a>`;
+function seedWords(n, conf) {
+  return n <= 4 ? `#${n} seed in the ${conf}, as a division leader${n === 1 ? ", with the only first-round bye" : ""}`
+    : n <= 7 ? `#${n} seed in the ${conf}, a wild-card spot${n === 7 ? " (the last one)" : ""}` : `${ord(n)} in the ${conf}, outside the playoff spots${n === 8 ? " (first team out)" : ""}`;
+}
+async function showPlayoff() {
+  const el = document.getElementById("playoff"); if (!el) return;
+  let p;
+  try { p = Playoff.picture(await Playoff.load(), id); } catch (e) { return; }
+  if (!p) return;
+  const { me, conf, need } = p;
+  let h = "";
+  if (me.clinch === "e") h += `<p class="big2">❌ Eliminated from the playoffs.</p>`;
+  else if (["x", "y", "z", "*"].includes(me.clinch)) h += `<p class="big2">✅ ${escH(me.clinchText || "Clinched a playoff spot")}</p><p>${seedWords(me.seed, me.conf)}.</p>`;
+  else h += `<p class="big2">${me.seed <= 7 ? "In for now" : "Out for now"}: ${seedWords(me.seed, me.conf)}.</p>`;
+  h += `<p class="dim">${p.divBack > 0 ? `${gms(p.divBack)} behind the ${tl(p.divLeader)} in the ${escH(me.div)}.` : `Leads the ${escH(me.div)}.`} ${p.left} game${p.left === 1 ? "" : "s"} left.</p>`;
+  // what they need
+  let needs = "";
+  if (need.kind === "holding") {
+    needs += `<p>${need.ahead > 0 ? `${gms(need.ahead)} ahead of the ${tl(need.eighth)}, the first team out.` : `Tied in record with the ${tl(need.eighth)}, the first team out; tiebreakers have them ahead right now.`}</p>`;
+    if (need.vs && need.magic > 0) needs += `<p><b>Magic number: ${need.magic}.</b> Any mix of ${need.magic} ${escH(me.name)} wins or ${escH(need.vs.name)} losses keeps them ahead of the ${escH(need.vs.name)}, the toughest team chasing.</p>`;
+  } else if (need.kind === "chasing" && need.seventh) {
+    needs += `<p>${need.back > 0 ? `${gms(need.back)} behind the ${tl(need.seventh)} for the last wild-card spot.` : `Same record as the ${tl(need.seventh)}, who hold the last wild-card spot on tiebreakers.`} The most they can win is ${need.maxWins}.</p>`;
+    if (need.elim > 0) needs += `<p><b>Elimination number: ${need.elim}.</b> Any mix of ${need.elim} ${escH(need.seventh.name)} wins or ${escH(me.name)} losses and they can't pass the ${escH(need.seventh.name)}. They also need to stay ahead of the teams behind them.</p>`;
+    else needs += `<p>They can't pass the ${escH(need.seventh.name)} on record alone; they need help from tiebreakers or other teams falling.</p>`;
+  } else if (need.kind === "in" && p.top && p.top.id !== me.id) {
+    needs += `<p>Still playing for seeding: ${p.topBack > 0 ? `${gms(p.topBack)} behind the ${tl(p.top)} for the #1 seed and the bye.` : `tied with the ${tl(p.top)} for the #1 seed.`}</p>`;
+  } else if (need.kind === "in" && me.seed === 1) needs += `<p>Holds the #1 seed: home field and the only first-round bye.</p>`;
+  if (needs) h += `<h3>What they need</h3>${needs}`;
+  // this week
+  const g = p.mine || p.done;
+  if (g && me.clinch !== "e") {
+    const home = g.home.id == id, my = home ? g.home : g.away, them = home ? g.away : g.home, opp = Playoff && p.opp ? p.opp : null;
+    const oppName = escH((opp || {}).name || "");
+    h += `<h3>This week${p.week ? " (week " + escH(p.week) + ")" : ""}</h3>`;
+    if (g.state === "post") h += `<p>Played: ${my.score > them.score ? "won" : my.score < them.score ? "lost" : "tied"} ${my.score}-${them.score}. Already counted above.</p>`;
+    else {
+      h += `<p>${home ? "vs" : "@"} ${oppName || "opponent"} · ${g.state === "in" ? `<b>live, ${my.score}-${them.score}</b> (${escH(g.detail)})` : escH(new Date(g.startMs).toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit" }))}</p>`;
+      if (p.ifWin && p.ifLose) h += `<p>If they win: <b>${seedWords(p.ifWin, me.conf).replace(/, as a division leader.*|, a wild-card spot.*|, outside.*/, "")}${p.ifWin > 7 ? " (out)" : ""}</b> · If they lose: <b>${seedWords(p.ifLose, me.conf).replace(/, as a division leader.*|, a wild-card spot.*|, outside.*/, "")}${p.ifLose > 7 ? " (out)" : ""}</b></p>`;
+    }
+  }
+  if (p.root.length) {
+    h += `<p><b>Other games to watch this week:</b></p><ul class="plain">${p.root.map(r => {
+      const when = r.g.state === "in" ? "live" : new Date(r.g.startMs).toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit" });
+      return `<li>Root for the ${tl(r.pick)} over the ${tl(r.against)} <span class="dim small">(${escH(when)})</span>${r.big ? ` <span class="note">changes their seed</span>` : ""}</li>`;
+    }).join("")}</ul>`;
+  }
+  // the race
+  const shown = conf.filter(t => t.seed <= 7 || t.clinch !== "e");
+  h += `<details><summary>${escH(me.conf)} playoff race</summary><table class="stand small"><tbody>${shown.map(t =>
+    `<tr class="${t.id == id ? "mine" : ""}${t.seed === 7 ? " cutline" : ""}"><td class="dim">${t.seed}</td><td>${t.clinch ? `<span class="dim small">${escH(t.clinch)}-</span>` : ""}${tl(t)}</td><td>${t.w}-${t.l}${t.t ? "-" + t.t : ""}</td><td class="dim small">${escH(t.div.replace(/^(AFC|NFC) /, ""))}</td></tr>`).join("")}</tbody></table>
+    <p class="dim small">Top 7 make the playoffs: the four division leaders, then three wild cards. The line is the cutoff.</p></details>`;
+  h += `<p class="dim small">Seeds and clinches are ESPN's. The what-ifs count this week's other games as they stand right now and go by win percentage, so tiebreakers can change them. Magic numbers count a tie in record as a loss.</p>`;
+  el.innerHTML = card("Playoff picture", h);
+  // Keep it current while games that matter are being played.
+  clearTimeout(showPlayoff.timer);
+  if ((p.mine && p.mine.state === "in") || p.root.some(r => r.g.state === "in")) showPlayoff.timer = setTimeout(showPlayoff, 2 * 60000);
+}
