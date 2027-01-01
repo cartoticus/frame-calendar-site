@@ -65,12 +65,14 @@ async function load() {
     <td>${g.state === "post" ? `<b class="${g.win ? "c-ideal" : "v-poor"}">${g.win ? "W" : "L"}</b> ${escH(g.my)}-${escH(g.their)}` : g.state === "in" ? "Live " + escH(g.my) + "-" + escH(g.their) : (g.detail === "TBD" ? escH(new Date(g.date).toLocaleDateString("en-US", { weekday: "short", month: "numeric", day: "numeric" })) + " · time TBD" : escH(new Date(g.date).toLocaleString("en-US", { weekday: "short", month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" })))}</td></tr>`;
   html += card("Schedule", t.games.length ? `<table class="stand small"><tbody>${[...past.slice(-6), ...t.games.filter(g => g.state !== "post").slice(0, 5)].map(row).join("")}</tbody></table>
     <details><summary>Whole season (${t.games.length} games)</summary><table class="stand small"><tbody>${t.games.map(row).join("")}</tbody></table></details>` : '<p class="dim">No games listed.</p>');
+  html += `<div id="pstats"></div>`;
   html += card("Season stats", t.stats.map(c => `<h3>${escH(c.name)}</h3><p class="small">${c.stats.map(x => `${escH(x.label)}: <b>${escH(x.value)}</b>${x.rank ? ` <span class="dim">(${escH(x.rank)})</span>` : ""}`).join(" · ")}</p>`).join(""));
   html += card("News", (t.news.length ? `<ul class="plain">${t.news.map(n => `<li><a href="${escH(n.url)}" target="_blank" rel="noopener">${escH(n.title)}</a>${n.at ? ` <span class="dim small">${n.at.toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>` : ""}</li>`).join("")}</ul>` : '<p class="dim">No news right now.</p>') +
     `<p><a class="btn" href="https://x.com/search?q=${encodeURIComponent('"' + t.name + '"')}&f=live" target="_blank" rel="noopener">See posts on X →</a>${t.web ? ` &nbsp; <a class="btn" href="${escH(t.web)}" target="_blank" rel="noopener">ESPN team page →</a>` : ""}</p>
      <p class="dim small">X doesn't let free apps show posts, so this opens X instead.</p>`);
   $("#body").innerHTML = html;
   if (league === "NFL") { showPlayoff(); showDraft(); }
+  showPlayerStats();
   try {
     const divs = await Sports.standings(path), d = divs.find(x => x.teams.some(y => y.id == id));
     if (d) $("#stand").innerHTML = card(escH(d.name), `<table class="stand"><tbody>${d.teams.map(x => `<tr class="${x.id == id ? "mine" : ""}"><td>${x.clinch ? `<span class="dim small">${escH(x.clinch)}-</span>` : ""}<a class="tlink" href="team.html?league=${league}&id=${x.id}">${escH(x.name)}</a></td><td>${escH(x.record)}</td><td class="dim">${escH(x.gb)}</td><td class="dim">${escH(x.streak)}</td></tr>`).join("")}</tbody></table>${keyLine(d.teams.map(x => [x.clinch, divs.key[x.clinch]]))}`);
@@ -177,4 +179,35 @@ async function showDraft() {
   if (news.length) h += `<h3>Draft talk</h3><ul class="plain">${news.map(n => `<li><a href="${escH(n.url)}" target="_blank" rel="noopener">${escH(n.title)}</a>${n.at ? ` <span class="dim small">${n.at.toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>` : ""}${n.mine ? "" : ' <span class="dim small">(all teams)</span>'}</li>`).join("")}</ul>`;
   h += `<p class="small"><a href="https://www.tankathon.com/nfl" target="_blank" rel="noopener">Full order with traded picks (Tankathon) ↗</a> · <a href="https://www.nfl.com/draft/" target="_blank" rel="noopener">NFL.com draft ↗</a></p>`;
   el.innerHTML = card("Draft picture", h);
+}
+
+// ---------- player stats (ESPN /teams/{id}/athletes/statistics, which allows browser requests) ----------
+// Just the few stats fantasy drafts mostly go by.
+const PCOLS = {
+  passing: ["YDS", "TD", "INT"], rushing: ["YDS", "TD"], receiving: ["REC", "YDS", "TD"],
+  defensive: ["TOT", "SACK", "INT"], kicking: ["FGM", "FG%", "PTS"],
+  batting: ["AVG", "HR", "RBI", "R", "SB"], pitching: ["W", "SV", "ERA", "WHIP", "K"],
+};
+const PNAMES = { passing: "Passing", rushing: "Rushing", receiving: "Receiving", defensive: "Defense", kicking: "Kicking", punting: "Punting", batting: "Batting", pitching: "Pitching" };
+async function showPlayerStats() {
+  const el = document.getElementById("pstats"); if (!el) return;
+  let j;
+  try { const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${path}/teams/${id}/athletes/statistics`); if (!r.ok) return; j = await r.json(); } catch (e) { return; }
+  const season = ((j.season || {}).displayName || "") + (((j.season || {}).name || "").includes("Post") ? " playoffs" : "");
+  let h = "";
+  for (const c of j.results || []) {
+    const cols = PCOLS[c.name]; if (!cols || !(c.leaders || []).length) continue;
+    const val = (l, ab) => {
+      const groups = l.statistics || [], mine = groups.find(g => g.name === c.name), order = mine ? [mine, ...groups.filter(g => g !== mine)] : groups;
+      if (c.name === "defensive" && ab === "INT") { const g = groups.find(g => /interception/i.test(g.name)); const x = g && (g.stats || []).find(x => x.abbreviation === "INT"); return x ? x.displayValue : "0"; }
+      for (const g of order) { const x = (g.stats || []).find(x => x.abbreviation === ab); if (x) return x.displayValue; }
+      return "";
+    };
+    const rows = c.leaders.map(l => `<tr><td>${escH(l.athlete.shortName || l.athlete.displayName)} <span class="dim small">${escH((l.athlete.position || {}).abbreviation || "")}</span></td>${cols.map(ab => `<td>${escH(val(l, ab))}</td>`).join("")}</tr>`);
+    const head = `<tr><th></th>${cols.map(ab => `<th>${escH(ab)}</th>`).join("")}</tr>`;
+    const top = rows.slice(0, 4).join(""), more = rows.slice(4).join("");
+    h += `<h3>${escH(PNAMES[c.name] || c.displayName)}</h3><div class="pscroll"><table class="stand small pstat"><thead>${head}</thead><tbody>${top}</tbody></table></div>` +
+      (more ? `<details><summary>All ${rows.length}</summary><div class="pscroll"><table class="stand small pstat"><thead>${head}</thead><tbody>${more}</tbody></table></div></details>` : "");
+  }
+  if (h) el.innerHTML = card(`Player stats${season ? " · " + escH(season) : ""}`, h + `<p class="dim small">The main stats fantasy drafts go by, from ESPN, best first. Tap "All" for everyone.</p>`);
 }

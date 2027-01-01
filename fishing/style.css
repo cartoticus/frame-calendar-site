@@ -199,3 +199,4 @@ ul.ilinks { padding-left: 18px; }
 .spot{border-top:1px solid #243444;padding:10px 0}.spot p{margin:4px 0}
 .rules{padding-left:20px;margin:6px 0 10px}.rules li{margin:4px 0}
 tr.cutline td { border-bottom: 2px solid #c98a12; }
+.pscroll{overflow-x:auto}.pstat th{font-weight:600;color:var(--dim, #9fb3c8);text-align:right;padding:2px 4px}.pstat td{text-align:right;padding:2px 4px;white-space:nowrap}.pstat td:first-child{text-align:left}
