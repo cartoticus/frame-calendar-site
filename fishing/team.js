@@ -203,11 +203,48 @@ async function showPlayerStats() {
       for (const g of order) { const x = (g.stats || []).find(x => x.abbreviation === ab); if (x) return x.displayValue; }
       return "";
     };
-    const rows = c.leaders.map(l => `<tr><td>${escH(l.athlete.shortName || l.athlete.displayName)} <span class="dim small">${escH((l.athlete.position || {}).abbreviation || "")}</span></td>${cols.map(ab => `<td>${escH(val(l, ab))}</td>`).join("")}</tr>`);
+    const rows = c.leaders.map(l => `<tr><td>${escH(l.athlete.shortName || l.athlete.displayName)} <span class="dim small">${escH((l.athlete.position || {}).abbreviation || "")}</span></td>${cols.map(ab =>
+      `<td>${escH(val(l, ab))}${RANKED.has(ab) && parseFloat(String(val(l, ab)).replace(/,/g, "")) > 0 ? `<span class="rk" data-a="${escH(l.athlete.id)}" data-c="${c.name}" data-s="${escH(ab)}"></span>` : ""}</td>`).join("")}</tr>`);
     const head = `<tr><th></th>${cols.map(ab => `<th>${escH(ab)}</th>`).join("")}</tr>`;
     const top = rows.slice(0, 4).join(""), more = rows.slice(4).join("");
     h += `<h3>${escH(PNAMES[c.name] || c.displayName)}</h3><div class="pscroll"><table class="stand small pstat"><thead>${head}</thead><tbody>${top}</tbody></table></div>` +
       (more ? `<details><summary>All ${rows.length}</summary><div class="pscroll"><table class="stand small pstat"><thead>${head}</thead><tbody>${more}</tbody></table></div></details>` : "");
   }
-  if (h) el.innerHTML = card(`Player stats${season ? " · " + escH(season) : ""}`, h + `<p class="dim small">The main stats fantasy drafts go by, from ESPN, best first. Tap "All" for everyone.</p>`);
+  if (h) el.innerHTML = card(`Player stats${season ? " · " + escH(season) : ""}`, h + `<p class="dim small">The main stats fantasy drafts go by, from ESPN, best first. Tap "All" for everyone.
+    The small #number is the player's place in the whole league in that stat (#1 = most).</p>`);
+  addRanks(el);
+}
+
+// League ranks: ESPN's league-wide player lists (common/v3 byathlete, CORS allowed), kept 6 hours per team.
+const RANKED = new Set(["YDS", "TD", "INT", "REC", "TOT", "SACK", "FGM", "HR", "RBI", "R", "SB", "W", "SV", "K"]);
+const RANKSRC = {
+  passing: ["offense:passing", "passing.passingYards", 150], rushing: ["offense:rushing", "rushing.rushingYards", 400],
+  receiving: ["offense:receiving", "receiving.receivingYards", 600], defensive: ["defense:defensive", "defensive.totalTackles", 300],
+  kicking: ["specialTeams:kicking", "kicking.fieldGoalsMade", 60], batting: ["batting", "batting.homeRuns", 700], pitching: ["pitching", "pitching.wins", 900],
+};
+async function addRanks(el) {
+  const spans = [...el.querySelectorAll(".rk")]; if (!spans.length) return;
+  const cats = [...new Set(spans.map(x => x.dataset.c))];
+  const key = `ranks.${path}.${id}`, old = cfg.get(key, null), ranks = old && Date.now() - old.at < 6 * 3600000 ? old.r : {};
+  await Promise.all(cats.filter(c => !ranks[c] && RANKSRC[c]).map(async c => {
+    const [cat, sort, limit] = RANKSRC[c];
+    try {
+      const r = await fetch(`https://site.api.espn.com/apis/common/v3/sports/${path}/statistics/byathlete?isqualified=false&limit=${limit}&category=${encodeURIComponent(cat)}&sort=${encodeURIComponent(sort + ":desc")}`);
+      if (!r.ok) return; const j = await r.json(), labels = (j.categories || []).map(x => [x.name.toLowerCase(), x.labels || []]), out = {};
+      for (const a of j.athletes || []) {
+        if (String((a.athlete || {}).teamId) !== String(id)) continue;
+        const m = {};
+        (a.categories || []).forEach((x, i) => {
+          const [name, labs] = labels[i] || [x.name.toLowerCase(), []];
+          const want = name === c || (c === "defensive" && name === "defensiveinterceptions");
+          if (!want) return;
+          labs.forEach((lab, k) => { const v = (x.ranks || [])[k]; if (v && v !== "-" && v !== "0" && !(lab in m)) m[lab] = v; });
+        });
+        out[a.athlete.id] = m;
+      }
+      ranks[c] = out;
+    } catch (e) { /* ranks are extra */ }
+  }));
+  cfg.set(key, { at: (old && old.r === ranks) ? old.at : Date.now(), r: ranks });
+  for (const sp of spans) { const v = ((ranks[sp.dataset.c] || {})[sp.dataset.a] || {})[sp.dataset.s]; if (v) sp.textContent = " #" + v; }
 }
